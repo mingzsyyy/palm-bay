@@ -21,20 +21,29 @@
 #bayGate #loadNote{color:#c8e7e9;font-variant-numeric:tabular-nums}
 #bayGate #loadBar{height:4px;margin-top:clamp(16px,1.6vw,34px);background:#c1e0fb41}
 #bayGate #loadBar::-webkit-progress-value{background:linear-gradient(90deg,#4fd2c5,#c5fae3);box-shadow:0 0 12px #77fddd}
-#bayGate .titleMenu{position:absolute;width:clamp(238px,calc(var(--unit)*21),520px);left:7.3vw;top:49.5%;transform:translate(-16px,-48%);opacity:0;visibility:hidden;transition:transform .85s,opacity .75s,visibility .75s}
-#bayGate[data-phase="menu"] .titleMenu{opacity:1;visibility:visible;transform:translate(0,-48%)}
-#bayGate .sunSeal{width:36%;height:auto;display:block;margin:auto auto 5%;stroke:none;overflow:visible;filter:drop-shadow(0 3px 17px #ff986733)}
-#bayGate .titleMenu h1{font-size:clamp(64px,calc(var(--unit)*5.72),142px);line-height:1.24;font-weight:900;letter-spacing:.1em;text-indent:.1em;text-align:center;color:#fff6df;text-shadow:0 .05em #103846,0 .11em .48em #01101f;white-space:nowrap}
-#bayGate .subtitle{display:flex;align-items:center;gap:7%;margin:4% 4% 0;color:#ffbb91;white-space:nowrap;letter-spacing:.38em;font-size:clamp(12px,calc(var(--unit)*1.03),26px);font-weight:700}
-#bayGate .subtitle span{padding-left:.38em}
-#bayGate .subtitle:before,#bayGate .subtitle:after{content:"";height:1px;flex:1;background:currentColor;opacity:.68}
-#bayGate nav{margin-top:22%;display:grid;gap:clamp(9px,1.5vh,24px)}
-#bayGate nav button,#bayGate #reopenBay{--h:clamp(49px,calc(var(--unit)*4.1),102px);height:var(--h);border-radius:6px;border:1px solid #a2eada44;justify-content:flex-start;padding:0 9%;background:linear-gradient(100deg,#112a3ddb,#132b3b91);backdrop-filter:blur(9px);color:#e2f0ed;gap:10%;font-size:clamp(17px,calc(var(--unit)*1.32),33px);font-weight:600;letter-spacing:.15em;box-shadow:0 8px 24px #0002;transition:color .17s,background .17s,transform .17s}
-#bayGate nav button svg{width:1.18em;height:1.18em;stroke-width:1.65}
-#bayGate nav button:after{content:"";margin-left:auto;width:.37em;height:.37em;transform:rotate(45deg);border:solid currentColor;border-width:1.6px 1.6px 0 0;opacity:.6}
-#bayGate nav #bayStart,#bayGate #reopenBay{color:#072631;background:linear-gradient(100deg,#9ef5df,#6de1cd);border-color:#bffff0;box-shadow:0 4px 26px #56d8c52d;font-weight:750}
-#bayGate nav button:is(:hover,:focus-visible),#bayGate nav #bayStart:is(:hover,:focus-visible),#bayGate #reopenBay:hover{transform:translateX(5px);background:#fff0ce;color:#072333;border-color:#ffdfab;outline:none}
+#bayGate[data-phase=menu],#bayGate[data-phase=menu]::backdrop,#bayGate[data-phase=menu] .vista{background:transparent}
+#bayGate[data-phase=menu] .vista img{display:none}
+body:has(#bayGate[open][data-phase=menu]) :is(header,aside,article,footer,main>:not(#viewport),#viewport>:not(#stage)){visibility:hidden!important}
+#bayGate[data-phase=menu] .vista:after{background:linear-gradient(90deg,#03101ef5,#041322cf 10%,#03132566 24%,transparent 46%),linear-gradient(#07112542,transparent 27%,transparent 80%,#03122266)}
+#bayGate .titleMenu{position:absolute;left:6.1vw;top:49%;width:clamp(184px,12vw,254px);transform:translate(-14px,-50%);opacity:0;visibility:hidden;transition:transform .65s,opacity .55s,visibility .55s}
+#bayGate[data-phase=menu] .titleMenu{opacity:1;visibility:visible;transform:translate(0,-50%)}
+#bayGate .sunSeal{display:block;width:29%;height:auto;stroke:none;overflow:visible;margin:0 auto 7%;filter:drop-shadow(0 0 11px #ff996540)}
+#bayGate .titleMenu h1{font-size:clamp(41px,2.84vw,60px);line-height:1.21;font-weight:700;letter-spacing:.14em;text-indent:.14em;text-align:center;color:#fff5dd;text-shadow:0 2px 15px #0005;white-space:nowrap;font-family:"Songti SC","STZhongsong","Noto Serif SC","Microsoft YaHei",serif}
+#bayGate .subtitle{display:flex;align-items:center;gap:8%;margin:6% 8% 0;color:#ffc996;white-space:nowrap;font:600 clamp(10px,.67vw,13px) "Segoe UI",sans-serif;letter-spacing:.36em}
+#bayGate .subtitle span{padding-left:.36em}
+#bayGate .subtitle:before,#bayGate .subtitle:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor)}
+#bayGate .subtitle:after{transform:rotate(180deg)}
+#bayGate nav{margin-top:22%;display:grid;gap:4px}
+#bayGate nav button,#bayGate #reopenBay{height:clamp(44px,2.85vw,55px);border:0;border-radius:0;justify-content:flex-start;padding:0 12%;background:none;color:#cedee7;gap:12%;font-size:clamp(15px,.93vw,18px);font-weight:500;letter-spacing:.19em;box-shadow:none;text-shadow:0 1px 5px #020d1a;transition:color .18s,background .18s,transform .18s;position:relative}
+#bayGate nav button svg{width:1.05em;height:1.05em;stroke-width:1.6;color:#93bfcc}
+#bayGate nav button:before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#beddef42,transparent)}
+#bayGate nav button:after{content:"";margin-left:auto;width:.34em;height:.34em;transform:rotate(45deg);background:currentColor;opacity:0}
+#bayGate nav:not(:has(:hover,:focus-visible)) #bayStart,#bayGate nav button:is(:hover,:focus-visible),#bayGate #reopenBay{color:#fff5d9;background:linear-gradient(90deg,#2d958d57,#3fb9ae1a,transparent);box-shadow:inset 2px 0 #87efd6;outline:none}
+#bayGate nav button:is(:hover,:focus-visible){transform:translateX(4px)}
+#bayGate nav:not(:has(:hover,:focus-visible)) #bayStart:after,#bayGate nav button:is(:hover,:focus-visible):after{color:#ffcd94;opacity:1;box-shadow:0 0 10px #ffb371}
+#bayGate nav:not(:has(:hover,:focus-visible)) #bayStart svg,#bayGate nav button:is(:hover,:focus-visible) svg{color:var(--aqua)}
 #bayGate nav button:active{transform:scale(.98)}
+#bayGate[data-phase=menu] .shower{opacity:.22}
 #bayGate .endBay{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;background:#041326d9;gap:17px;font-size:16px;color:#c5dfed}
 #bayGate .endBay strong{font-size:32px;color:#fff7e7;letter-spacing:.08em}
 #bayGate .endBay #reopenBay{justify-content:center;min-width:200px;height:50px;padding:0 22px;font-size:16px}
@@ -46,6 +55,6 @@
 #menuHome{background:#123535;color:#a5f0d6;gap:0;padding:7px 11px}
 #menuHome:hover{background:#215254}
 @media(max-width:1340px){#menuHome{font-size:12px;padding:6px}header .pageName{display:none}}
-@media(max-height:540px){#bayGate .titleMenu{width:204px;left:6vw}#bayGate .sunSeal{width:21%}#bayGate .titleMenu h1{font-size:48px}#bayGate nav{margin-top:10%;gap:6px}#bayGate nav button{height:40px;font-size:15px}}
+@media(max-height:540px){#bayGate .titleMenu{width:174px;left:6vw}#bayGate .sunSeal{width:21%}#bayGate .titleMenu h1{font-size:36px}#bayGate nav{margin-top:10%;gap:6px}#bayGate nav button{height:40px;font-size:15px}}
 @media(max-aspect-ratio:1/1){#bayGate .titleMenu{left:6vw;top:58%}#bayGate .vista:after{background:linear-gradient(90deg,#021020d9,transparent),linear-gradient(0deg,#031321cc,transparent 85%)}}
 @media(prefers-reduced-motion:reduce){#bayGate .shower{animation:none}#bayGate *{transition:none!important}}

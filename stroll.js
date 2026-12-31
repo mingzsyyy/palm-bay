@@ -109,11 +109,11 @@ export function walker({button,playButton,canvas,view,orbit,initial,begin,finish
   bar.hidden=meter.hidden=!!game
   canvas.tabIndex=0;canvas.focus({preventScroll:true})
   camera.clearViewOffset()
-  camera.near=.014;camera.far=Math.max(315,ctx.columns*2+ctx.rows*2+150);camera.zoom=1;camera.fov=64
+  camera.near=.052;camera.far=Math.max(315,ctx.columns*2+ctx.rows*2+150);camera.zoom=1;camera.fov=64
   camera.updateProjectionMatrix()
   view.walking(true);view.mark(null);view.terrain(false,-999,-999)
   setPose(ctx.home)
-  if(game){game.lock();audio.start()}
+  if(game){lockAt=performance.now();firstDelta=true;game.lock();audio.start()}
  }
  function stop(){
   if(!active)return
@@ -254,11 +254,12 @@ export function walker({button,playButton,canvas,view,orbit,initial,begin,finish
   const locked=document.pointerLockElement===canvas
   if(!game.looking()||(!locked&&e.target!==canvas)){clearMouse();return}
   // Some embedded views report the pointer warp to centre as a real mouse move.
+  if(!locked&&performance.now()-lockAt<180){clearMouse();return}
   if(locked){
    const warp=firstDelta||performance.now()-lockAt<240
    firstDelta=false
    const delta=Math.hypot(e.movementX,e.movementY)
-   if(warp&&delta>65||performance.now()-lockAt<1000&&delta>195)return
+   if(warp&&delta>65||performance.now()-lockAt<1000&&delta>195||delta>Math.max(400,canvas.clientHeight*.65))return
   }
   const [dx,dy]=look.sample(e,locked?null:canvas.getBoundingClientRect())
   if(!dx&&!dy)return

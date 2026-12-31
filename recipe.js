@@ -12446,7 +12446,7 @@ def('coral_cinema','珊瑚湾双层影院',B,'art deco movie theater, glass foye
  // Auditorium walls with uninterrupted openings to the foyer on both levels.
  b('542833',0,3.894,-4.915,13.106,7.596,.187)
  b(ivory,0,3.901,-5.038,13.104,7.61,.075)
- b('9d3441',-1.642,3.894,.089,9.51,7.596,.184)
+ b('9d3441',-1.642,3.894,.089,9.51,7.596,.196)
  b('ad4f4e',5.566,5.798,.089,1.644,3.788,.184)
  b('65273b',4.759,1.976,-1.734,.094,3.715,3.823)
  b(brz,4.759,3.841,-1.734,.119,.092,3.823)
@@ -12596,7 +12596,7 @@ def('coral_cinema','珊瑚湾双层影院',B,'art deco movie theater, glass foye
   }
  }
  for(const [y,h,d,c] of [[.211,.401,.242,blue],[3.343,.178,1.087,blue],[3.789,.81,.637,salmon],[4.242,.183,.786,blue]])
-  b(c,0,y,-5.116-d/2,12.984,h,d)
+  b(c,0,y,-5.116-d/2,12.984,h,d+(c===salmon?.014:0))
  b(label('C O R A L     /     C I N E M A','852d32','ffe39a'),0,3.788,-5.816,9.661,.666,.164,pi)
  for(const y of [3.381,4.231])b(gold,0,y,y<4?-6.211:-5.917,12.92,.057,.039)
  for(let i=-12;i<=12;i++)b('!ffe298',i*.49,3.246,-6.021,.088,.074,.088)
@@ -16962,8 +16962,9 @@ def('garage_door','卷帘检修门',R,'segmented steel shutter, open workshop si
  b(label(p.bay===1?'01   AUTO LIFT':'02   TIRE SHOP','0d3456','fff2bc'),0,3.425,.191,3.521,.355,.043)
  gate(['维修工位 0'+p.bay,0,0,0,2.018],[0,0,0,0,0,0,y])
  times(8-p.door,i=>{
- b('b3bec1',0,y+.071+i*.146,0,4.063,.143,.097)
- b('728595',0,y+.014+i*.146,.055,4.064,.02,.013)
+ b('b3bec1',0,y+.071+i*.146,0,4.063,.146,.097)
+ // The bottom seal covers the first seam flush with its front face.
+ if(i)b('728595',0,y+.014+i*.146,.055,4.064,.02,.013)
  })
  b('2c4353',0,y,-.002,4.076,.061,.127)
  for(let x of [-1.396,1.396]){
@@ -16977,7 +16978,7 @@ def('service_roof','日翼维修铺霓虹屋顶',R,'cantilevered workshop roof, 
  const blue='134985',cream='efe9d5'
  q('b4b5ab',0,.123,.103,14.598,.247,6.186,.107,0,3)
  q(blue,0,.274,.104,14.651,.313,6.218,.127,0,3)
- q('!ffb425',0,.392,.104,14.672,.077,6.241,.031,0,2)
+ q('!ffb425',0,.393,.104,14.672,.084,6.241,.031,0,2)
  q('!69cfff',0,.167,.104,14.674,.047,6.244,.02,0,2)
  b('7d888e',0,.437,.107,14.242,.062,5.91)
  times(p.ribs,i=>b('919da2',14.067*((i+.5)/p.ribs-.5),.477,.119,.032,.046,5.851))
@@ -18797,8 +18798,8 @@ def('loft_storey','公寓双户标准层',B,'two studio apartments with a shared
   u('loft_studio',x,0,0,0,{mirror:s>0?1:0,variant:(n+(s>0?0:1))%3})
   u('loft_balcony',x,0,3.648,0,{mirror:s>0?1:0,variant:(n+(s>0?0:1))%3,seed:p.seed+3+s})
   for(let [c,y,h,out] of [[sea,n===1?-.092:-.121,n===1?.104:.186,.052],[milk,-.023,.067,.084],[copper,.043,.057,.026]]){
-   b(c,s*(6.241+out*.5),y,-1.418,out+.012,h,8.37)
-   b(c,s*3.785,y,-5.594-out*.5,4.978,h,out+.032)
+   b(c,s*(6.241+out*.5),y,-1.418,out+(c===milk?.021:.012),h,8.37)
+   b(c,s*3.785,y,-5.594-out*.5,c===milk?4.993:4.978,h,out+(c===milk?.043:.032))
   }
   let bright=(n===3&&s===1||n===1&&s===-1)
   light(x,2.34,.84,bright?'ffca87':n===2&&s<0?'8ecfdc':'ffb860',4.61,bright?1.08:n===1?.53:.765)
@@ -23995,7 +23996,7 @@ def('north_hall','北街通透店面',R,'Art Deco shopfront with recessed ticket
   const X=k?-3.45:3.45
   for(const [l,r,y] of [[-5,X-.92,0],[X+.92,5,0],[X-.92,X+.92,2.54]]){
    b(a,(l+r)/2,(H+y)/2,-3.411,r-l,H-y,.178)
-   b(e,(l+r)/2,(H+y)/2,-3.312,r-l,H-y,.022)
+   b(e,(l+r)/2,(H+y)/2,-3.312,r-l-.016,H-y,.022)
   }
   b('b48c64',X,.057,-3.649,2.13,.114,.324)
  }
@@ -24004,7 +24005,7 @@ def('north_hall','北街通透店面',R,'Art Deco shopfront with recessed ticket
  for(const s of pair){
   b(a,s*4.916,H/2,0,.168,H,6.823)
   b(e,s*4.816,H/2,0,.033,H,6.631)
-  b(c,s*4.848,.31,0,.353,.621,7)
+  b(c,s*4.848,.31,0,.353,.621,7.026)
   for(const z of [-3.38,-.219,3.307])b(c,s*5.004,H/2,z,.141,H,.23)
   for(const y of [.423,H-.33])b(gold,s*5.009,y,0,.097,.077,6.869)
   for(let j=0;j<16;j++)b(a,s*5.012,H-.93,-2.958+j*.35,.098,.793,.114)

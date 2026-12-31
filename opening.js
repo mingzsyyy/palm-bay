@@ -112,10 +112,12 @@
   vec2 uv=vec2(gl_FragCoord.x,screen.y-gl_FragCoord.y)/screen;
   float ratio=screen.x/screen.y;
   vec2 scale=min(vec2(1.),vec2(ratio/1.78776,1.78776/ratio));
-  vec2 shift=vec2(.009*sin(t*.103),.005*cos(t*.153));
-  vec2 p=(uv-.5)*scale*(.959+.012*cos(t*.1))+.5+shift;
+  vec2 shift=vec2(.018*sin(t*.29),.011*cos(t*.34));
+  vec2 p=(uv-.5)*scale*(.942+.016*cos(t*.24))+.5+shift;
   p.x+=.08*(1.-scale.x);
   vec3 c=texture(bay,p).rgb;
+  vec2 dx=vec2(1./2628.,0.),dy=vec2(0.,1./1470.);
+  c+=clamp(.15*(4.*c-texture(bay,p+dx).rgb-texture(bay,p-dx).rgb-texture(bay,p+dy).rgb-texture(bay,p-dy).rgb),-.048,.048);
   // The plate's original dark violet sky is isolated in chroma space.
   // Preserve green palm fronds, antennae, dark water and lit buildings.
   if(p.y<.495){
@@ -194,7 +196,7 @@
  reduced.addEventListener('change',refresh)
  gate.phase=phase=>{
   gate.dataset.phase=phase
-  active=phase==='menu'||phase==='load'
+  active=phase==='load'
   menu.inert=phase!=='menu'
   if(active)refresh()
   else {cancelAnimationFrame(frame);film?.dispose();film=null;canvas.hidden=true}

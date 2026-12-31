@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="棕榈湾 · Palm Bay — 雨夜海港漫游与三维街区编辑器"><title>棕榈湾 · Palm Bay</title>
-<link rel="preload" as="image" href="bay-night.png" fetchpriority="high"><link rel="stylesheet" href="opening.css">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stroll.css"><link rel="stylesheet" href="section-tool.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="stills.css"></head>
+<link rel="preload" as="image" href="bay-night.png" fetchpriority="high"><link rel="stylesheet" href="opening.css?v=29">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stroll.css"><link rel="stylesheet" href="section-tool.css"><script type="importmap">{"imports":{"./render.js":"./render.js?v=29","./recipe.js":"./recipe.js?v=29","./stroll.js":"./stroll.js?v=29","./prefill.js":"./prefill.js?v=29","three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="stills.css"></head>
 <body>
 <dialog id="bayGate" data-phase="load" aria-label="棕榈湾主菜单">
  <div class="vista" aria-hidden="true"><img alt="" fetchpriority="high" src="bay-night.png"><canvas></canvas><div class="shower"></div></div>
@@ -25,7 +25,7 @@
  </div>
  <div class="endBay"><strong>已退出游戏</strong><p>可以关闭此标签页了</p><button id="reopenBay">返回主菜单</button></div>
 </dialog>
-<script src="opening.js"></script>
+<script src="opening.js?v=29"></script>
 <header>
  <div class="brand"><svg width="52" height="43" viewBox="0 0 52 43"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#0a1727"/></svg><div>棕榈湾<small>PALM BAY</small></div></div><button type="button" id="menuHome">主菜单</button>
  <div class="history">
@@ -150,4 +150,4 @@
  <label>抬高 <input type="number" id="dropHeight" min="-65" max="65" step=".01" value="0" aria-label="放置高差"></label><button id="dropPlan">俯视</button><button id="dropNow" class="on">放到这里</button></div>
 </div>
 <dialog id="workbench" aria-label="地块搭建台"></dialog>
-<script type="module" src="app.js?v=28.1"></script></body></html>
+<script type="module" src="app.js?v=29"></script></body></html>

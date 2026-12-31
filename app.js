@@ -1389,6 +1389,10 @@ function showMain(){
  gate.phase('menu')
 }
 function closeMain(){
+ if(titleActive){
+  titleActive=false;view.cinematic(false);view.light($('#sky').value)
+  applyLayers();mark();map.mount()
+ }
  gate.phase('off')
  resize();dirty=true
 }
@@ -1472,8 +1476,30 @@ function measurement(t){
   images=0;firstTick=t
  }
 }
-let last=0,windTick=0,seaTick=0
+let last=0,windTick=0,seaTick=0,titleActive=false,titleTime=0
+const quietTitle=matchMedia('(prefers-reduced-motion: reduce)')
+function aerial(t){
+ if(!titleActive){
+  titleActive=true;titleTime=t
+  view.terrain(false,-999,-999);view.cover(false);view.cinematic(true);view.light('night');view.mark(null)
+  last=-100
+ }
+ if(t-last<39)return
+ last=t
+ const sec=quietTitle.matches?0:(t-titleTime)*.001
+ const angle=.415+.185*Math.sin(sec*.214),r=78+5*Math.cos(sec*.27)
+ camera.clearViewOffset()
+ camera.aspect=canvas.clientWidth/canvas.clientHeight
+ camera.near=.65;camera.far=440;camera.zoom=1;camera.fov=37
+ camera.position.set(r*Math.cos(angle),24+2.7*Math.sin(sec*.25),r*Math.sin(angle)+10)
+ camera.lookAt(-5,5.4,13.8)
+ camera.updateProjectionMatrix()
+ view.draw(t*.001,true,1,true,true)
+}
 function loop(t){
+ if(!document.hidden&&gate.open&&gate.dataset.phase==='menu'){
+  aerial(t);requestAnimationFrame(loop);return
+ }
  if(bench.open||document.hidden||gate.open&&gate.dataset.phase!=='load'){requestAnimationFrame(loop);return}
  tour.tick(t)
  const dry=tour.active()?tour.indoors():indoor||sheltered
