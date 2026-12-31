@@ -1,11 +1,33 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Palm Bay - Explore a miniature seaside town in 3D."><title>棕榈湾 · 街区编辑器</title>
+<meta name="description" content="棕榈湾 · Palm Bay — 雨夜海港漫游与三维街区编辑器"><title>棕榈湾 · Palm Bay</title>
+<link rel="preload" as="image" href="bay-night.png" fetchpriority="high"><link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stroll.css"><link rel="stylesheet" href="section-tool.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="stills.css"></head>
 <body>
+<dialog id="bayGate" data-phase="load" aria-label="棕榈湾主菜单">
+ <div class="vista" aria-hidden="true"><img alt="" fetchpriority="high" src="bay-night.png"><canvas></canvas><div class="shower"></div></div>
 <div id="loading"><div class="loadcard"><svg width="64" height="53" viewBox="0 0 52 43" aria-hidden="true"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#14263b"/></svg><h1>棕榈湾<span>PALM BAY</span></h1><progress aria-label="模型构建进度" id="loadBar" value="0" max="1"></progress><div><span id="loadTitle">准备街区</span><span id="loadNote"></span></div></div></div>
+
+ <div class="titleMenu" inert>
+  <svg class="sunSeal" viewBox="0 0 124 86" aria-hidden="true">
+   <defs><linearGradient id="sunsetBay" x2="0" y2="1"><stop stop-color="#ffcd8b"/><stop offset="1" stop-color="#ff795f"/></linearGradient></defs>
+   <g stroke="#ffcc9e" stroke-width="1.4"><path d="M6 50h18m76 0h18M9 33l15 5m76 0 15-5M22 16l10 11m60 0 10-11M40 5l5 12M79 17l5-12M62 1v12"/></g>
+   <path fill="url(#sunsetBay)" d="M27 55a35 35 0 1 1 70 0z"/>
+   <path fill="#07192a" d="M54 56Q59 33 74 24Q62 36 62 56ZM72 26Q53 11 39 36Q54 24 71 29Q48 27 46 46Q54 34 72 30Q69 44 83 51L76 30Q94 34 96 44Q96 29 77 27Q93 18 102 26Q94 10 76 24Q84 12 92 10Q78 7 72 24Q63 6 47 13Q65 15 72 26"/>
+   <g stroke="#8af1dc" stroke-width="3.2" stroke-linecap="round"><path d="M6 60h112M18 67h88M32 74h60M50 81h24"/></g>
+  </svg>
+  <h1>棕榈湾</h1><div class="subtitle"><span>PALM BAY</span></div>
+  <nav aria-label="主菜单">
+   <button id="bayStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:currentColor" d="M6 4l14 8-14 8z"/></svg>开始游戏</button>
+   <button id="bayEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5l6-2 7 2.5 6-2v15l-6 2.5-7-2.5-6 2zM8.5 3v15.5m7-13V21"/></svg>编辑地图</button>
+   <button id="bayQuit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H4v18h6m6-14 5 5-5 5m5-5H9"/></svg>退出游戏</button>
+  </nav>
+ </div>
+ <div class="endBay"><strong>已退出游戏</strong><p>可以关闭此标签页了</p><button id="reopenBay">返回主菜单</button></div>
+</dialog>
+<script src="opening.js"></script>
 <header>
- <div class="brand"><svg width="52" height="43" viewBox="0 0 52 43"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#0a1727"/></svg><div>棕榈湾<small>PALM BAY</small></div></div><span class="pageName">街区编辑器</span>
+ <div class="brand"><svg width="52" height="43" viewBox="0 0 52 43"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#0a1727"/></svg><div>棕榈湾<small>PALM BAY</small></div></div><button type="button" id="menuHome">主菜单</button>
  <div class="history">
   <button id="undo" title="撤销  Ctrl + Z" aria-label="撤销"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a7 7 0 0 1 7 7"/></svg></button>
   <button id="redo" title="重做  Ctrl + Shift + Z" aria-label="重做"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M21 11H10a7 7 0 0 0-7 7"/></svg></button>
@@ -128,4 +150,4 @@
  <label>抬高 <input type="number" id="dropHeight" min="-65" max="65" step=".01" value="0" aria-label="放置高差"></label><button id="dropPlan">俯视</button><button id="dropNow" class="on">放到这里</button></div>
 </div>
 <dialog id="workbench" aria-label="地块搭建台"></dialog>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js?v=28"></script></body></html>

@@ -1327,6 +1327,9 @@ function audioGesture(e){
 }
 addEventListener('keydown',audioGesture,true)
 addEventListener('pointerdown',audioGesture,true)
+// Starting from the title uses North Street. Editor previews keep the selected shot.
+let startingAtCrossing=false,fromTitle=false,changingView=false
+const gate=$('#bayGate')
 const tour=walker({audio,button:$('#walk'),playButton:$('#play'),canvas,view,orbit,invalidate:()=>dirty=true,
  initial(){
   const grid=survey,n=node(selected),{x,z}=camera.position
@@ -1351,14 +1354,21 @@ const tour=walker({audio,button:$('#walk'),playButton:$('#play'),canvas,view,orb
    sandbar:{x:-41.35,z:28.29,yaw:85,pitch:-4},
    fruitplaza:{x:-12.18,z:-51.61,yaw:166,pitch:-7}
   })[shots[current][0]]:null
-  return {destination,arrival,origin:[grid.x,grid.z],columns:grid.width,rows:grid.rows,sea:grid.sea,height:state.height,home,nodes:state.world}
+  const start=startingAtCrossing?{x:-18.75,z:-41.12,yaw:0,pitch:.5}:null
+  return {destination:start?undefined:destination,arrival:start??arrival,origin:[grid.x,grid.z],columns:grid.width,rows:grid.rows,sea:grid.sea,height:state.height,home:start??home,nodes:state.world}
  },
  begin(){
   placements.cancel();sounding.close();detail.open=false;view.cover(false,false);down=null
   $('#playStops .hotkeys')?.before(renderProfile)
   applyDisplay()
+  if(startingAtCrossing&&$('#leaveBay'))$('#leaveBay').title='退出游戏并返回主菜单'
  },
- finish(){$('#lightPanel').append(renderProfile);applyDisplay();applyLayers();mark();map.mount()}
+ finish(){
+  $('#lightPanel').append(renderProfile);applyDisplay();applyLayers();mark();map.mount()
+  const back=fromTitle&&!changingView
+  fromTitle=false
+  if(back)showMain()
+ }
 })
 const sounding=sectionTool({
  button:$('#profileTool'),canvas,view,map:()=>$('#plotMap'),
@@ -1369,11 +1379,45 @@ const sounding=sectionTool({
  initial:g=>g.cell>=0?null:[[-6,0],[-6,61]],
  refit(){if(map.open()&&!tour.active()&&(current===6&&!focus||focus&&node(selected)?.id.startsWith('tile_')))setCamera()}
 })
+function address(hash){
+ history.replaceState(null,'',location.pathname+location.search+hash)
+}
+function showMain(){
+ placements.cancel();sounding.close();detail.open=false;down=null
+ ambience?.set(false)
+ address('#menu')
+ gate.phase('menu')
+}
+function closeMain(){
+ gate.phase('off')
+ resize();dirty=true
+}
+$('#menuHome').onclick=showMain
+$('#bayEdit').onclick=()=>{
+ closeMain()
+ address('#'+(map.open()?'terrain':shots[current][0]))
+ if(audioWanted)startSound().set(true)
+}
+$('#bayStart').onclick=()=>{
+ closeMain()
+ if(map.open())setEditor(false)
+ $('#sky').value='night';$('#sky').onchange()
+ weather=1;$('#rain').textContent='细雨'
+ address('#play')
+ startingAtCrossing=fromTitle=true
+ try{tour.start(true)}finally{startingAtCrossing=false}
+}
 function navigate(){
- placements.cancel();tour.stop()
+ changingView=true
+ try{placements.cancel();tour.stop()}finally{changingView=false}
+ if(gate.open&&gate.dataset.phase!=='load')closeMain()
  const [id,part]=location.hash.slice(1).split('/')
  if(id!=='terrain'&&map.open()&&state.types.has(id)&&!id.startsWith('tile_'))setEditor(false)
- if(id==='play'){goShot(0);tour.start(true);return}
+ if(!id||id==='menu'||id==='play'){
+  goShot(0)
+  if(gate.dataset.phase!=='load')showMain()
+  return
+ }
  if(id==='terrain'){
   if(!map.open())setEditor(true)
   const c=surveyCells.find(c=>c.address===part?.toUpperCase())
@@ -1430,7 +1474,7 @@ function measurement(t){
 }
 let last=0,windTick=0,seaTick=0
 function loop(t){
- if(bench.open||document.hidden){requestAnimationFrame(loop);return}
+ if(bench.open||document.hidden||gate.open&&gate.dataset.phase!=='load'){requestAnimationFrame(loop);return}
  tour.tick(t)
  const dry=tour.active()?tour.indoors():indoor||sheltered
  const rain=dry?0:weather
@@ -1448,5 +1492,6 @@ function loop(t){
 loop(0)
 const loadReport=(parallel?parallel+' 线程':'单线程')+' · 预备 '+Math.round(built-startup)+' ms · 组装 '+Math.round(assembled-built)+' ms · 链接 '+Math.round(linkTime)+' ms · 初帧 '+Math.round(performance.now()-startup)+' ms'
 if(performanceReadout)performanceReadout.textContent=loadReport
-$('#loading').remove()
+if(['','#menu','#play'].includes(location.hash))gate.phase('menu')
+else gate.phase('off')
 
