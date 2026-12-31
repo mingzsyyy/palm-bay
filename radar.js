@@ -92,6 +92,14 @@ export function radar(ctx,position,small,large,points,visited){
   }
   points.forEach((_,i)=>{if(!full||choice!==i)icon(i)})
   if(full&&choice>=0)icon(choice)
+  for(const enemy of ctx.hostiles||[]){
+   if(!enemy.hp)continue
+   let [u,v]=project(enemy.x,enemy.z)
+   const d=Math.hypot(u-cx,v-cy),r=full?6:10
+   if(!full&&d>cx-21){u=cx+(u-cx)*(cx-21)/d;v=cy+(v-cy)*(cx-21)/d}
+   g.beginPath();g.arc(u,v,r,0,7);g.fillStyle=enemy.wind>0?'#ffbf57':'#ff4640'
+   g.strokeStyle='#431220';g.lineWidth=full?2:4;g.fill();g.stroke()
+  }
   if(full)drawArrow(g,px,py,true)
   drawNorth(g,full,cx,cy,W)
  }
@@ -126,7 +134,7 @@ export function radar(ctx,position,small,large,points,visited){
  return {turn(a){
   if(!prev||yaw!==a)needle.style.transform='rotate('+(Math.PI-a)+'rad)'
   yaw=a
-  const key=Math.round(position.x*48)+','+Math.round(position.z*48)+','+visited.size
+  const key=Math.round(position.x*48)+','+Math.round(position.z*48)+','+visited.size+','+(ctx.hostiles?Math.floor(performance.now()/155):0)
   if(prev===key)return
   prev=key;draw(false)
  },map(i=-1){choice=i;draw(true)}}

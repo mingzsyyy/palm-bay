@@ -8,10 +8,10 @@
 #bayGate:not([open]){display:none}
 #bayGate::backdrop{background:#071422}
 #bayGate .vista{position:absolute;inset:0;display:block;overflow:hidden;background:linear-gradient(#0b132d,#164257)}
-#bayGate .vista img,#bayGate canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;cursor:default}
+#bayGate .vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;cursor:default}
 #bayGate .vista:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020d1afc 0%,#031222eb 15%,#041927a8 28%,#091a2b33 46%,transparent 67%),linear-gradient(#02081630,transparent 36%,transparent 74%,#02101d9e);transition:opacity .95s}
 #bayGate[data-phase="load"] .vista:after{opacity:0}
-#bayGate #loading{position:absolute;inset:0;background:radial-gradient(ellipse at center,#05102168,#020c1aaf),#0513254a;z-index:2;opacity:1;transition:opacity .78s,visibility .78s;pointer-events:none}
+#bayGate #loading{position:absolute;inset:0;background:radial-gradient(ellipse at center,#061529b8,#0716285e),#09192c7a;z-index:2;opacity:1;transition:opacity .78s,visibility .78s;pointer-events:none}
 #bayGate:not([data-phase="load"]) #loading{visibility:hidden;opacity:0}
 #bayGate .loadcard{width:clamp(272px,25vw,470px);gap:12px;text-shadow:0 2px 18px #021423}
 #bayGate .loadcard>svg{width:clamp(48px,4vw,88px);height:auto;fill:none;stroke:none;filter:drop-shadow(0 2px 16px #f39d7770)}
@@ -58,3 +58,15 @@ body:has(#bayGate[open][data-phase=menu]) :is(header,aside,article,footer,main>:
 @media(max-height:540px){#bayGate .titleMenu{width:174px;left:6vw}#bayGate .sunSeal{width:21%}#bayGate .titleMenu h1{font-size:36px}#bayGate nav{margin-top:10%;gap:6px}#bayGate nav button{height:40px;font-size:15px}}
 @media(max-aspect-ratio:1/1){#bayGate .titleMenu{left:6vw;top:58%}#bayGate .vista:after{background:linear-gradient(90deg,#021020d9,transparent),linear-gradient(0deg,#031321cc,transparent 85%)}}
 @media(prefers-reduced-motion:reduce){#bayGate .shower{animation:none}#bayGate *{transition:none!important}}
+
+#bayGate .runway{position:relative;overflow:hidden;border-radius:5px;margin-top:clamp(16px,1.6vw,34px)}
+#bayGate .runway #loadBar{margin:0;height:5px}
+#bayGate .runway:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 21%,#8bf8ea52 37%,#fffc 50%,#b2edff55 56%,transparent 72%);transform:translateX(-80%)}
+@keyframes tideRun{to{transform:translateX(80%)}}
+@keyframes tideSeal{0%,100%{transform:translateY(2px) scale(.96);opacity:.76}50%{transform:translateY(-5px) scale(1.05);opacity:1}}
+@keyframes tideView{from{transform:scale(1.045)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ #bayGate[data-phase=load] .runway:after{will-change:transform;animation:tideRun 1.42s infinite linear}
+ #bayGate[data-phase=load] .loadcard>svg{will-change:transform,opacity;animation:tideSeal 1.78s infinite ease-in-out}
+ #bayGate[data-phase=load] .vista img{animation:tideView 15s ease-out both}
+}

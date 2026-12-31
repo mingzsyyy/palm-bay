@@ -95,3 +95,32 @@ export function mouseLook(){
  }
  return {reset,sample,leave,active:()=>!!(horizontal||vertical),yaw:dt=>horizontal*dt*2.31,pitch:dt=>vertical*dt*1.28}
 }
+
+// The arc is in world metres, not an animation relative to the ground. A
+// descending stair stretches the flight, a rising one catches the feet early.
+export function jumpMotion(){
+ let y=0,v=0,air=false,settle=0
+ return {
+  get airborne(){return air},
+  get active(){return air||settle>0},
+  launch(base){
+   if(air||settle>.085)return false
+   y=base;v=4.55;air=true;settle=0
+   return true
+  },
+  advance(dt,base,limit){
+   if(air){
+    const n=Math.max(1,Math.ceil(dt*100)),t=dt/n
+    for(let i=0;i<n;i++){
+     y+=(v-8.9*t)*t;v-=17.8*t
+     if(y>base+limit){y=base+limit;v=Math.min(0,v)}
+     if(y<=base&&v<=0){air=false;settle=.17;break}
+    }
+    if(air)return Math.max(base,y)
+   }else settle=Math.max(0,settle-dt)
+   const s=settle/.17
+   return base-.082*s*Math.sin(Math.PI*s)
+  },
+  reset(){air=false;y=v=settle=0}
+ }
+}

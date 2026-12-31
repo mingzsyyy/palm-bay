@@ -57,9 +57,9 @@ export async function prepareDistrict(cache,progress){
  let src
  try{
   const {plan,thread}=window.resources??{}
-  const tasks=plan??await fetch('./prefill-plan.json?v=29').then(r=>r.json())
+  const tasks=plan??await fetch('./prefill-plan.json?v=34').then(r=>r.json())
   const list=distribute(tasks,max)
-  src=thread?URL.createObjectURL(new Blob([thread],{type:'text/javascript'})):new URL('./prefill-worker.js?v=29',import.meta.url)
+  src=thread?URL.createObjectURL(new Blob([thread],{type:'text/javascript'})):new URL('./prefill-worker.js?v=34',import.meta.url)
   const budget=list.reduce((s,a)=>s+a.cost,0)
   let done=0
   await Promise.all(list.map(({rows},j)=>new Promise((resolve,reject)=>{

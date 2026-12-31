@@ -67,6 +67,20 @@ export function makeSound(button,environment){
  let foot=1
  function cue(type,kind=''){
   if(!active||ctx.state!=='running')return
+  if(type==='body'){
+   // Damped low transient, followed by a short, broad cloth rustle.
+   const r=.87+Math.random()*.22
+   hit(138*r,46,.158,.29)
+   hit(357*r,94,.145,.72,.001,true)
+   hit(928*r,286,.113,.39,.007,true)
+   hit(1420*r,377,.162,.141,.024,true)
+   return
+  }
+  if(type==='fall'){
+   hit(104,42,.263,.174);hit(222,66,.251,.46,.012,true)
+   hit(848,156,.234,.179,.021,true)
+   return
+  }
   if(type==='step'){
    const plank=/梯|桥|栈|廊|平台|木/.test(kind),inside=environment().indoors
    const a=.91+.2*Math.random(),pan=(foot*=-1)*.17
@@ -103,5 +117,5 @@ export function makeSound(button,environment){
  }
  setInterval(level,250)
  document.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,select,summary'))cue('tap')},true)
- return {ctx,cue,set,enabled:()=>active}
+ return {ctx,main,cue,set,enabled:()=>active}
 }

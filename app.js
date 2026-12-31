@@ -1146,7 +1146,7 @@ function openSheet(atlas=false){
  bench.setAttribute('aria-label',iframe.title)
  const doc=window.resources?.[atlas?'atlas':'bench']
  if(doc)iframe.srcdoc=doc
- else iframe.src=atlas?'./atlas.html':'./plot-demo.html'
+ else iframe.src=atlas?'./atlas.html':'./plot-demo.html?v=34'
  bench.replaceChildren(iframe);bench.showModal()
  resumeSound=ambience?.ctx.state==='running'
  if(resumeSound)ambience.ctx.suspend()
@@ -1240,7 +1240,7 @@ function inspector(top=true){
  $('#kind').textContent=p.family+(root?'':groupOf(selected)?'  /  组合':'  /  单件')
  $('.intro h1').textContent=titleOf(selected)
  $('#tag').textContent=id
- $('#zip').href='packs/'+id+'.zip';$('#zip').download=id+'.zip'
+ $('#zip').href='packs/'+id+'.zip?v=34';$('#zip').download=id+'.zip'
  $('#download').hidden=root
  if(!$('#glb').disabled)$('#glb').textContent=root?'导出整景 GLB':'导出当前实例 GLB'
  $('#controlTitle').textContent=cell?'地块参数':'模型参数'
@@ -1309,6 +1309,7 @@ import {makeSound} from './soundscape.js'
 let ambience=null,audioWanted=null,playingSound=false
 const startSound=()=>ambience??=makeSound($('#sound'),()=>({indoors:tour.active()?tour.indoors():indoor||sheltered,weather,wind:windEnabled}))
 const audio={
+ channel:startSound,
  start(){
   playingSound=true
   if(audioWanted!==false&&navigator.userActivation?.isActive)startSound().set(true).then(()=>dirty=true)
@@ -1354,7 +1355,7 @@ const tour=walker({audio,button:$('#walk'),playButton:$('#play'),canvas,view,orb
    sandbar:{x:-41.35,z:28.29,yaw:85,pitch:-4},
    fruitplaza:{x:-12.18,z:-51.61,yaw:166,pitch:-7}
   })[shots[current][0]]:null
-  const start=startingAtCrossing?{x:-18.75,z:-41.12,yaw:0,pitch:.5}:null
+  const start=startingAtCrossing?{x:-18.75,z:-41.12,yaw:0,pitch:-.18}:null
   return {destination:start?undefined:destination,arrival:start??arrival,origin:[grid.x,grid.z],columns:grid.width,rows:grid.rows,sea:grid.sea,height:state.height,home:start??home,nodes:state.world}
  },
  begin(){
@@ -1515,7 +1516,10 @@ function loop(t){
  }
  requestAnimationFrame(loop)
 }
+stage('绘制首帧',.965,'渲染海湾夜景')
+await breathe()
 loop(0)
+stage('街区就绪',1,'')
 const loadReport=(parallel?parallel+' 线程':'单线程')+' · 预备 '+Math.round(built-startup)+' ms · 组装 '+Math.round(assembled-built)+' ms · 链接 '+Math.round(linkTime)+' ms · 初帧 '+Math.round(performance.now()-startup)+' ms'
 if(performanceReadout)performanceReadout.textContent=loadReport
 if(['','#menu','#play'].includes(location.hash))gate.phase('menu')

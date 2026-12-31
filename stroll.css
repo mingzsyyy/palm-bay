@@ -19,12 +19,19 @@ body[data-playing] #stage,body[data-playing] #stage:active{cursor:crosshair}
 body[data-playing]:has(#playPanel .sight[hidden]) #stage{cursor:default}
 #playPanel{position:fixed;inset:0;pointer-events:none;z-index:95;color:#fff;font:600 14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif;--x:2.65vw;--y:3.9vh;--radar:clamp(176px,min(19vw,29vh),310px)}
 #playPanel kbd{display:inline-block;background:#fcfcf9;color:#161718;font:800 13px/21px Arial,sans-serif;text-align:center;min-width:22px;padding:0 4px;border-radius:3px;box-shadow:0 2px 0 #92928f;text-shadow:none;margin:0 8px 0 0}
-#contextLine,#playToast{position:absolute;top:var(--y);left:var(--x);max-width:37vw;background:#0b0c0ee0;padding:8px 15px;color:#f7f7f4;line-height:31px}
+#playToast{position:absolute;top:var(--y);left:var(--x);max-width:37vw;background:#0b0c0ee0;padding:8px 15px;color:#f7f7f4;line-height:31px}
 #playToast{left:50%;transform:translateX(-50%);color:#ffe1a0;line-height:22px;top:12vh}
 #playPanel .sight{position:absolute;top:50%;left:50%;width:5px;height:5px;margin:-2.5px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #10111399,0 0 4px #121418}
 #playRadar{position:absolute;width:var(--radar);aspect-ratio:1;left:var(--x);top:var(--y);background:#141a20ed;box-shadow:0 2px 9px #0006,inset 0 0 0 1px #ffffff47;border-radius:50%}
 #playPanel #playRadar canvas{position:absolute;inset:6%;width:88%;height:88%;border-radius:50%;opacity:.94;box-shadow:0 0 0 1px #ffffff55}
-#contextLine{top:calc(var(--y) + var(--radar) + 14px);padding:5px 12px}
+#contextLine{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+ width:max-content;max-width:min(56vw,356px);text-align:left;padding:8px 13px;border-radius:8px;line-height:1.65;
+ background:linear-gradient(105deg,#03151fd1,#092531a1);border:1px solid #c9fff34d;
+ box-shadow:0 4px 16px #00101f47,inset 3px 0 #83ecdcda;color:#fff;font-size:clamp(13px,1.1vw,18px);text-shadow:0 1px 3px #000a}
+#playPanel #contextLine kbd{vertical-align:1px;background:#a5ffea;color:#0c2831;box-shadow:0 2px #317e78}
+#contextLine>div+div{margin-top:4px;font-size:.88em;color:#ddf6ff}
+#playPanel:has(.ended) #contextLine{display:none}
+@media(max-width:760px){#playPanel #bayKeys{font-size:10px;white-space:normal;width:min(94vw,485px);padding:5px 8px}}
 #playRadar .gameProgress{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:5;stroke:#72dfa1}
 #playRadar .gameProgress path+path{stroke:#f8c45f}
 #playRadar:before{content:"";position:absolute;inset:.75%;border-radius:50%;background:conic-gradient(transparent 0 30%,#56472c 30% 49.4%,transparent 49.4% 50.6%,#264336 50.6% 70%,transparent 70%);mask:radial-gradient(circle,transparent 66.8%,black 67.2%)}
@@ -75,3 +82,27 @@ body[data-playing]:has(#playPanel .sight[hidden]) #stage{cursor:default}
 #playPanel #resumeBay button{display:block;width:100%;background:#92eed1;color:#102831;text-align:center;margin-bottom:8px}
 #bayKeys{top:auto;bottom:var(--y);font-size:12px;padding:8px 14px;color:#dddfe4;background:#07101ca6}
 @media(max-width:800px){#bayKeys{bottom:10px} .district{bottom:60px} #playPanel{--radar:min(39vw,195px)} #playPanel .expedition{font-size:12px;gap:5px}}
+
+#operation{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 6px #020b16}
+#operation .visor{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 48%,#ef352baf);opacity:0}
+#operation .combatStats{position:absolute;bottom:var(--y);left:var(--x);display:flex;align-items:center;gap:12px;padding:9px 16px;background:linear-gradient(100deg,#051725df,#06152988);border-left:2px solid #85e9cc;color:#e3fffa;letter-spacing:.06em;font:700 14px system-ui}
+#operation meter{width:clamp(68px,7vw,144px);height:11px}
+#operation meter::-webkit-meter-bar{background:#39414a;border:0}
+#operation meter::-webkit-meter-optimum-value{background:#84ead1}
+#operation.low meter::-webkit-meter-optimum-value{background:#ff7256}
+#operation em{font:600 12px system-ui;color:#ffcf94;display:flex;align-items:center}
+#operation em strong{font-size:23px;line-height:1}
+#operation .radio,#operation .outcome{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#operation .radio{top:9%;padding:8px 18px;color:#fff1d8;background:linear-gradient(90deg,transparent,#091725de 16% 84%,transparent);letter-spacing:.12em}
+#operation .reticle{position:absolute;left:50%;top:50%;height:23px;width:23px;transform:translate(-50%,-50%);background:linear-gradient(#fff,#fff) center top/2px 5px,linear-gradient(#fff,#fff) center bottom/2px 5px,linear-gradient(#fff,#fff) left center/5px 2px,linear-gradient(#fff,#fff) right center/5px 2px;background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #000)}
+#operation .hit{transform:translate(-50%,-50%) rotate(45deg) scale(1.53)}
+#operation .hit.kill{filter:drop-shadow(0 0 3px red) sepia(1) saturate(12)}
+#operation .outcome{top:39%;width:100%;padding:30px 0;background:linear-gradient(90deg,transparent,#071423eb 32% 68%,transparent);color:#ffe7ba}
+#operation .outcome strong{display:block;font-size:clamp(24px,2.15vw,46px);letter-spacing:.14em;margin-bottom:19px}
+#operation .outcome small{color:#99f1da;font-size:16px}
+#playPanel:has(.ended) :is(.sight,#bayKeys,.radio,.district){display:none!important}
+@media(max-width:1050px){#operation .combatStats{bottom:68px}#operation .radio{top:24%}}
+
+#operation .bearing{position:absolute;left:50%;top:50%;width:clamp(128px,25vh,312px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from -27deg,transparent,#ff4935 22deg,#ffd092 27deg,#ff4935 32deg,transparent 54deg);mask-image:radial-gradient(closest-side,transparent 81%,black 97%)}
+
+#playPanel:has(#operation.aimed) :is(.sight,#bayKeys){opacity:0}

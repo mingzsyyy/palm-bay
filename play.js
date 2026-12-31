@@ -303,7 +303,7 @@ export function playWorld(nodes,support,model){
    o.position.set(0,0,0);o.rotation.y=0;o.scale.y=1;o.updateMatrixWorld()
   }
  }
- return {all,visited,stops,spawn,nearby,occupied,toggle,tick,reachable,obstacle:wall,test,walk,locate,reset}
+ return {blocksShot:(d,x,z)=>doorBlocks(d,x,z,d.y,true),all,visited,stops,spawn,nearby,occupied,toggle,tick,reachable,obstacle:wall,test,walk,locate,reset}
 }
 export const waypoints={
  sunset_fair:{title:'西湾餐车',x:-53.72,z:-12.35,yaw:91,pitch:-7},

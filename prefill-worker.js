@@ -1,4 +1,4 @@
-import {catalog,prepareModel,surfaceLabels} from './recipe.js?v=29'
+import {catalog,prepareModel,surfaceLabels} from './recipe.js?v=34'
 // No renderer or transient placement state. Transfer only the local buffers
 // from recipes that have serializable placement instructions. All placement,
 // linking, terrain edges and current overrides are resolved on the main thread.

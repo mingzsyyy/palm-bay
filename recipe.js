@@ -5108,7 +5108,7 @@ def('record_sleeve','抽象唱片封套',P,'illustrated vinyl sleeve, geometric 
 })
 def('record_wall','背光唱片墙',P,'face out album display, under-shelf lighting, LP backstock',{bays:['货架跨数',8,6,11],seed},({box:b,rnd,use:u},p)=>{
  const n=p.bays,w=.408*n+.077,walnut='8f5534',edge='d5985d'
- b('422e29',0,1.416,-.184,w,2.832,.046)
+ b('422e29',0,1.416,-.184,w-.018,2.832,.046)
  for(let x of [-(w-.055)/2,(w-.055)/2])b(walnut,x,1.438,-.015,.055,2.876,.371)
  b('252e30',0,.057,0,w-.069,.114,.344)
  for(let j=0;j<4;j++){
@@ -5134,7 +5134,7 @@ def('record_wall','背光唱片墙',P,'face out album display, under-shelf light
  })
  b(walnut,0,2.649,.018,w+.081,.101,.494)
  b('!ffd89a',0,2.585,.19,w-.129,.016,.062)
- b('114648',0,2.839,-.002,w,.313,.313)
+ b('114648',0,2.839,-.002,w+.023,.313,.313)
  b(label(n===7?(p.seed%2?'FUNK  AND  BEATS':'SOUL  AND  JAZZ'):'STAFF  PICKS','124546','ffdda4'),0,2.838,.161,1.987,.266,.023)
  for(let s of pair)for(let y of [2.794,2.864])b('bea06f',s*(w/4+.513),y,.169,w/2-1.123,.019,.026)
 })
@@ -7383,7 +7383,7 @@ def('inn_stair','胡桃木大堂楼梯',R,'open stringer stair, brass rods and c
  times(n,i=>{
   let x=-2.919+(i+.5)*w,y=h*(i+1)
   b('a46a44',x,y-.03,0,w,.06,1.284)
-  b('80482f',x-w*.5+.017,y-h*.5,0,.034,h,1.284)
+  b('80482f',x-w*.5+.021,y-h*.5-.03,0,.034,h-.06,1.273)
   b(gold,x-w*.46,y-.007,0,.018,.012,1.29)
   for(let z of [-.602,.602]){
    rod(g,[x,y,z],[x,y+.893,z],.015)
@@ -9689,7 +9689,7 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
  const add=(A,B,f=1)=>[A[0]+f*B[0],A[1]+f*B[1],A[2]+f*B[2]]
  const mix=(A,B,f)=>add(A,sub(B,A),f)
  const up=[0,1,0],bark=['76513f','704b38','79533e','7d5b43','694936','78553f']
- const palette=['1a463c','215741','286949','337951','408755','57965d','709e60','8aad60']
+ const palette=['102f2c','134435','205c40','2b7644','468944','72a94c','9fbc56','c0c667']
  // Reserve the pavement under all side branches. Roll the crown inward gradually
  // at the limits, instead of trimming every shoot to a single flat silhouette.
  const floor=Math.max(2.27,h-.684*r),soft=floor+.204*r,ceiling=h+.68*r
@@ -9758,18 +9758,18 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
  const blade=(P,D,L,young,light,growth)=>{
   const axis=unit(D),right=unit(cross(up,axis)),out=unit(cross(axis,right))
   const turn=(rnd()-.5)*2.28,side=add(right.map(v=>v*cos(turn)),out,sin(turn))
-  const face=unit(cross(axis,side)),width=L*(.414+.113*rnd()),cup=.076+.107*rnd()
-  const wave=rnd()*tau,bias=.13*(rnd()-.5),tip=.025+.147*rnd(),freq=rnd()
+  const face=unit(cross(axis,side)),width=L*(.241+.125*rnd()),cup=.099+.092*rnd()
+  const wave=rnd()*tau,bias=.13*(rnd()-.5),tip=.083+.138*rnd(),freq=rnd()
   const H=(P[1]-h)/r,crownN=unit([P[0],(P[1]-h+.064*r)*1.054,P[2]])
-  const grade=Math.max(0,Math.min(7,Math.floor(2.37+1.56*H+light+.96*rnd()+.52*face[1])))
-  const red=young&&growth>.803,vein=(light>.33||H>0)&&rnd()<.74
+  const grade=Math.max(0,Math.min(7,Math.floor(1.77+1.79*H+light+2.84*rnd()+.69*face[1])))
+  const red=young&&growth>.68,vein=(light>.33||H>0)&&rnd()<.74
   const tone=red?(growth>.917?'a5663e':'a08145'):palette[grade]
   const edge=vein?(red?'bf855c':grade>4?'afa65d':grade>2?'9d754b':'885637'):tone
   const point=(t,k)=>{
-   const sag=L*(tip*sin(pi*t)-cup*k*k+.024*sin(2*pi*t+wave)*k)
+   const sag=L*(tip*sin(pi*t)-cup*k*k+.063*sin(2*pi*t+wave)*k-.064*t*t)
    const S=add(add(add(P,axis,L*(t+bias*k*k)),side,width*k),face,sag)
    const B=t===0?P:crown(...S)
-   const d=add(add(face,axis,-tip*pi*cos(pi*t)),side,k*(.25+cup))
+   const d=add(add(face,axis,-tip*pi*cos(pi*t)),side,k*(.62+cup))
    const N=add(add(d.map(v=>v*.565),crownN,.626),up,.092*t)
    return [[...B,t**1.38],N]
   }
@@ -9778,14 +9778,14 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
    leaf(c,()=>V[j++][1],freq,...V.map(v=>v[0]))
   }
   const foot=point(0,0),end=point(1,0),m=vein?.022:0,A=point(.478,m),B=point(.478,-m)
-  const K=young?5:6
+  const K=young?4:6
   for(let s of pair){
    let prev=foot
    const center=s===1?A:B
    for(let j=1;j<=K;j++){
     const angle=pi*j/K,t=.5-.5*cos(angle)
-    const next=j===K?end:point(t,s*sin(angle)*(.976+.051*cos(wave+j*2.1)+.09*(.5-t)))
-    if(vein&&!young&&freq>.621&&(j===3||j===5)){
+    const next=j===K?end:point(t,s*sin(angle)*(.952+.092*cos(wave+j*2.1)+.58*(.5-t)))
+    if(vein&&!young&&freq>.34&&(j===2||j===4||j===5)){
      // Split the existing surface for short lateral veins. No duplicate cards.
      const toward=(B,t)=>[center[0].map((x,k)=>x+t*(B[0][k]-x)),mix(center[1],B[1],t)]
      const Q=toward(next,.042),D=toward(prev,.797)
@@ -9799,22 +9799,53 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
   }
   if(vein){emit(edge,foot,A,B);emit(edge,B,A,end)}
  }
+ // Secondary sprays fill the inner forks and alternate along the outer shoots.
+ // Small leaves share the vein ridge and are just four quads per blade.
+ const sprays=[]
+ const feather=(start,end,orientation,level,n)=>{
+  const stem=unit(sub(end,start)),u=unit(cross(stem,Math.abs(stem[1])<.94?up:[1,0,0]))
+  const v=unit(cross(stem,u))
+  for(let i=0;i<n;i++){
+   const f=(i+.74)/n,t=orientation+i*2.39996+.31*rnd()
+   const P=mix(start,end,f),D=add(add(u.map(x=>x*cos(t)),v,sin(t)),stem,.33+.83*f)
+   D[1]+=.17+.29*f
+   const d=unit(D),lat=unit(cross(d,up)),normal=unit(cross(lat,d))
+   const L=r*(.077+.052*rnd())*(1.12-.26*f),W=L*(.269+.076*rnd())
+   const phase=rnd(),turn=.89*(rnd()-.5)
+   const tilt=add(lat.map(x=>x*cos(turn)),normal,sin(turn))
+   const shade=Math.max(0,Math.min(6,Math.floor(1.19+level+1.36*(P[1]-h)/r+2.4*rnd()+f)))
+   const a=palette[shade],b=palette[shade+1]
+   function point(q,k,s){
+    const base=add(add(P,d,L*q),normal,L*s)
+    return [...crown(...add(base,tilt,k*W)),q]
+   }
+   const A=point(0,0,0),M=point(.484,0,.145),Z=point(1,0,-.11)
+   const outside=unit([P[0],P[1]-h+.33*r,P[2]])
+   for(const k of pair){
+    const N=add(add(outside,normal,.77),tilt,.57*k)
+    const U=point(.31,k*.91,.022),V=point(.691,k*.78,-.032)
+    const paint=k<0&&phase>.41?b:a
+    leaf(paint,()=>N,phase,A,U,V,M)
+    leaf(paint,()=>N,phase,M,V,Z)
+   }
+  }
+ }
  // Five unequal, staggered scaffolds plus a lighter, displaced leader.
  // The openings between side shoots continue up into the outer canopy.
  let serial=0
- const count=69,foliage=5*p.density
+ const count=92,foliage=Math.floor(8.1*p.density)
  const windward=[load*r*cos(wind),0,load*r*sin(wind)]
  for(let a=0;a<6;a++){
   const top=a===5,T=phase+2.39996*a+.268*(rnd()-.5),c=cos(T),s=sin(T)
   const side=[-s,0,c],root=profile(top?11/14:.485+.062*a)
-  const arm=top?.128:.502-.029*a+.147*rnd(),height=top?.404+.119*sin(wind):-.154+.084*a+.217*(rnd()-.5)
+  const arm=top?.128:.464-.029*a+.226*rnd(),height=top?.404+.119*sin(wind):-.154+.084*a+.217*(rnd()-.5)
   const radial=(d,v,q)=>crown(...add([r*(c*d-s*q),h+v*r,r*(s*d+c*q)],windward,.7+v))
   const shoulder=radial(arm,height,0)
-  const elbow=add(mix(root,shoulder,.486),side,.137*(rnd()-.5))
+  const elbow=add(mix(root,shoulder,.486),side,.413*(rnd()-.5))
   elbow[0]*=.84;elbow[2]*=.84
   elbow[1]=Math.max(elbow[1],Math.min(2.329,shoulder[1]-.081))
-  const bend=add(mix(elbow,shoulder,.567),side,.141*(rnd()-.5))
-  bend[1]=Math.max(Math.min(2.292,shoulder[1]),bend[1]-.046)
+  const bend=add(mix(elbow,shoulder,.567),side,.356*(rnd()-.5))
+  bend[1]=Math.max(Math.min(2.292,shoulder[1]),bend[1]-.116)
   branch([root,elbow,bend,shoulder],[.088,.068,.049,.033],12)
   const sector=3.14*rnd()
   times(top?3:4,j=>{
@@ -9827,8 +9858,8 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
    hinge[1]+=.039*(rnd()-.5)
    branch([shoulder,hinge,split],[.032,.021,.013],6,'74533a')
    const angle=rnd()*tau
-   times(3,k=>{
-    const f=angle+tau*k/3+.38*rnd(),rise=.235*sin(f)+.04
+   times(4,k=>{
+    const f=angle+tau*k/4+.38*rnd(),rise=.235*sin(f)+.04
     const stretch=(top?.108:.078)+.174*rnd(),open=sin(2.126*a+3.71*j+phase)
     const tip=radial(arm+advance+stretch,y+rise,q+.252*cos(f)+.074*open)
     const mid=add(mix(split,tip,.489),side,.068*sin(f))
@@ -9847,6 +9878,8 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
       oval(grape,...Q,.021,.022,.021,7,4)
      })
     }
+    sprays.push([mid,tip,f,1.02,6])
+    if(k%2===0)sprays.push([hinge,split,f+.56,.14,6])
     const shoot=unit(sub(tip,split))
     const X=unit(cross(Math.abs(shoot[1])<.912?up:side,shoot)),Y=unit(cross(shoot,X))
     const curl=rnd()*tau,maturity=rnd(),nodeCount=Math.floor((serial+1)*foliage/count)-Math.floor(serial*foliage/count)
@@ -9855,10 +9888,10 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
     times(nodeCount,n=>{
      const t=(n+.86)/nodeCount,newTip=n+1===nodeCount
      const P=t<.489?mix(split,mid,t/.489):mix(mid,tip,(t-.489)/.511)
-     const angle=curl+n*2.789+.38*(rnd()-.5),tilt=.292+.511*t+.171*rnd()
+     const angle=curl+n*2.397+.38*(rnd()-.5),tilt=.292+.511*t+.171*rnd()
      const D=add(add(X.map(x=>x*cos(angle)),Y,sin(angle)),shoot,tilt)
      D[1]+=.139+.247*t
-     const size=(.183+.066*rnd())*r*(newTip?.79:1-.12*t)
+     const size=(.121+.064*rnd())*r*(newTip?.79:1-.12*t)
      const exposure=.77*t+.63*open+.382*(Math.hypot(P[0],P[2])/r-.58)
      blade(P,D,size,newTip,exposure,maturity)
     })
@@ -9879,13 +9912,21 @@ def('sea_grape','滨海团冠树',G,'wind-trained sea grape with crooked limbs, 
    const t=tau*j/5+.41*rnd(),end=tip(turn+.19*cos(t),.193*sin(t),H+.093*rnd()-.129*(j%2))
    const B=add(mix(fork,end,.5),[.019,-.045,.032])
    branch([fork,B,end],[.018,.01,.003],5,'715538')
-   const N=Math.round(p.density/16)
+   const N=Math.round(p.density/12)
    for(let k=0;k<N;k++){
     const w=(k+.77)/N,T=a+2.39*k+t
     const P=w<.5?mix(fork,B,w*2):mix(B,end,w*2-1)
-    blade(P,[cos(T),.08+.87*rnd(),sin(T)],r*(.15+.069*rnd()),k===N-1,.23+.33*w,.59+.26*rnd())
+    blade(P,[cos(T),.08+.87*rnd(),sin(T)],r*(.113+.067*rnd()),k===N-1,.23+.33*w,.59+.26*rnd())
    }
   }
+ }
+ for(const [A,B,t,level,n] of sprays){
+  feather(A,B,t,level,Math.round(n*p.density/112))
+  if(level<1)continue
+  const P=mix(A,B,.399),D=[.124*r*cos(t+1.16),(.047+.207*sin(t))*r,.173*r*sin(t+1.16)]
+  const tip=crown(...add(P,D))
+  rod('735437',P,tip,.005,.0016,3,false)
+  feather(P,tip,t+1.3,.58,Math.round(6*p.density/112))
  }
  shadow(0,.008,0,2.01,1.9)
 })
@@ -16895,12 +16936,45 @@ def('service_garage','日翼双工位修车铺',B,'repair workshop with hydrauli
  }
  for(let x of [-6.928,2.437]){
  for(let s of pair){
- b(blue,x+s*.101,.617,-.103,.024,.934,4.96)
+ b(blue,x+s*.101,.62,-.103,.024,.928,4.96)
  b(sun,x+s*.104,1.154,-.103,.026,.101,4.96)
  }
  }
  b(blue,0,.637,-2.686,14.124,.974,.209)
  b(sun,0,1.172,-2.686,14.124,.083,.211)
+ // Court-facing return. Three sun shades sit above a protected service duct.
+ for(const z of [-1.621,0,1.621]){
+  b(blue,-7.066,2.647,z,.119,1.072,1.39)
+  b(zinc,-7.134,2.651,z,.036,.974,1.292)
+  for(const s of pair){
+   b('37556a',-7.161,2.654,z+s*.309,.032,.906,.591)
+   b(s===1?'5492a4':'6598a8',-7.185,2.654,z+s*.309,.018,.818,.532)
+   for(let i=0;i<4;i++)b(cream,-7.209,2.39+i*.131,z+s*.309,.063,.022,.551,.0,.0,.45)
+  }
+  b(blue,-7.193,3.247,z,.39,.064,1.541,0,0,.142)
+  b(sun,-7.387,3.212,z,.027,.034,1.545)
+  b(zinc,-7.148,2.072,z,.257,.092,1.447)
+ }
+ for(const z of [-2.408,2.408]){
+  rod(zinc,[-7.126,.194,z],[-7.126,3.801,z],.042)
+  for(const y of [.419,1.652,3.35])b(blue,-7.088,y,z,.217,.048,.129)
+ }
+ b(blue,-7.111,1.631,0,.106,.453,2.699)
+ b(label('SUNJET    /    SERVICE','103961','ffe495',false,false),-7.19,1.631,0,2.593,.35,.059,-pi/2)
+ // Translucent high glazing and louvres on the service lane.
+ for(let j=-2;j<=2;j++){
+  const x=j*2.409
+  b('103951',x,2.727,-2.834,2.188,.938,.104)
+  for(let i=-1;i<=1;i++){
+   const a=x+i*.684
+   b(i===j%2?'78a9ae':'487685',a,2.732,-2.894,.644,.792,.029)
+   b('d7ddcd',a,2.817,-2.922,.658,.036,.066)
+   for(let n=0;n<3;n++)b('adbbba',a,2.421+n*.128,-2.941,.648,.038,.095,0,-.422)
+  }
+  b(zinc,x,2.22,-2.898,2.273,.087,.265)
+  b(blue,x,3.254,-2.925,2.316,.064,.358,0,-.166)
+  b(sun,x,3.212,-3.103,2.319,.034,.037)
+ }
  times(p.posts,i=>b('c1beae',13.82*((i+.5)/p.posts-.5),2.563,-2.783,.044,2.547,.045))
  for(let x of [-6.429,6.429]){
  rod(zinc,[x,.154,-2.868],[x,3.913,-2.868],.067)
@@ -17063,7 +17137,7 @@ def('service_oil','机油瓶陈列架',P,'branded oil bottle shelves with carry 
  b(label(['MOTOR OIL','COOLANT','GEAR OIL'][p.palette],'143462','ffd778'),0,h+.187,0,1.75,.276,.465)
  for(let i=0;i<p.rows;i++){
  let y=.098+i*.381
- b('797d78',0,y,0,1.721,.054,.469)
+ b('797d78',0,y,0,1.721,.054,.453)
  b('ffc65b',0,y,.24,1.732,.053,.021)
  times(8,j=>{
  const x=-.712+j*.204,c=['c33428','e8aa38','52789e','cbcdc0','219376'][(p.palette+i+(j>=4?1:0))%5]
@@ -23986,8 +24060,8 @@ def('north_counter','橡木长柜台',P,'fluted hardwood customer counter and st
 })
 def('north_hall','北街通透店面',R,'Art Deco shopfront with recessed ticket entry, copper mullions and a clerestory',{style:['店面样式',0,0,2],panels:['铺板分格',19,14,23]},({box:b,bevel:q,cyl,rod,use:u,light},p)=>{
  const k=p.style,H=[4.116,4.877,3.815][k],c=['983f2f','116362','1d4954'][k],a=['d4784b','89b996','e7bb79'][k],e='ffe6bb',gold='d3ab69',ne=['!ff773b','!60e1cf','!ffce73'][k]
- b('736354',0,.049,0,10,.098,7)
- for(let i=0;i<p.panels;i++)b(i%2?'b38360':'bd916b',9.8*((i+.5)/p.panels-.5),.109,0,9.8/p.panels-.005,.022,6.91)
+ b('736354',0,.052,0,9.943,.092,6.927)
+ for(let i=0;i<p.panels;i++)b(i%2?'b38360':'bd916b',9.8*((i+.5)/p.panels-.5),.109,0,9.8/p.panels-.005,.022,6.87)
  b('795345',0,.06,3.611,2.402,.12,.297)
  if(k===2){
   b(a,0,H/2,-3.411,10,H,.178)
@@ -24000,12 +24074,58 @@ def('north_hall','北街通透店面',R,'Art Deco shopfront with recessed ticket
   }
   b('b48c64',X,.057,-3.649,2.13,.114,.324)
  }
+ // Recess the floor behind the stucco and return its plinth around door jambs.
+ const rear=(l,r)=>{
+  const w=r-l,x=(l+r)*.5
+  b(c,x,.213,-3.532,w,.414,.076)
+  b('936747',x,.434,-3.558,w,.036,.111)
+  b(gold,x,.465,-3.542,w,.015,.077)
+  for(let i=1;i<w/.61;i++)b('577778',l+i*.61,.221,-3.575,.015,.369,.018)
+ }
+ if(k===2)rear(-4.95,4.95)
+ else{const x=k?-3.45:3.45;rear(-4.95,x-.955);rear(x+.955,4.95)}
+ // Enamel bays with stepped sills, divided lights and tilted rain hoods.
+ for(const s of pair){
+  const row=k===2?[1.334,3.483]:[1.354]
+  for(const u of row){
+   const x=s*u,y=k===2?2.817:H-.787,w=k===2?1.812:2.09
+   b(c,x,y,-3.553,w+.148,.968,.135)
+   b('bc9062',x,y,-3.628,w+.031,.836,.032)
+   for(let j=-1;j<=1;j++){
+    const cx=x+j*w/3
+    b('173644',cx,y,-3.649,w/3-.018,.801,.046)
+    for(const upper of pair){
+     const v=upper===1
+     b(v?'396875':j===s?'!cd9151':'805e48',cx,y+(v?.237:-.145),-3.68,w/3-.078,v?.238:.434,.023)
+     b(v?'648798':'eab77c',cx,y+(v?.321:.043),-3.697,w/3-.086,.019,.016)
+    }
+    for(let i=0;i<3;i++)b('ae8659',cx,y-.279+i*.113,-3.7,w/3-.093,.019,.031,-.0,.28)
+   }
+   b('ebc995',x,y-.506,-3.608,w+.246,.083,.328)
+   b(c,x,y+.538,-3.677,w+.231,.057,.451,0,-.17)
+   b(gold,x,y+.498,-3.902,w+.252,.032,.034)
+   for(const t of pair)b(c,x+t*(w*.5-.079),y+.402,-3.738,.046,.049,.333,0,-.56)
+  }
+  for(const d of k===2?[.19,2.405,4.631]:[.135,2.562]){
+   b(a,s*d,H/2,-3.538,.114,H-.078,.116)
+   b(e,s*d,H/2+.28,-3.601,.067,H-.759,.042)
+  }
+ }
+ if(k===2){
+  b(c,0,1.544,-3.578,3.976,.596,.124)
+  b(label('TIDELANDS   /   FIELD STATION','164453','ffe5a7',false,false),0,1.566,-3.657,3.754,.39,.052,pi)
+  for(const s of pair){
+   b(gold,s*1.883,1.543,-3.665,.023,.453,.054)
+   b(c,s*3.474,1.202,-3.551,1.446,.649,.126)
+   for(let j=0;j<8;j++)b('688481',s*3.474,.954+j*.071,-3.634,1.302,.039,.097,0,-.44)
+  }
+ }
  b(c,0,H/2+1.291,3.376,2.095,H-2.582,.251)
  u('bay_slider',0,.12,3.391,0,{height:2.456,width:2.06,paint:k+1,bound:['height','width']})
  for(const s of pair){
   b(a,s*4.916,H/2,0,.168,H,6.823)
   b(e,s*4.816,H/2,0,.033,H,6.631)
-  b(c,s*4.848,.31,0,.353,.621,7.026)
+  b(c,s*4.848,.31,.004,.353,.621,7.026)
   for(const z of [-3.38,-.219,3.307])b(c,s*5.004,H/2,z,.141,H,.23)
   for(const y of [.423,H-.33])b(gold,s*5.009,y,0,.097,.077,6.869)
   for(let j=0;j<16;j++)b(a,s*5.012,H-.93,-2.958+j*.35,.098,.793,.114)
@@ -24111,7 +24231,7 @@ def('north_lane','北街停车场与路缘',S,'low speed street ending in a rece
  u('backdoor_sort',-35.194,.206,-36.781,pi/2)
  u('press_box',-14.437,.206,-34.908,pi/2)
  u('cycle_stop',-3.174,.206,-43.388,-pi/2)
- u('north_map',-.061,.206,-30.762,-pi/2)
+ u('north_map',-.061,.206,-30.762,pi/2)
 })
 def('north_map','湿地步道导览牌',S,'enamel trail map with route markers on a timber frame',{route:['路线颜色',0,0,2]},({box:b,rod,disc},p)=>{
  for(const s of pair){
@@ -24183,7 +24303,7 @@ def('marsh_reserve','北滩草坡与潮沟',F,'tidal mud and grass shelves with 
   accepted++
  }
  for(let i=0;i<5;i++){
-  const start=.206-[0,0,.429,.947,1.423][i],drop=[0,.429,.518,.476,0][i]
+  const start=[.362,.362,-.223,-.741,-1.217][i],drop=[0,.585,.518,.476,0][i]
   u('marsh_deck',1.5+3*i,start,0,pi/2,{drop,length:3,seed:p.seed+i})
   if(i===0||i===2||i===4)u('quay_light',.32+i*3,start+.005,-.747)
  }

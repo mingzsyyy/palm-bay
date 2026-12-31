@@ -1,14 +1,16 @@
+import {operation} from './combat.js'
 import {activities} from './activities.js'
 import {panel,dispense} from './excursion.js'
 import {playWorld,waypoints} from './play.js'
 
-export function journey({ctx,support,view,position,pose,setPose,held,canvas,audio,aim,stop}){
+export function journey({ctx,support,view,position,pose,setPose,held,canvas,audio,aim,stop,jump,launch}){
  const game=playWorld(ctx.nodes,support,view.model())
  const A=activities(ctx.nodes,game,support),C=A.climb
  let circuit,seat,climb,current,flavor=null,hand=null,can,free=false,retired=false
  let paused=!document.hasFocus()||document.hidden
  let pendingUnlock=false,requesting=false,attempted=false,canAt=0,which=0,canItem=null
- const ui=panel(game,A,visit,order,audio,menu,{ctx,position,stop,reset:()=>visit(home)})
+ const ui=panel(game,A,visit,order,audio,menu,{ctx,position,camera:view.camera,stop,reset:()=>visit(home)})
+ const combat=operation({ctx,game,support,position,view,audio,held})
  const home=(ctx.arrival&&game.test(ctx.arrival.x,ctx.arrival.z,ctx.height(ctx.arrival.x,ctx.arrival.z))?ctx.arrival:null)||waypoints[ctx.destination]||game.spawn(game.stops.get(ctx.destination)||game.stops.get('solana_diner'))
  const onError=()=>{requesting=false;if(!retired)aim()}
  const onLock=()=>{
@@ -119,7 +121,7 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
   const top=C?.above(position,foot.y)&&!climb
   circuit=top&&beacon?{key:'room:'+beacon.key,name:'引航灯'}:
    foot.indoors&&litFloors.has(foot.id)?{key:'room:'+foot.key,name:'室内灯'}:null
-  const d=climb||seat?null:A.choose(position,foot.y,yaw,pitch)
+  const d=climb||seat||jump.airborne?null:A.choose(position,foot.y,yaw,pitch)
   if(flavor===null)current=d
   const at=top?'灯塔环廊':climb?'灯塔外梯':foot.indoors?game.locate(position.x,position.z,foot.y):null
   let prompt=''
@@ -131,7 +133,7 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
    if(d.d?.blocked)prompt='门扇受阻　·　请后退一步'
    else if(d.d&&game.occupied(d.d,position.x,position.z))prompt='离开门槛后可关门'
   }
-  ui.update({yaw,at,foot,prompt,flavor,held:hand,free,paused,locked:document.pointerLockElement===canvas,climbing:!!climb,top,circuit})
+  ui.update({yaw,at,foot,prompt,target:d,flavor,held:hand,free,paused,locked:document.pointerLockElement===canvas,climbing:!!climb,top,circuit})
  }
  function tick(dt){
   let changed=game.tick(dt,{x:position.x,y:position.y-1.59,z:position.z})
@@ -157,7 +159,7 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
    }
    changed=true
   }
-  return changed
+  return combat.tick(dt,paused||free||ui.open()||flavor!==null||!!climb)||changed
  }
  function floor(last){
   if(climb)return C.sample(position,climb.t)
@@ -165,7 +167,7 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
   return support(position.x,position.z,last)
  }
  function move(f,dx,dz,lateral=0){
-  if(climb||seat||ui.open()||flavor!==null)return f
+  if(climb||seat||ui.open()||flavor!==null||combat.occupied(position.x+dx,position.z+dz))return f
   if(C?.above(position,f.y)){
    // Keep sidestepping usable for an entire circuit, even when looking out.
    if(lateral){
@@ -191,6 +193,17 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
    if(e.repeat||!document.hasFocus())return true
    lock();aim()
   }
+  if(combat.ended()){
+   if(k==='KeyR'&&!e.repeat){seat=climb=null;hand=null;combat.reset();setPose(home);lock();aim()}
+   return true
+  }
+  if(k==='Space'){
+   if(!e.repeat&&!ui.open()&&flavor===null&&!free&&!paused&&!climb&&!seat){
+    if(!attempted)lock()
+    if(launch())aim()
+   }
+   return true
+  }
   if(k==='KeyM'){ui.toggleMenu();return true}
   if(k==='KeyV'){audio.toggle();return true}
   if(k==='Tab'){free?lock():(free=true,release());held.clear();aim();return true}
@@ -208,7 +221,7 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
   if(k==='KeyF'&&hand!==null){
    hand=null;audio.cue('drink');goal('drink','清凉解渴　·　空罐已回收');aim();return true
   }
-  if(k==='KeyE'){action();return true}
+  if(k==='KeyE'){if(!jump.airborne)action();return true}
   if(climb&&/^Key[WS]$/.test(k)){
    climb.dir=k==='KeyW'?1:-1;climb.pause=false;aim();return true
   }
@@ -221,15 +234,27 @@ export function journey({ctx,support,view,position,pose,setPose,held,canvas,audi
   document.removeEventListener('pointerlockerror',onError)
   release();game.reset()
   for(const key of A.off)view.switchLamp(key,true)
-  can?.remove();ui.remove()
+  combat.close();can?.remove();ui.remove()
  }
- return {home,action,update,move,visit,floor,key,tick,close,lock,
+ function clearance(h,eye){
+  // Sweep a head probe up to the apex. The feet still use the normal
+  // horizontal collision path, so a jump cannot bypass a closed door.
+  const {x,z}=position
+  let cap=.85
+  for(const d of game.all)if(Math.abs(d.y-h)<.4&&Math.abs(x-d.x)<3&&Math.abs(z-d.z)<3){
+   const dx=x-d.x,dz=z-d.z
+   if(Math.abs(dx*d.sn+dz*d.cs)<.34&&Math.abs(dx*d.cs-dz*d.sn)<d.w+.18)cap=Math.min(cap,Math.max(0,d.y+1.96-h-eye))
+  }
+  for(let k=.045;k<cap;k+=.045)if(game.obstacle(x,z,h+eye+.115+k,null,true))return k-.045
+  return cap
+ }
+ return {home,action,update,clearance,sight:combat.sight,recoil:combat.recoil,move,visit,floor,key,tick,close,lock,
   pause(){paused=true;held.clear();release()},
   resume(){if(!paused&&!free&&document.activeElement===canvas&&document.hasFocus())return false
    if(ui.open()||flavor!==null)return false
    lock();aim();return true},
-  busy:()=>!!(paused||climb||seat||ui.open()||flavor!==null),climbing:()=>!!climb,
+  busy:()=>!!(combat.ended()||paused||climb||seat||ui.open()||flavor!==null),climbing:()=>!!climb,
   looking:()=>!paused&&!free&&!ui.open()&&flavor===null,
-  click(){if(free){lock();aim()}else if(ui.open())ui.menu(false);else if(flavor===null){lock();action()}}
+  click(){if(free){lock();aim()}else if(ui.open())ui.menu(false);else if(flavor===null&&!climb){lock();combat.fire()}}
  }
 }

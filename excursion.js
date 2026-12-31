@@ -61,7 +61,7 @@ function district(x,z){
  if(z< -10)return x>=1?['滨海球场','BAYSIDE COURT']:['日翼汽修站','SUNJET']
  return ['棕榈湾大街','PALM BAY']
 }
-export function panel(game,A,visit,order,audio,onMenu,{ctx,position,stop,reset}){
+export function panel(game,A,visit,order,audio,onMenu,{ctx,position,camera,stop,reset}){
  const el=document.createElement('div')
  el.id='playPanel'
  el.innerHTML=`
@@ -88,7 +88,7 @@ export function panel(game,A,visit,order,audio,onMenu,{ctx,position,stop,reset})
      <div class="mapCaption">PALM BAY <small>棕榈湾</small></div></div>
     <section><div class="menuTitle"><strong>街区地图</strong><button id="mapReturn">返回游戏　M</button></div>
      <div id="walkTasks"></div><div class="travelList"></div>
-     <div class="hotkeys">WASD 行走　 Shift 快走　 鼠标环视　 E 互动　 Tab 释放鼠标</div>
+     <div class="hotkeys">WASD 行走　 Shift 跑步　 鼠标环视　 E 互动　 Tab 释放鼠标</div>
      <div class="gameOptions"><button id="playAudio"></button><button id="playReset">回到起点</button><button id="playExit">退出游戏　X</button></div>
     </section>
    </div>
@@ -141,15 +141,41 @@ export function panel(game,A,visit,order,audio,onMenu,{ctx,position,stop,reset})
  const tip=document.createElement('small')
  tip.textContent='1 – 3 直接选购　·　E 确认　·　Q 取消'
  vendor.append(tip)
- function update({at,foot,yaw,prompt,flavor,held,free,paused,locked,climbing,top,circuit}){
-  const total=game.visited.size,n=A.goals.size,key=total+'/'+n
+ // Resolve a point on the selected instance after the camera has applied
+ // view bob, recoil and ADS. Keep long labels in the central safe area.
+ const anchor=new T.Vector3()
+ let hx,hy
+ function placeHint(item){
+  let u=0,v=-.29
+  if(item){
+   const d=item.d
+   if(d){
+    const along=Math.max(-.7*d.w,Math.min(.7*d.w,(position.x-d.x)*d.cs-(position.z-d.z)*d.sn))
+    anchor.set(d.x+along*d.cs,d.y+1.28,d.z-along*d.sn)
+   }else anchor.set(item.x,item.type==='descend'?A.climb.level+.84:item.y+item.aim,item.z)
+   anchor.project(camera)
+   if(anchor.z>-1&&anchor.z<=1&&Number.isFinite(anchor.x)&&Number.isFinite(anchor.y)){
+    u=Math.max(-.38,Math.min(.38,anchor.x))
+    v=Math.max(-.365,Math.min(.28,anchor.y))
+    // Reserve the centre for the sights and the actual impact point.
+    if(Math.abs(u)<.245&&Math.abs(v)<.164)v=v>.07?.17:-.17
+   }
+  }
+  const x=Math.round((1+u)*500),y=Math.round((1-v)*500)
+  if(x!==hx||y!==hy){
+   hint.style.left=x/10+'%';hint.style.top=y/10+'%'
+   hx=x;hy=y
+  }
+ }
+ function update({at,foot,yaw,prompt,target,flavor,held,free,paused,locked,climbing,top,circuit}){
+  const total=game.visited.size,n=A.goals.size,left=ctx.hostiles?.filter(e=>e.hp>0).length??0,key=total+'/'+n+'/'+left
   if(seen!==key){
    for(const b of buttons.children)if(b.dataset.id)b.classList.toggle('visited',game.visited.has(b.dataset.id))
-   text(brief.firstChild,'探访  '+total+' / '+game.stops.size)
-   text(brief.children[1],'◆'.repeat(n)+'◇'.repeat(4-n))
-   bars.children[0].setAttribute('stroke-dasharray',total/game.stops.size*100+' 101')
+   text(brief.firstChild,'消灭敌人　'+((ctx.hostiles?.length??0)-left)+' / '+(ctx.hostiles?.length??0))
+   text(brief.children[1],left?'◈':'✓')
+   bars.children[0].setAttribute('stroke-dasharray',(1-left/(ctx.hostiles?.length||1))*100+' 101')
    bars.children[1].setAttribute('stroke-dasharray',n*25+' 101')
-   text(list,Object.entries(checks).map(([k,v])=>(A.goals.has(k)?'✓ ':'◇ ')+v).join('　'))
+   text(list,'剩余敌人 '+left+'　·　红点为敌人　｜　探访 '+total+'/'+game.stops.size+'　'+Object.entries(checks).map(([k,v])=>(A.goals.has(k)?'✓ ':'◇ ')+v).join('　'))
    seen=key
   }
   const closed=flavor===null||!stops.hidden
@@ -185,8 +211,9 @@ export function panel(game,A,visit,order,audio,onMenu,{ctx,position,stop,reset})
   }
   resume.hidden=!paused||flavor!==null
   keys.hidden=paused||flavor!==null
-  text(keys,free?'点击画面恢复环视　·　X 退出':locked?'WASD 行走　·　按住右键前进　·　Tab 释放鼠标':'WASD 行走　·　鼠标环视　·　按住右键前进')
+  text(keys,free?'点击画面恢复环视　·　X 退出':locked?'左键射击　·　右键瞄准　·　空格跳跃　·　Shift 跑步　·　E 互动　·　Tab 释放鼠标':'左键射击　·　右键瞄准　·　WASD 行走　·　空格跳跃　·　Shift 跑步　·　E 互动')
   const hideHint=!info||flavor!==null||paused,hideCross=free||paused||flavor!==null
+  if(!hideHint)placeHint(free?null:target)
   if(hint.hidden!==hideHint)hint.hidden=hideHint
   if(cross.hidden!==hideCross)cross.hidden=hideCross
  }

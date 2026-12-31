@@ -343,13 +343,14 @@ uniform sampler2D lampTable;
 uniform float windTime;
 uniform sampler2D nearby;
 uniform int lightLimit,groundFinish;
+uniform bool traveling;
 uniform bool localLights;
 ${noise}
 ${twilight}
 ${sunlightGLSL}
 ${plantCover}
 void main(){
- #ifndef PLAIN
+ #if !defined(PLAIN) && !defined(SOLID_LEAVES) && !defined(WATER)
  if(v.x>3.42&&clusterCover(v)<.46)discard;
  #endif
  #ifndef UNCLIPPED
@@ -732,7 +733,14 @@ void main(){
  // Neighbours in one cell are contiguous, with no dependent index
  // lookup. Only moving lights need a second indirection.
  int tile=cell.x*40;
- for(int j=0;j<lightLimit;j++){
+ // Strongest local emitters are ordered by contribution at the cell centre.
+ // Keep wet specular highlights intact for the street and the entire near field.
+ int lamps=lightLimit;
+ if(traveling&&localLights&&groundFinish<3){
+  vec3 offset=wp-cameraPosition;
+  lamps=dot(offset,offset)>225.?8:14;
+ }
+ for(int j=0;j<lamps;j++){
   vec4 lamp;vec3 bulb;
   if(localLights){
    lamp=texelFetch(nearby,ivec2(tile+2*j,cellId),0);
@@ -867,15 +875,17 @@ void main(){
  if (district && wp.y<1.78){
   float shade=0.;
   vec2 dir=vec2(-.55,-.835);
-  for(int j=0;j<16;j++){
-   float rad=.013+float(j)*.018;
+  int samples=traveling?8:16;
+  float spacing=.288/float(samples);
+  for(int j=0;j<samples;j++){
+   float rad=.004+(float(j)+.5)*spacing;
    vec2 q=(wp.xz-region.xy+rad*dir)*vec2(1.,-1.)/region.z+.5;
    float blocker=textureLod(heights,q,0.).r*altitude.y+altitude.x;
    float delta=blocker-wp.y;
    shade+=smoothstep(.022,.055+rad*.53,delta)*(1.-rad*1.96);
    dir=mat2(-.737,.676,-.676,-.737)*dir;
   }
-  col*=1.-shade*.048*(1.-smoothstep(1.33,1.78,wp.y))*(.54+.46*abs(N.y));
+  col*=1.-shade*(.768/float(samples))*(1.-smoothstep(1.33,1.78,wp.y))*(.54+.46*abs(N.y));
  }
  
  if(district&&matId==1&&v.x<1.5&&N.y>.51&&groundFinish<3){
@@ -1111,6 +1121,7 @@ uniform vec3 region;
 ${seaMotion}
 uniform bool highlighted,gridOverlay,showWalk;
 uniform float legibility;
+uniform bool motionAO;
 uniform sampler2D walkMask;
 uniform vec4 lightGrid;
 uniform sampler2D parcelColor,parcelDepth;
@@ -1180,10 +1191,11 @@ void main(){
   float ao=0.;
   vec2 dir=vec2(.844,.537);
   float span=clamp(.338/metre,7.5,18.5);
-  // Keep all 18 depth taps. Emit independent offsets so the GPU can
-  // schedule neighbouring texture loads without a serial loop counter.
-  ${Array.from({length:18},(_,i)=>`  {
-   float u=(float(${i})+.59)/18.;
+  // Span the same AO radius while turning, with a shorter golden-angle
+  // spiral. The first stationary frame restores the full contact detail.
+  float taps=motionAO?10.:18.;
+  ${Array.from({length:18},(_,i)=>`  ${i===10?'if(!motionAO){':''}{
+   float u=(float(${i})+.59)/taps;
    float s=1.03+span*(.33+.67*u)*u;
    float radius=metre*s;
    vec2 delta=dir*s;
@@ -1208,7 +1220,8 @@ void main(){
    dir=mat2(-.737369,.67549,-.67549,-.737369)*dir;
   }
 `).join('')}
-  col*=max(.44,1.-ao*.0725);
+  }
+  col*=max(.44,1.-ao*(1.305/taps));
  }
  col+=(textureLod(bloom,uv,1.).rgb*.28+textureLod(bloom,uv,2.5).rgb*.39+textureLod(bloom,uv,4.).rgb*.43+textureLod(bloom,uv,5.).rgb*.3)*(scene?1.-day*.648:1.)*(1.-.23*legibility);
  if(scene){
@@ -1378,13 +1391,17 @@ void main(){
 // At each coarser level floor(cell/2) matches the alternating 1/3, 2/3
 // phase in the vertex shader. UVs, attributes and the original index
 // are never touched by the secondary geometry.
-function motionProxy(geo,linked){
+function motionProxy(geo,linked,scratch={}){
  const ib=geo.index.array
  if(!linked&&ib.length<1200)return
  const p=geo.attributes.position.array,e=geo.attributes.glow.array
- const cells=new Int32Array(p.length)
+ // Reuse temporary classification buffers over the district build.
+ // Only the final index order and its five draw counts leave this call.
+ if(!scratch.cells||scratch.cells.length<p.length)scratch.cells=new Int32Array(Math.max(196608,p.length))
+ if(!scratch.level||scratch.level.length<ib.length/3)scratch.level=new Uint8Array(Math.max(65536,ib.length/3))
+ const {cells,level}=scratch
  for(let i=0;i<p.length;i++)cells[i]=Math.floor(Math.fround(p[i]*128+1/3))
- const level=new Uint8Array(ib.length/3),starts=new Int32Array(6),sizes=new Int32Array(5)
+ const starts=new Int32Array(6),sizes=new Int32Array(5)
  const highest=(a,b)=>(cells[a]^cells[b])|(cells[a+1]^cells[b+1])|(cells[a+2]^cells[b+2])
  for(let j=0,t=0;j<ib.length;j+=3,t++){
   const i=ib[j],a=i*3,b=ib[j+1]*3,c=ib[j+2]*3
@@ -1539,9 +1556,62 @@ function uploadParts(parts,count,inks){
  geo.setIndex(new T.BufferAttribute(indices,1))
  return geo
 }
-// The refraction pass clips above the water on the GPU. Restrict its
-// index buffer to triangles which can actually reach that clip plane.
-// Keep crossing triangles intact, with identical vertex data and order.
+// Partition index streams in recipe order. Bounds cover the actual
+// triangles, even when a material spans several non-adjacent buildings.
+// The coarse stream uses the same bounds expansion as its parent.
+function segments(g,pad){
+ const count=g.index.count
+ if(count<7200)return
+ const p=g.attributes.position.array,t=g.index.array,blocks=[]
+ for(let start=0;start<count;start+=1536){
+  const end=Math.min(start+1536,count)
+  let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity
+  for(let j=start;j<end;j++){
+   const k=3*t[j],x=p[k],y=p[k+1],z=p[k+2]
+   x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z)
+   x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z)
+  }
+  blocks.push(new T.Box3(new V(x0-pad,y0-pad,z0-pad),new V(x1+pad,y1+pad,z1+pad)))
+ }
+ g.userData.blocks=blocks
+}
+// Source parts remain immutable in the district. The GPU has its own copy
+// after upload. Rebuild a CPU page only for a pick or context restore,
+// retaining a short working set for consecutive edits in the same area.
+function releaseUploadedPage(mesh,parts,count,linked){
+ const g=mesh.geometry,proxy=mesh.userData.coarse
+ if(g.index.count<3600||mesh.userData.fish||mesh.userData.cable)return
+ if(!g.boundingSphere)g.computeBoundingSphere()
+ const lit=parts.some(q=>q.part.lit)
+ const streams={...g.attributes,index:g.index}
+ if(lit){delete streams.glow;delete streams.tint}
+ if(proxy)streams.lod=proxy.index
+ const page={source:null,lod:null}
+ function recover(key){
+  if(!page.source){
+   page.source=uploadParts(parts,count,null)
+   setTimeout(()=>{page.source=page.lod=null},2300)
+  }
+  if(key==='lod'){
+   page.lod??=motionProxy(page.source,linked)
+   return page.lod.index.array
+  }
+  return (key==='index'?page.source.index:page.source.attributes[key]).array
+ }
+ for(const [key,a] of Object.entries(streams)){
+  a.onUpload(function(){
+   // Each uploadParts stream owns an independent staging buffer. Finish
+   // the renderer's size bookkeeping before returning its storage. On
+   // re-upload the getter owns any recovered working set, so leave it alone.
+   const src=Object.getOwnPropertyDescriptor(this,'array')?.value
+   if(!src)return
+   Object.defineProperty(this,'array',{configurable:true,enumerable:true,get:()=>recover(key)})
+   const buffer=src.buffer
+   if(buffer.transfer&&buffer.byteLength===src.byteLength)queueMicrotask(()=>buffer.transfer(0))
+  })
+ }
+}
+// Restrict the refraction pass to triangles that can reach water.
 function bedSlice(m,sea){
  const g=m.geometry,index=g.index.array,attr=g.attributes
  if(index.length<600||m.userData.fish||m.userData.cable)return
@@ -1614,6 +1684,35 @@ function unchanged(a,b){
 // Stitch the first ring to the live boundary values, including inserted cuts,
 // then expand the spacing with distance. This surface never participates in
 // selection, the survey, the GLB, reflection passes or the overhead view.
+// Integral mask of the actual wet tiles. A sea reflection can only
+// contribute if the reflected rays cross a wet tile or the open ocean.
+// Build once per district load, including after edits to the shore.
+function waterCrossing(nodes,x0,z0,w,h){
+ const stride=w+1,sum=new Uint32Array(stride*(h+1))
+ for(const n of nodes)if(n.id.startsWith('tile_')&&n.model.parts.some(p=>p.surface==='water')){
+  const x=Math.floor((n.x-x0)*.5),z=Math.floor((n.z-z0)*.5)
+  if(x>=0&&x<w&&z>=0&&z<h)sum[(z+1)*stride+x+1]=1
+ }
+ for(let z=1;z<=h;z++)for(let x=1;x<=w;x++){
+  const i=z*stride+x
+  sum[i]+=sum[i-1]+sum[i-stride]-sum[i-stride-1]
+ }
+ return (b,eye,level)=>{
+  const y=eye.y-level
+  if(y<.55)return true
+  const near=y/(y+Math.max(0,b.max.y-level))
+  const far=y/(y+Math.max(0,b.min.y-level))
+  const l=b.min.x-eye.x,r=b.max.x-eye.x,a=b.min.z-eye.z,d=b.max.z-eye.z
+  // Leave space for wave normals, mip filtering and shifted highlights.
+  const pad=1.4+.20*far*Math.max(Math.abs(l),Math.abs(r),Math.abs(a),Math.abs(d))
+  const x1=Math.floor((eye.x-x0+l*(l<0?far:near)-pad)*.5)
+  const x2=Math.ceil((eye.x-x0+r*(r>0?far:near)+pad)*.5)
+  const z1=Math.floor((eye.z-z0+a*(a<0?far:near)-pad)*.5)
+  const z2=Math.ceil((eye.z-z0+d*(d>0?far:near)+pad)*.5)
+  if(x1<0||x2>w||z1<0||z2>h)return true
+  return sum[z2*stride+x2]-sum[z1*stride+x2]-sum[z2*stride+x1]+sum[z1*stride+x1]>0
+ }
+}
 function openWater(water,nodes,x0,z0,w,h,sea){
  const rim=new Map(),x1=x0+w,z1=z0+h,perimeter=2*(w+h),e=.00005
  const index=d=>Math.round((d>=perimeter-e?0:d)*1e5)
@@ -1653,6 +1752,10 @@ function openWater(water,nodes,x0,z0,w,h,sea){
    uv[2*j]=b+(.81-b)*fade;uv[2*j+1]=c*(1-fade)
    if(radius){
     const l=i+1===N?j+1-N:j+1
+    // Walk sectors along the coast, keeping all radial bands together.
+    // The vertex buffer and triangles are unchanged.
+    const sector=i>>5,first=sector*32,span=Math.min(32,N-first)
+    k=6*(first*(bands.length-1)+(Math.floor(j/N)-1)*span+i-first)
     indices[k++]=j-N;indices[k++]=l-N;indices[k++]=l
     indices[k++]=j-N;indices[k++]=l;indices[k++]=j
    }
@@ -1660,6 +1763,23 @@ function openWater(water,nodes,x0,z0,w,h,sea){
  }
  for(const [key,buffer,width] of [['position',pos,3],['uv',uv,2],['sway',sway,1]])geo.setAttribute(key,new T.BufferAttribute(buffer,width))
  geo.setIndex(new T.BufferAttribute(indices,1))
+ const sectors=[],pt=new V()
+ for(let i=0;i<N;i+=32){
+  const box=new T.Box3()
+  for(let j=i;j<=Math.min(i+32,N);j++){
+   const q=j%N
+   box.expandByPoint(pt.fromArray(pos,3*q))
+   box.expandByPoint(pt.fromArray(pos,3*(q+total-N)))
+  }
+  sectors.push(box.expandByScalar(.86))
+ }
+ geo.userData.cropSea=crop=>{
+  let start=0,last=sectors.length-1
+  while(start<=last&&!crop.intersectsBox(sectors[start]))start++
+  while(last>=start&&!crop.intersectsBox(sectors[last]))last--
+  if(start>last){geo.setDrawRange(0,0);return}
+  geo.setDrawRange(192*start*(bands.length-1),6*(Math.min(N,32*(last+1))-32*start)*(bands.length-1))
+ }
  const {uniforms,defines}=water.material
  const mat=new T.ShaderMaterial({vertexShader:vert,fragmentShader:frag,uniforms:{...uniforms,reflectedStep:{value:0}},defines:{...defines,OPEN_SEA:1}})
  mat.defaultAttributeValues={glow:[0],tint:[0,0,0],normal:[0,1,0]}
@@ -1725,6 +1845,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  const renderer=new T.WebGLRenderer({canvas,alpha,powerPreference:'high-performance',antialias:neutral,preserveDrawingBuffer:neutral})
  renderer.autoClear=true
  renderer.info.autoReset=false
+ let battle=null
  let cacheUsed=false,reflectionUpdates=0,fastFrames=0,lastMovingCost=0,lastMotion=-1e5,refine=-1
  const reflectionList=[],school=[]
  const moorings=createMoorings(T),hullTable=moorings.texture
@@ -1761,7 +1882,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  submerged.depthTexture=new T.DepthTexture(1,1)
  const target=make(4),mirror=make(0,true),seaMirror=make(0,true),bloom=make(0,true)
  target.depthTexture=new T.DepthTexture(1,1)
- const tracking=make(4),graded=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
+ const tracking=make(4),graded=new T.WebGLRenderTarget(1,1,{depthBuffer:true})
  // Resolve only the finished colour. The depth grid, material derivatives,
  // fine geometry and SSAO must all use the same sample positions.
  let screenPlan=null
@@ -1843,7 +1964,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    const maxStep=bed?.005:Math.max(.155,Math.abs(camera.position.y-y)*.034)
    if(valid&&fast&&!lead&&age<interval&&Math.abs(1-projection/zoom)<.048&&
       eye.distanceToSquared(camera.position)<maxStep*maxStep&&
-      Math.abs(orientation.dot(camera.quaternion))>(walk?.9985:.99956)){
+      Math.abs(orientation.dot(camera.quaternion))>(walk?.9976:.99956)){
     age++;repeat.value=true
     return false
    }
@@ -1852,9 +1973,29 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    age=0;valid=true;updates++
    return true
   }
-  return {vp,repeat,refresh,count:()=>updates,fresh:()=>valid&&age===0&&eye.distanceToSquared(camera.position)<1e-8}
+  // Refresh a visible reflection a little early on a light frame.
+  // Never extend the distance, time or angle allowed on a heavy frame.
+  const advance=(fastPan=false)=>valid&&(fastPan||age>=interval||Math.abs(orientation.dot(camera.quaternion))<.99935)
+  return {vp,repeat,refresh,advance,count:()=>updates,fresh:()=>valid&&age===0&&eye.distanceToSquared(camera.position)<1e-8}
  }
  const streetView=mirroredView(5),seaView=mirroredView(5),bedView=mirroredView(4,true)
+ function drawMirrors(streetUpdate,seaUpdate,fast){
+  road.visible=false;model.scale.y=-1
+  if(fast)motionLevel(2)
+  try{
+   if(streetUpdate){
+    passFloor.value=-.008;renderer.setRenderTarget(mirror);renderDistrict()
+   }
+   if(seaUpdate){
+    passFloor.value=seaLevel.value-.005;model.position.y=seaLevel.value*2
+    renderer.setRenderTarget(seaMirror);renderDistrict()
+   }
+  }finally{
+   if(fast)motionLevel(0)
+   passFloor.value=-1000;model.position.y=0
+   road.visible=true;model.scale.y=1
+  }
+ }
  const motionMemo=new WeakMap()
  function hasWind(g,part){
   if(motionMemo.has(part))return motionMemo.get(part)
@@ -1864,19 +2005,30 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   motionMemo.set(part,found)
   return found
  }
+ const motionMeshes=[]
  function motionLevel(mode){
+  if(!mode){
+   for(const m of motionMeshes){
+    m.geometry=m.userData.fine
+    m.material.uniforms.reflectedStep.value=0
+   }
+   motionMeshes.length=0
+   return
+  }
   const units=2/(camera.projectionMatrix.elements[5]*tracking.height)
   for(const m of reflectionList){
    const {fine,coarse,link}=m.userData
    const range=mode>0?(link?.bounds||fine.boundingBox).distanceToPoint(camera.position):0
    const focus=mode===1&&screenPlan&&screenPlan.preset!=='economy'
-   const pixel=(focus&&range<12?0:range)*units
-   const rate=pixel*128*(mode===2?3.75:focus?(.48+.94*Math.min(1,Math.max(0,(range-12)/12))):.735)
-   const i=mode===2?(rate>=16?4:rate>=8?3:2):rate>=16?4:rate>=8?3:rate>=4?2:rate>=2?1:rate>=1?0:-1
+   const pixel=(focus&&range<(walk?7:12)?0:range)*units
+   const rate=pixel*128*(mode===2?(walk?5.1:3.75):focus?(walk?1.04+1.39*Math.min(1,Math.max(0,(range-7)/15)):.48+.94*Math.min(1,Math.max(0,(range-12)/12))):.86)
+   const i=mode===2?(rate>=13?4:rate>=6?3:2):rate>=16?4:rate>=8?3:rate>=4?2:rate>=2?1:rate>=1?0:-1
    const use=i>=0&&(link?link.sizes[4]<=link.count*.83&&link.sizes[i]<link.count*.87:coarse.userData.sizes[i]<fine.index.count*.87)
-   if(use)coarse.setDrawRange(0,coarse.userData.sizes[i])
-   m.geometry=use?coarse:fine
-   m.material.uniforms.reflectedStep.value=use?128>>i:0
+   if(!use)continue
+   coarse.setDrawRange(0,coarse.userData.sizes[i])
+   m.geometry=coarse
+   m.material.uniforms.reflectedStep.value=128>>i
+   motionMeshes.push(m)
   }
  }
  // The Three.js default sphere test admits whole 12 m blocks that are
@@ -1890,7 +2042,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  function sharedMaterial(m){
   const surface=m.material,params=surface.uniforms
   const box=m.userData.fixedBounds
-  const opaque=surface.defines.PLAIN&&box.min.y>=passFloor.value&&box.max.y<=passCeiling.value
+  const opaque=(surface.defines.PLAIN||surface.defines.SOLID_LEAVES||surface.defines.WATER)&&box.min.y>=passFloor.value&&box.max.y<=passCeiling.value
   const key=m.userData.pipeline+params.reflectedStep.value+(opaque?'u':'')
   let item=palettes.get(key)
   if(!item){
@@ -1904,7 +2056,8 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   // Keep every page of a source batch in sequence, including sign trim.
   if(walk&&model.scale.y>0&&passCeiling.value>999){
    const b=m.userData.link?.bounds??m.userData.fixedBounds
-   m.renderOrder+=Math.floor(b.distanceToPoint(camera.position)/4)*120000
+   const dist=b.distanceToPoint(camera.position)
+   m.renderOrder+=(dist<5?0:dist<15?1:dist<32?2:3)*120000
   }
   pooled.push(m)
  }
@@ -1917,13 +2070,13 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   const eye=camera.position,ey=model.scale.y<0?model.position.y-eye.y:eye.y
   for(const {object:m} of districtCache.batches.values()){
    const walls=m.userData.walls
-   if(!walls?.length||!m.visible||!m.parent.visible||m.geometry!==m.userData.solid||!crop.intersectsBox(m.userData.fixedBounds))continue
+   if(!walls?.length||!m.visible||!m.parent.visible||m.geometry!==m.userData.solid&&m.material.uniforms.reflectedStep.value<32||!crop.intersectsBox(m.userData.fixedBounds))continue
    for(const w of walls){
     const z=w.axis?eye.z:eye.x,x=w.axis?eye.x:eye.z,d=(z-w.h)*w.front
-    if(d<.12||d>17||w.y0<floor||w.y1>ceiling)continue
+    if(d<.36||d>24||w.y0<floor||w.y1>ceiling)continue
     w.dist=d;w.lo=(w.l-x)/d;w.hi=(w.r-x)/d;w.down=(w.y0-ey)/d;w.up=(w.y1-ey)/d
     w.area=(w.hi-w.lo)*(w.up-w.down)
-    if(w.area>.026)barriers.push(w)
+    if(w.area>.011)barriers.push(w)
    }
   }
   if(barriers.length>24){barriers.sort((a,b)=>b.area-a.area);barriers.length=24}
@@ -1942,6 +2095,33 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   }
   return false
  }
+ const crops=[]
+ function tightRange(m,crop,floor,ceiling){
+  const g=m.geometry,blocks=g.userData.blocks
+  if(!blocks)return true
+  const size=Math.min(g.index.count,g.drawRange.count)
+  let first=0,last=Math.ceil(size/1536)-1
+  // Trim just the leading/trailing hidden spans. This avoids extra
+  // state changes or client-side index uploads during a mouse turn.
+  while(first<=last){
+   const b=blocks[first]
+   if(b.max.y>=floor&&b.min.y<=ceiling&&crop.intersectsBox(b)&&(!barriers.length||!behindWall(b)))break
+   first++
+  }
+  if(first>last)return false
+  while(last>first){
+   const b=blocks[last]
+   if(b.max.y>=floor&&b.min.y<=ceiling&&crop.intersectsBox(b)&&(!barriers.length||!behindWall(b)))break
+   last--
+  }
+  if(first!==0||(last+1)*1536<size){
+   g.userData.fullCount=g.drawRange.count
+   g.setDrawRange(first*1536,Math.min(size,(last+1)*1536)-first*1536)
+   crops.push(g)
+  }
+  return true
+ }
+ const actorBox=new T.Box3()
  function renderDistrict(){
   if(!showingDistrict||!districtCache){renderer.render(scene,camera);return}
   let crop=cameraCrop
@@ -1950,10 +2130,23 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    crop=passCrop.setFromProjectionMatrix(passVP.multiplyMatrices(viewProjection,reflection))
   }
   const floor=passFloor.value,ceiling=passCeiling.value
+  const wet=walk&&model.scale.y<0&&model.position.y!==0&&road.userData.wet
   findWalls(floor,ceiling,crop)
+  // A fallen rig can extend a full body length in either direction.
+  // Only reject whole rigs whose conservative bounds are hidden.
+  if(battle?.field.parent===scene&&camera.layers.mask!==8){
+   for(const rig of battle.field.children){
+    if(!rig.visible||!rig.isGroup)continue
+    const {x,y,z}=rig.position,r=1.52
+    actorBox.min.set(x-r,y-r,z-r);actorBox.max.set(x+r,y+r,z+r)
+    if(!crop.intersectsBox(actorBox)||barriers.length&&behindWall(actorBox)){
+     rig.visible=false;hidden.push(rig)
+    }
+   }
+  }
   for(const {object:m} of districtCache.batches.values()){
    const box=m.userData.fixedBounds
-   if(!m.visible||!camera.layers.test(m.layers))continue
+   if(!m.visible||!m.parent?.visible||!camera.layers.test(m.layers))continue
    if(ceiling<999&&m.geometry.userData.bed){
     const {bed,omitted}=m.geometry.userData
     // A rolled vessel can dip below the dry cut. If so, use its
@@ -1964,13 +2157,15 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
     }
    }
    if(!box)continue
-   if(box.max.y<floor||box.min.y>ceiling||!crop.intersectsBox(box)||barriers.length&&behindWall(box)){
+   if(box.max.y<floor||box.min.y>ceiling||!crop.intersectsBox(box)||wet&&!wet(box,camera.position,seaLevel.value)||barriers.length&&behindWall(box)||walk&&!tightRange(m,crop,floor,ceiling)){
     m.visible=false
     hidden.push(m)
    }else if(m.userData.pipeline)sharedMaterial(m)
   }
   try{renderer.render(scene,camera)}
   finally{
+   for(const g of crops)g.setDrawRange(0,g.userData.fullCount)
+   crops.length=0
    for(let i=0;i<hidden.length;i++)hidden[i].visible=true
    hidden.length=0
    for(const m of pooled){m.material=m.userData.original;m.renderOrder=m.userData.order;m.userData.original=null}
@@ -1978,6 +2173,115 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    for(const m of clipped){m.geometry=m.userData.restoreBed;m.userData.restoreBed=null}
    clipped.length=0
   }
+ }
+ // With no eye translation a ray into a rigid street is identical in
+ // both views. Draw a guard band at the original pixel pitch, keep its depth,
+ // and sample it for a short turn. Actors, impacts, rain, the gun, HUD and
+ // postprocessing all stay on the live camera. Never chain warped images.
+ const sweepScene=new T.Scene(),sweepVP=new T.Matrix4(),turnMap=new T.Matrix4()
+ const sweepEye=new V(),sweepCorner=new V(),turnDir=new V()
+ const sweepMaterial=new T.ShaderMaterial({
+  depthFunc:T.AlwaysDepth,depthTest:true,depthWrite:true,vertexShader:vpost,
+  uniforms:{shaded:{value:still.texture},front:{value:still.depthTexture},project:{value:turnMap},farBias:{value:0}},
+  fragmentShader:`
+  varying vec2 v;
+  uniform sampler2D shaded,front;
+  uniform mat4 project;
+  uniform float farBias;
+  void main(){
+   vec4 q=project*vec4(v*2.-1.,1.,1.);
+   vec2 st=.5+.5*q.xy/q.w;
+   vec2 pixel=vec2(textureSize(front,0))*st-.5;
+   ivec2 a=ivec2(floor(pixel));vec2 f=fract(pixel);
+   vec4 d=vec4(texelFetch(front,a,0).x,texelFetch(front,a+ivec2(1,0),0).x,
+               texelFetch(front,a+ivec2(0,1),0).x,texelFetch(front,a+ivec2(1,1),0).x);
+   float nearest=texture2D(front,st).x;
+   float diff=max(max(d.x,d.y),max(d.z,d.w))-min(min(d.x,d.y),min(d.z,d.w));
+   float z=diff<max(.000001,(1.-nearest)*.035)?mix(mix(d.x,d.y,f.x),mix(d.z,d.w,f.x),f.y):nearest;
+   gl_FragDepth=z>=1.?1.:1.-((1.-z)*q.w+farBias*(q.w-1.));
+   // Interpolation softens subpixel strokes most at a half-texel
+   // displacement. Limit contrast recovery to the RGB channels.
+   vec4 color=texture2D(shaded,st);
+   vec2 df=f*(1.-f)*.465;
+   vec2 dx=vec2(1./float(textureSize(front,0).x),0.);
+   vec2 dy=vec2(0.,1./float(textureSize(front,0).y));
+   vec3 sx=texture2D(shaded,st+dx).rgb+texture2D(shaded,st-dx).rgb;
+   vec3 sy=texture2D(shaded,st+dy).rgb+texture2D(shaded,st-dy).rgb;
+   vec3 detail=(color.rgb*2.-sx)*df.x+(color.rgb*2.-sy)*df.y;
+   gl_FragColor=vec4(color.rgb+clamp(detail,vec3(-.031),vec3(.031)),color.a);
+  }`
+ })
+ const opaqueQuad=new T.Mesh(new T.PlaneGeometry(2,2),copyOpaque)
+ opaqueQuad.layers.set(4);opaqueQuad.frustumCulled=false;opaqueQuad.renderOrder=-1e7
+ const sweepQuad=new T.Mesh(new T.PlaneGeometry(2,2),sweepMaterial)
+ sweepQuad.frustumCulled=false;sweepQuad.renderOrder=-1e7;sweepScene.add(sweepQuad)
+ let sweepTime=-100,sweeps=0
+ const originalAim=new T.Quaternion(),priorDir=new V()
+ let widened=false,earlySea=false
+ function stillSize(){
+  // Both render paths use the same allocation. Never resize during a flick.
+  const pad=walk&&battle&&screenPlan&&target.width*target.height<8500000
+  still.setSize(target.width+(pad?2*Math.ceil(target.width*.135):0),target.height+(pad?2*Math.ceil(target.height*.091):0))
+ }
+ function lookupView(){
+  turnMap.extractRotation(camera.matrixWorld).multiply(camera.projectionMatrixInverse).premultiply(sweepVP)
+ }
+ const forecast=new T.Matrix4()
+ function insideView(next=0){
+  if(next){
+   turnMap.extractRotation(camera.matrixWorld).multiply(forecast.makeRotationY(-next))
+    .multiply(camera.projectionMatrixInverse).premultiply(sweepVP)
+  }else lookupView()
+  // All four rays must lie on the front of the captured frustum.
+  const m=turnMap.elements
+  for(const x of [-1,1])for(const y of [-1,1]){
+   if(m[3]*x+m[7]*y+m[11]+m[15]<=0)return false
+   sweepCorner.set(x,y,1).applyMatrix4(turnMap)
+   if(Math.abs(sweepCorner.x)>.997||Math.abs(sweepCorner.y)>.997)return false
+  }
+  return true
+ }
+ function restoreView(){
+  if(!widened)return
+  widened=false
+  camera.projectionMatrix.copy(fixedProjection)
+  camera.projectionMatrixInverse.copy(fixedProjection).invert()
+  camera.quaternion.copy(originalAim)
+  camera.updateMatrixWorld()
+  un.res.value.set(target.width,target.height)
+ }
+ function widenView(t,pan,record=true,steps=1){
+  stillSize()
+  still.viewport.set(0,0,still.width,still.height)
+  un.res.value.set(still.width,still.height)
+  // Center the sampling frustum halfway into the turn. A one-sided
+  // projection offset wasted most of the vertical margin on wide lenses.
+  // Only the scenery camera leads. The player, rain, hit ray and iron
+  // sights always use the actual orientation, even on refresh frames.
+  const m=camera.projectionMatrix.elements
+  const w=1/m[0],limit=Math.min(.107,.223/(w+1/w),.14/w)
+  const lead=Math.max(-limit,Math.min(limit,pan*3.35))
+  originalAim.copy(camera.quaternion)
+  widened=true
+  camera.rotateY(-lead-(record?0:steps*Math.asin(pan)))
+  camera.updateMatrixWorld()
+  m[0]*=target.width/still.width;m[5]*=target.height/still.height
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+  if(!record)return
+  sweepVP.extractRotation(camera.matrixWorldInverse).premultiply(camera.projectionMatrix)
+  sweepTime=t;earlySea=false;sweepEye.copy(camera.position)
+ }
+ function liveForeground(reused){
+  restoreView()
+  if(reused)sweeps++
+  lookupView()
+  cacheUsed=reused
+  un.source.value=target.texture;un.res.value.set(target.width,target.height)
+  un.depthMap.value=marker.uniforms.depths.value=target.depthTexture
+  sweepMaterial.uniforms.farBias.value=camera.near/(camera.far-camera.near)
+  sweepScene.add(battle.field)
+  renderer.setRenderTarget(target)
+  try{renderer.render(sweepScene,camera)}finally{sweepScene.remove(battle.field)}
  }
  function mainLayer(stationary,fast){
   cacheUsed=false
@@ -1996,7 +2300,8 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    return
   }
   if(!ready){
-   still.setSize(target.width,target.height)
+   stillSize()
+   still.viewport.set(0,0,target.width,target.height)
    camera.layers.set(3)
    renderer.setRenderTarget(still)
    renderDistrict()
@@ -2004,12 +2309,10 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   }else cacheUsed=true
   camera.layers.set(4)
   renderer.setRenderTarget(target)
-  quad.material=copyOpaque
-  renderer.render(post,ortho)
-  renderer.autoClear=false
-  renderDistrict()
-  renderer.autoClear=true
-  camera.layers.set(0)
+  // Send the depth restore and all live meshes as one MSAA pass.
+  // A separate post draw would force a premature colour/depth resolve.
+  scene.add(opaqueQuad)
+  try{renderDistrict()}finally{scene.remove(opaqueQuad);camera.layers.set(0)}
  }
  const leafGain={value:1},windTime={value:0},seaTime={value:0},passFloor={value:-1000},passCeiling={value:1000}
  const marker=new T.ShaderMaterial({
@@ -2116,7 +2419,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  }
  let surfaceAt=null,probeAt=null,shoalPoints=new Map()
  const bayCity={value:axon||neutral?null:horizonAtlas()}
- const un={...sun.uniforms,bayCity,cinematic:{value:false},legibility:{value:0},region,shoreContact:{value:shoreContact},immersion:{value:0},showWalk:{value:false},walkMask:{value:null},hasInk:{value:false},brushTint:{value:new V(.27,.91,.81)},brushMap:{value:paintBits},seaLevel,projectionSpan:{value:1},lightGrid,gridOverlay:{value:false},parcelColor:{value:parcel.texture},parcelDepth:{value:parcel.depthTexture},parcelAt:{value:new T.Vector2(999,999)},axon:{value:axon},selection:{value:mask.texture},highlighted:{value:false},px:{value:1},eye:{value:camera.position},inv:{value:new T.Matrix4()},res:{value:new T.Vector2()},source:{value:target.texture},depthMap:{value:target.depthTexture},bloom:{value:bloom.texture},nearZ:{value:0},farZ:{value:0},time:{value:0},amount:{value:1},scene:{value:true}}
+ const un={...sun.uniforms,bayCity,cinematic:{value:false},motionAO:{value:false},legibility:{value:0},region,shoreContact:{value:shoreContact},immersion:{value:0},showWalk:{value:false},walkMask:{value:null},hasInk:{value:false},brushTint:{value:new V(.27,.91,.81)},brushMap:{value:paintBits},seaLevel,projectionSpan:{value:1},lightGrid,gridOverlay:{value:false},parcelColor:{value:parcel.texture},parcelDepth:{value:parcel.depthTexture},parcelAt:{value:new T.Vector2(999,999)},axon:{value:axon},selection:{value:mask.texture},highlighted:{value:false},px:{value:1},eye:{value:camera.position},inv:{value:new T.Matrix4()},res:{value:new T.Vector2()},source:{value:target.texture},depthMap:{value:target.depthTexture},bloom:{value:bloom.texture},nearZ:{value:0},farZ:{value:0},time:{value:0},amount:{value:1},scene:{value:true}}
  // Two nested world grids. A drop belongs to an integer ground cell, so a
  // camera translation only replaces cells at the far edge. Draw after the
  // opaque resolve, testing the actual scene depth at each covered pixel.
@@ -2186,6 +2489,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  }))
  streak.instanceCount=32768
  spray.frustumCulled=false;shower.add(spray)
+ bloom.depthBuffer=false
  const bright=new T.ShaderMaterial({vertexShader:vpost,fragmentShader:vout,uniforms:{source:un.source}}),final=new T.ShaderMaterial({vertexShader:vpost,fragmentShader:fpost,uniforms:un})
  let upperFX,roofFX,layerPoints,upper,roof,road,model,lights=[],colors=[],uniforms,dirty=true
  function size(w,h,screen=null){
@@ -2433,7 +2737,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
        q.s=q.gain/(1+4.3*d/(l.w*l.w))**2
        active.push(q)
      }
-     if(active.length>20)active.sort((a,b)=>b.s-a.s)
+     if(active.length>1)active.sort((a,b)=>b.s-a.s)
      for(let j=0;j<Math.min(20,active.length);j++)grid[cell*20+j]=active[j].i+1
    }
    const packed=new Float32Array(grid.length*8)
@@ -2461,8 +2765,8 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  for(let i=0;i<lights.length;i++){lights[i].toArray(table,8*i);colors[i].toArray(table,8*i+4)}
  const lampTable=new T.DataTexture(table,2,lights.length,T.RGBAFormat,T.FloatType)
  lampTable.needsUpdate=true
- uniforms={...sun.uniforms,bayCity,windTime,seaTime,seaLevel,hullTable,region,altitude,lightGrid,roofLevel,roofMap:{value:roofMap.texture},shoreContact:{value:shoreContact},passFloor,passCeiling,leafGain,submerged:{value:submerged.texture},subDepth:{value:submerged.depthTexture},clipZ,bedFrame:bedView.vp,reuseBed:bedView.repeat,streetFrame:streetView.vp,seaFrame:seaView.vp,reuseStreet:streetView.repeat,reuseSea:seaView.repeat,seaMirror:{value:seaMirror.texture},lampTable:{value:lampTable},nearby:{value:local},localLights:{value:!!local},lightLimit:{value:local?20:lights.length},shoals:{value:shoals.texture},heights:{value:heights.texture},district:{value:full},districtLot:{value:full&&!plot},studio:{value:new V(...lighting)},res:un.res,mode:{value:neutral?2:0},mirrorTex:{value:mirror.texture},wet:un.amount}
- const phases=new Map()
+ uniforms={...sun.uniforms,bayCity,windTime,seaTime,seaLevel,hullTable,region,altitude,lightGrid,roofLevel,roofMap:{value:roofMap.texture},shoreContact:{value:shoreContact},passFloor,passCeiling,leafGain,submerged:{value:submerged.texture},subDepth:{value:submerged.depthTexture},clipZ,bedFrame:bedView.vp,reuseBed:bedView.repeat,streetFrame:streetView.vp,seaFrame:seaView.vp,reuseStreet:streetView.repeat,reuseSea:seaView.repeat,seaMirror:{value:seaMirror.texture},lampTable:{value:lampTable},nearby:{value:local},localLights:{value:!!local},traveling:{value:false},lightLimit:{value:local?20:lights.length},shoals:{value:shoals.texture},heights:{value:heights.texture},district:{value:full},districtLot:{value:full&&!plot},studio:{value:new V(...lighting)},res:un.res,mode:{value:neutral?2:0},mirrorTex:{value:mirror.texture},wet:un.amount}
+ const phases=new Map(),proxyScratch={}
  let replaced=0,reused=0,drawOrder=0,deckMin=Infinity,deckMax=-Infinity
  for(const [k,batch] of batches){
  const {key,onRoof,onUpper,isTerrain,parts,count,spans}=batch
@@ -2507,7 +2811,10 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    geo.deleteAttribute('uv')
   }
  }
- const coarse=motionMode&&full&&!isTerrain&&!onRoof&&!batch.leafKey&&!batch.fish&&(key==='base'||key==='stone')?motionProxy(geo,batch.linked):null
+ // A real cutout still needs alpha testing. Keep ordinary leaves on
+ // the early depth path even though they carry wind UVs.
+ if(full&&!neutral&&key==='base'&&geo.attributes.sway&&!geo.attributes.uv.array.some((v,i)=>!(i&1)&&v>3.42))defines.SOLID_LEAVES=1
+ const coarse=motionMode&&full&&!isTerrain&&!onRoof&&!batch.leafKey&&!batch.fish&&(key==='base'||key==='stone')?motionProxy(geo,batch.linked,proxyScratch):null
  object=new T.Mesh(geo,new T.ShaderMaterial({transparent:key==='glass',depthWrite:key!=='glass',uniforms:{...uniforms,...printing,groundFinish:{value:groundFinish},reflectedStep:{value:0},art:{value:art}},defines,vertexShader:vert,fragmentShader:frag}))
  object.userData.street=groundFinish===3||groundFinish===4
  if(!art&&key!=='glass')object.userData.pipeline=Object.keys(defines).join('|')+':'+groundFinish+':'
@@ -2523,7 +2830,13 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    object.userData.solid=g
    object.userData.walls=wallPlanes(g)
   }
-  object.userData.fixedBounds=g.boundingBox.clone().expandByScalar((batch.live||g.attributes.sway) ? .8 : .075)
+  const pad=(batch.live||g.attributes.sway) ? .8 : .075
+  object.userData.fixedBounds=g.boundingBox.clone().expandByScalar(pad)
+  object.matrixAutoUpdate=false
+  if(!plot){
+   segments(g,pad)
+   if(object.userData.coarse)segments(object.userData.coarse,pad)
+  }
  }
  batch.object=object
  if(batch.leafKey)object.userData.hinge={id:batch.leafKey,move:parts[0].part.leaf.move}
@@ -2568,6 +2881,9 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    object.layers.enable(batch.marine?6:2)
    if(batch.marine)belowWater.push(object)
   }
+ }
+ if(full&&!neutral&&!plot&&object!==old?.object&&key!=='inkPage'&&!key.startsWith('print')){
+  releaseUploadedPage(object,parts,count,batch.linked)
  }
  if(key==='road'||key==='paving'||key==='water'){if(!road){road=new T.Group();scene.add(road)}road.add(object)}else (onRoof?roof:onUpper?upper:model).add(object)
  }
@@ -2639,6 +2955,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   road.userData.seascape=openWater(tidalSurface[0],nodes,x0,z0,cols*2,rows*2,seaLevel.value)
   road.userData.seascape.renderOrder=drawOrder+1
   road.userData.seascape.layers.enable(4)
+  if(!plot)road.userData.wet=waterCrossing(nodes,x0,z0,cols,rows)
   road.userData.isPlot=!!plot
   road.add(road.userData.seascape)
  }
@@ -2717,9 +3034,9 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   if(neutral||axon||typeof renderer.compileAsync!=='function'||new URLSearchParams(location.search).get('warm')==='0')return Promise.resolve()
   const offscreen=new T.Scene(),screen=new T.Scene(),jobs=[]
   const request=(group,material)=>group.add(new T.Mesh(quad.geometry,material))
-  request(screen,final)
+  request(screen,final);request(offscreen,sweepMaterial)
   for(const m of [bright,elev,marker,copyOpaque,stretch])request(offscreen,m)
-  for(const defines of [{},{RIGID:1,PLAIN:1,UNCLIPPED:1},{GROUND:1,RIGID:1,PLAIN:1,UNCLIPPED:1},{RIGID:1,PLAIN:1},{GROUND:1,RIGID:1,PLAIN:1},usePages?{SHEET:1}:{INK:1},
+  for(const defines of [{},{SOLID_LEAVES:1,UNCLIPPED:1},{WATER:1,UNCLIPPED:1},{RIGID:1,PLAIN:1,UNCLIPPED:1},{GROUND:1,RIGID:1,PLAIN:1,UNCLIPPED:1},{RIGID:1,PLAIN:1},{GROUND:1,RIGID:1,PLAIN:1},usePages?{SHEET:1}:{INK:1},
      usePages?{SHEET:1,RIGID:1}:{INK:1,RIGID:1},{GLASS:1},{GLASS:1,RIGID:1,PLAIN:1},
      {WATER:1},{ROOF_DECK:1,GROUND:1,RIGID:1}]){
    request(offscreen,new T.ShaderMaterial({defines,transparent:!!defines.GLASS,depthWrite:!defines.GLASS,vertexShader:vert,fragmentShader:frag}))
@@ -2778,8 +3095,21 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  camera.updateMatrixWorld()
  const now=performance.now(),shifted=!fixedView.equals(camera.matrixWorld)||!fixedProjection.equals(camera.projectionMatrix)
  const fast=motionMode&&!capture&&shifted&&now-lastMotion<430&&reflectionList.length>0
+ if(uniforms?.traveling)uniforms.traveling.value=fast&&walk
  if(shifted)lastMotion=now
- const moved=capture||shifted||rain!==un.amount.value||pending()
+ const stableEye=walk&&battle?.gun.scene.visible&&screenPlan&&target.width*target.height<8500000&&
+   !capture&&fixedProjection.equals(camera.projectionMatrix)&&turnDir.setFromMatrixPosition(fixedView).equals(camera.position)&&
+   rain===un.amount.value&&camera.position.y>seaLevel.value+.6&&!un.highlighted.value&&!un.gridOverlay.value&&!preview?.visible
+ const pan=stableEye?-turnDir.setFromMatrixColumn(camera.matrixWorld,2).dot(sweepCorner.setFromMatrixColumn(fixedView,0)):0
+ const drift=stableEye?turnDir.dot(priorDir.setFromMatrixColumn(fixedView,2)):0
+ const reuseWindow=stableEye&&t>=sweepTime&&t-sweepTime<.099&&sweepEye.equals(camera.position)
+ const replay=reuseWindow&&drift>.97&&insideView()
+ // Skip the expanded render on turns too big to serve a second frame.
+ // Idle input gaps are allowed to use the last valid frame, without
+ // postponing the first full-resolution still after the window expires.
+ const spin=replay||fast&&stableEye&&drift>.977&&Math.abs(turnDir.y-priorDir.y)<.065
+ const moved=capture||shifted||rain!==un.amount.value||pending()||(!spin&&sweepTime>=0)
+ if(!spin)sweepTime=-100
  if(moved)refine=fast?now+115:-1
  if(moved){
   fixedView.copy(camera.matrixWorld);fixedProjection.copy(camera.projectionMatrix)
@@ -2787,6 +3117,35 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  }
  const changed=update||dirty||moved
  if(changed||wind||tide){
+ if(replay){
+  fastFrames++
+  // Put the mirror refresh before the next full street pass. Use the
+  // current eye and the same guard band as the background, so reflectedUV
+  // can map to the real camera guaranteed by mirroredView.refresh.
+  // Move the costly mirror passes onto the last reprojected frame.
+  // Use the predicted next view only for those passes. The existing
+  // angle, position and crop checks still reject a wrong prediction.
+  if(road&&shifted&&Math.abs(pan)>.011&&drift>.977){
+   // Spread the two mirrors across separate light frames when the
+   // guard can serve more than one. On a flick the next move may
+   // consume it entirely, even if the last lead was close to this eye.
+   const last=t-sweepTime>.079||!insideView(Math.asin(pan))
+   const flick=Math.abs(pan)>.094
+   const street=last&&streetView.advance(flick)
+   const sea=!earlySea&&(last||!insideView(2*Math.asin(pan)))&&seaView.advance(flick)
+   if(street||sea){
+    if(sea)earlySea=true
+    widenView(t,pan,false,last?1:2)
+    cameraCrop.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+    if(street)streetView.refresh(true,true,0,true)
+    if(sea)seaView.refresh(true,true,seaLevel.value,true)
+    glows.visible=false
+    try{drawMirrors(street,sea,true)}finally{glows.visible=true}
+   }
+  }
+  liveForeground(true)
+ }else{
+ if(spin)widenView(t,pan)
  if(showingDistrict){
   sun.update(scene,region.value,seaLevel.value,lightGrid.value,!!road?.children.some(m=>m.material?.defines.WATER))
   lampGain.value=1.-sun.uniforms.day.value*.612
@@ -2821,6 +3180,7 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  if(road&&moved){
  reflectionUpdates++
  const frustum=cameraCrop
+ road.userData.seascape?.geometry.userData.cropSea(frustum)
  const seesWater=road.children.some(m=>m.visible&&m.material?.defines.WATER&&(m.userData.fixedBounds?frustum.intersectsBox(m.userData.fixedBounds):frustum.intersectsObject(m)))
  marker.uniforms.waterPlane.value=seesWater
  const seesStreet=rain>0&&road.children.some(m=>m.visible&&m.userData.street&&(m.userData.fixedBounds?frustum.intersectsBox(m.userData.fixedBounds):frustum.intersectsObject(m)))
@@ -2828,8 +3188,10 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
  // batches render here. The beauty pass refracts them using its own depth.
  glows.visible=false
  animatedBottom=seesWater&&belowWater.some(m=>frustum.intersectsObject(m)&&m.geometry.boundingBox.distanceToPoint(camera.position)<12)
+ // Reproject the submerged pass during an in-place turn. With less than
+ // 5 mm eye travel, the original surface ray and depth remain aligned.
  const deepView=camera.position.y>seaLevel.value+2.9
- if(bedView.refresh(seesWater,walk&&fast&&!animatedBottom&&deepView,seaLevel.value)){
+ if(bedView.refresh(seesWater,walk&&!animatedBottom&&fast&&deepView,seaLevel.value)){
   camera.layers.set(2)
   passCeiling.value=seaLevel.value+.396;clipZ.value.set(camera.near,camera.far)
   if(animatedBottom){
@@ -2843,36 +3205,30 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   passCeiling.value=1000;camera.layers.set(0)
  }
  // When the player turns on the spot, both reflection cameras used to
- // expire together. Bring the first sea refresh forward by one frame.
+ // expire together. The guarded turn schedules its own early refresh.
  // Never defer a due render or relax the original reprojection tests.
- const split=walk&&fast&&seesWater&&seesStreet&&streetView.fresh()&&seaView.fresh()
+ const split=walk&&fast&&!spin&&seesWater&&seesStreet&&streetView.fresh()&&seaView.fresh()
  const streetUpdate=streetView.refresh(seesStreet,fast,0),seaUpdate=seaView.refresh(seesWater,fast,seaLevel.value,split&&!streetUpdate)
  if(fast)fastFrames++
- if(streetUpdate||seaUpdate){
-  road.visible=false;model.scale.y=-1
-  if(fast)motionLevel(2)
-  try{
-   if(streetUpdate){
-    passFloor.value=-.008;renderer.setRenderTarget(mirror);renderDistrict()
-   }
-   if(seaUpdate){
-    passFloor.value=seaLevel.value-.005;model.position.y=seaLevel.value*2
-    renderer.setRenderTarget(seaMirror);renderDistrict()
-   }
-  }finally{
-   if(fast)motionLevel(0)
-   passFloor.value=-1000;model.position.y=0
-   road.visible=true;model.scale.y=1
-  }
- }
+ if(streetUpdate||seaUpdate)drawMirrors(streetUpdate,seaUpdate,fast)
  glows.visible=true
  }else if(animatedBottom&&tide)replayBed()
  if(un.gridOverlay.value){
   camera.layers.set(1);renderer.setRenderTarget(parcel);renderDistrict();camera.layers.set(0)
  }
+ if(spin){
+  renderer.setRenderTarget(still)
+  motionLevel(1)
+  try{renderDistrict()}finally{motionLevel(0)}
+  liveForeground(false)
+ }else{
  if(preview?.visible)scene.add(preview)
- mainLayer(canCache&&!moved&&showingDistrict&&(wind||tide||ready)&&target.width*target.height<5600000,fast)
+ if(battle)scene.add(battle.field)
+ mainLayer(canCache&&(!moved||!shifted&&!fast)&&showingDistrict&&(wind||tide||ready||battle)&&target.width*target.height<(walk&&battle?8500000:5600000),fast)
+ if(battle)scene.remove(battle.field)
  if(preview?.visible)scene.remove(preview)
+ }
+ }
  if(un.highlighted.value){marker.uniforms.unproject.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse);mask.setSize(target.width,target.height);renderer.setRenderTarget(mask);renderer.render(selected,camera)}
  quad.material=bright;renderer.setRenderTarget(bloom);renderer.render(post,ortho)
  dirty=false
@@ -2898,12 +3254,18 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   un.res.value.set(tracking.width,tracking.height)
  }
  const resolve=reduced||screenPlan!==null
+ un.motionAO.value=walk&&fast&&!!battle
  quad.material=final;renderer.setRenderTarget(resolve?graded:null);renderer.render(post,ortho)
  if(rain>0&&showingDistrict&&!un.gridOverlay.value&&!axon&&un.immersion.value<.5){
   renderer.autoClear=false
   try{renderer.render(shower,camera)}finally{renderer.autoClear=true}
  }
  if(reduced){un.px.value=px;un.res.value.set(target.width,target.height)}
+ if(battle?.gun.scene.visible){
+  renderer.autoClear=false
+  try{renderer.clearDepth();renderer.render(battle.gun.scene,battle.gun.lens)}
+  finally{renderer.autoClear=true}
+ }
  if(resolve){
   quad.material=stretch;renderer.setRenderTarget(null);renderer.render(post,ortho)
  }
@@ -2980,11 +3342,11 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
    for(const group of [model,roof,upper])for(const m of group.children){
     const geo=m.userData.fine||m.geometry,spans=m.userData.spans
     if(!spans||!geo?.attributes.glow)continue
-    const {glow,tint}=geo.attributes,idx=geo.index.array
+    const {glow,tint}=geo.attributes
     let start=0
     for(const [end,key] of spans){
      if(matches(key)){
-      const old=[]
+      const idx=geo.index.array,old=[]
       for(let i=start;i<end;i++){
        const v=idx[i]
        if(!(glow.array[v]&1))continue
@@ -3006,7 +3368,15 @@ export function viewer(canvas,neutral=false,{axon=false,alpha=false}={}){
   uniforms.nearby.value?.userData.refresh(table.image.data)
   table.needsUpdate=true;ready=false;capture=dirty=true
  }
- return {cinematic(on){un.cinematic.value=on;capture=true},switchLamp,load,size,draw,photo,mark,pending,precook,light(value){sun.set(value);capture=dirty=true},camera,hitPoint,ink,paths,previewModel,previewAt,doorChanged(){ready=false;capture=dirty=true},walking(value){walk=value;capture=dirty=true},stats:()=>({sampleWidth:target.width,sampleHeight:target.height,shadows:sun.passes(),reused:districtCache?.reused,replaced:districtCache?.replaced,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,cached:cacheUsed,passes:reflectionUpdates,roadPasses:streetView.count(),waterPasses:seaView.count(),bottomPasses,fastFrames,lastMovingCost,memory:renderer.info.memory}),terrain(show,x,z){
+ return {encounter(value){
+  battle=value
+  sweepTime=-100
+  if(!battle)still.setSize(1,1)
+  // Keep actors out of the cached opaque district while drawing them
+  // against its recovered depth, along with flags and moving traffic.
+  battle?.field.traverse(o=>o.layers.enable(4))
+  capture=dirty=true;ready=false
+ },cinematic(on){un.cinematic.value=on;capture=true},switchLamp,load,size,draw,photo,mark,pending,precook,light(value){sun.set(value);capture=dirty=true},camera,hitPoint,ink,paths,previewModel,previewAt,doorChanged(){ready=false;capture=dirty=true},walking(value){walk=value;capture=dirty=true},stats:()=>({sampleWidth:target.width,sampleHeight:target.height,shadows:sun.passes(),reused:districtCache?.reused,replaced:districtCache?.replaced,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,cached:cacheUsed,sweeps,passes:reflectionUpdates,roadPasses:streetView.count(),waterPasses:seaView.count(),bottomPasses,fastFrames,lastMovingCost,memory:renderer.info.memory}),terrain(show,x,z){
   if(show===un.gridOverlay.value&&x===un.parcelAt.value.x&&z===un.parcelAt.value.y)return
   un.gridOverlay.value=show;un.parcelAt.value.set(x,z)
   if(show)parcel.setSize(un.res.value.x,un.res.value.y)

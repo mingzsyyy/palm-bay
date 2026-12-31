@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="棕榈湾 · Palm Bay — 雨夜海港漫游与三维街区编辑器"><title>棕榈湾 · Palm Bay</title>
-<link rel="preload" as="image" href="bay-night.png" fetchpriority="high"><link rel="stylesheet" href="opening.css?v=29">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stroll.css"><link rel="stylesheet" href="section-tool.css"><script type="importmap">{"imports":{"./render.js":"./render.js?v=29","./recipe.js":"./recipe.js?v=29","./stroll.js":"./stroll.js?v=29","./prefill.js":"./prefill.js?v=29","three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="stills.css"></head>
+<meta name="description" content="棕榈湾 · Palm Bay V34 — 雨夜海港行动与三维街区编辑器"><title>棕榈湾 · Palm Bay</title>
+<link rel="preload" as="image" href="bay-night.png?v=34" fetchpriority="high"><link rel="stylesheet" href="opening.css?v=34">
+<link rel="stylesheet" href="style.css?v=34"><link rel="stylesheet" href="stroll.css?v=34"><link rel="stylesheet" href="section-tool.css?v=34"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","./activities.js":"./activities.js?v=34","./arsenal.js":"./arsenal.js?v=34","./combat.js":"./combat.js?v=34","./display.js":"./display.js?v=34","./excursion.js":"./excursion.js?v=34","./finishes.js":"./finishes.js?v=34","./fx-bank.js":"./fx-bank.js?v=34","./grip.js":"./grip.js?v=34","./journey.js":"./journey.js?v=34","./letters.js":"./letters.js?v=34","./map-ui.js":"./map-ui.js?v=34","./model-kit.js":"./model-kit.js?v=34","./mooring.js":"./mooring.js?v=34","./patrol.js":"./patrol.js?v=34","./place-ui.js":"./place-ui.js?v=34","./placements.js":"./placements.js?v=34","./play.js":"./play.js?v=34","./plot-blocks.js":"./plot-blocks.js?v=34","./plot-glb.js":"./plot-glb.js?v=34","./plot-layout.js":"./plot-layout.js?v=34","./plot-state.js":"./plot-state.js?v=34","./prefill.js":"./prefill.js?v=34","./radar.js":"./radar.js?v=34","./rain.js":"./rain.js?v=34","./recipe.js":"./recipe.js?v=34","./render.js":"./render.js?v=34","./roof-deck.js":"./roof-deck.js?v=34","./scene-state.js":"./scene-state.js?v=34","./section-tool.js":"./section-tool.js?v=34","./seeded-bay.js":"./seeded-bay.js?v=34","./shoal.js":"./shoal.js?v=34","./sidearm.js":"./sidearm.js?v=34","./soundscape.js":"./soundscape.js?v=34","./spacing.js":"./spacing.js?v=34","./stills.js":"./stills.js?v=34","./stride.js":"./stride.js?v=34","./stroll.js":"./stroll.js?v=34","./sunlight.js":"./sunlight.js?v=34","./terrain-profile.js":"./terrain-profile.js?v=34","./walk-surface.js":"./walk-surface.js?v=34","./water-edge.js":"./water-edge.js?v=34","./workbench.js":"./workbench.js?v=34"}}</script><link rel="stylesheet" href="stills.css?v=34"></head>
 <body>
 <dialog id="bayGate" data-phase="load" aria-label="棕榈湾主菜单">
- <div class="vista" aria-hidden="true"><img alt="" fetchpriority="high" src="bay-night.png"><canvas></canvas><div class="shower"></div></div>
-<div id="loading"><div class="loadcard"><svg width="64" height="53" viewBox="0 0 52 43" aria-hidden="true"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#14263b"/></svg><h1>棕榈湾<span>PALM BAY</span></h1><progress aria-label="模型构建进度" id="loadBar" value="0" max="1"></progress><div><span id="loadTitle">准备街区</span><span id="loadNote"></span></div></div></div>
+ <div class="vista" aria-hidden="true"><img alt="" fetchpriority="high" src="bay-night.png?v=34"><div class="shower"></div></div>
+<div id="loading"><div class="loadcard"><svg width="64" height="53" viewBox="0 0 52 43" aria-hidden="true"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#14263b"/></svg><h1>棕榈湾<span>PALM BAY</span></h1><div class="runway"><progress aria-label="模型构建进度" id="loadBar" value="0" max="1"></progress></div><div><span id="loadTitle">准备街区</span><span id="loadNote"></span></div></div></div>
 
  <div class="titleMenu" inert>
   <svg class="sunSeal" viewBox="0 0 124 86" aria-hidden="true">
@@ -25,7 +25,7 @@
  </div>
  <div class="endBay"><strong>已退出游戏</strong><p>可以关闭此标签页了</p><button id="reopenBay">返回主菜单</button></div>
 </dialog>
-<script src="opening.js?v=29"></script>
+<script src="opening.js?v=34"></script>
 <header>
  <div class="brand"><svg width="52" height="43" viewBox="0 0 52 43"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#0a1727"/></svg><div>棕榈湾<small>PALM BAY</small></div></div><button type="button" id="menuHome">主菜单</button>
  <div class="history">
@@ -36,7 +36,7 @@
  <div id="changes"><button id="saved" aria-live="polite" aria-expanded="false" aria-controls="change-list" title="查看已修改的实例"></button><div id="change-list" hidden></div></div>
  <input hidden type="file" id="open" accept=".json,.glb,application/json,model/gltf-binary"><button id="import" title="导入 JSON 方案，或从本工程导出的 GLB 恢复整景与单件参数">导入方案</button>
  <button id="export" title="保存所有实例的参数为 JSON"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出方案</button>
- <a id="bundle" download="palm_bay.zip" href="packs/palm_bay.zip">整景源码 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6 2 12l5 6M17 6l5 6-5 6M14 4l-4 16"/></svg></a>
+ <a id="bundle" download="palm_bay.zip" href="packs/palm_bay.zip?v=34">整景源码 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6 2 12l5 6M17 6l5 6-5 6M14 4l-4 16"/></svg></a>
  <button id="panels" aria-expanded="true">收起面板</button>
  <button id="still" type="button" aria-label="高清照片" title="高清照片 · 隐藏界面与选框，导出 PNG  F8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/><path d="M18.5 10h.2"/></svg></button><button id="fs" title="全屏" aria-label="全屏"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </header>
@@ -150,4 +150,4 @@
  <label>抬高 <input type="number" id="dropHeight" min="-65" max="65" step=".01" value="0" aria-label="放置高差"></label><button id="dropPlan">俯视</button><button id="dropNow" class="on">放到这里</button></div>
 </div>
 <dialog id="workbench" aria-label="地块搭建台"></dialog>
-<script type="module" src="app.js?v=29"></script></body></html>
+<script type="module" src="app.js?v=34"></script></body></html>
