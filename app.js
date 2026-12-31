@@ -1238,7 +1238,7 @@ function inspector(top=true){
  $('#modelControls').hidden=!canEdit
  $('#editCell').hidden=!cell||map.open()
  $('#kind').textContent=p.family+(root?'':groupOf(selected)?'  /  组合':'  /  单件')
- $('h1').textContent=titleOf(selected)
+ $('.intro h1').textContent=titleOf(selected)
  $('#tag').textContent=id
  $('#zip').href='packs/'+id+'.zip';$('#zip').download=id+'.zip'
  $('#download').hidden=root
