@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Palm Bay - Explore a miniature seaside town in 3D."><title>棕榈湾 · 街区编辑器</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stroll.css"><link rel="stylesheet" href="section-tool.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="stills.css"></head>
+<body>
+<div id="loading"><div class="loadcard"><svg width="64" height="53" viewBox="0 0 52 43" aria-hidden="true"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#14263b"/></svg><h1>棕榈湾<span>PALM BAY</span></h1><progress aria-label="模型构建进度" id="loadBar" value="0" max="1"></progress><div><span id="loadTitle">准备街区</span><span id="loadNote"></span></div></div></div>
+<header>
+ <div class="brand"><svg width="52" height="43" viewBox="0 0 52 43"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#0a1727"/></svg><div>棕榈湾<small>PALM BAY</small></div></div><span class="pageName">街区编辑器</span>
+ <div class="history">
+  <button id="undo" title="撤销  Ctrl + Z" aria-label="撤销"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a7 7 0 0 1 7 7"/></svg></button>
+  <button id="redo" title="重做  Ctrl + Shift + Z" aria-label="重做"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M21 11H10a7 7 0 0 0-7 7"/></svg></button>
+ </div>
+ <button id="atlas" title="浏览可缩放的街区轴测与模型谱系"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>资产图谱</button>
+ <div id="changes"><button id="saved" aria-live="polite" aria-expanded="false" aria-controls="change-list" title="查看已修改的实例"></button><div id="change-list" hidden></div></div>
+ <input hidden type="file" id="open" accept=".json,.glb,application/json,model/gltf-binary"><button id="import" title="导入 JSON 方案，或从本工程导出的 GLB 恢复整景与单件参数">导入方案</button>
+ <button id="export" title="保存所有实例的参数为 JSON"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出方案</button>
+ <a id="bundle" download="palm_bay.zip" href="packs/palm_bay.zip">整景源码 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6 2 12l5 6M17 6l5 6-5 6M14 4l-4 16"/></svg></a>
+ <button id="panels" aria-expanded="true">收起面板</button>
+ <button id="still" type="button" aria-label="高清照片" title="高清照片 · 隐藏界面与选框，导出 PNG  F8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/><path d="M18.5 10h.2"/></svg></button><button id="fs" title="全屏" aria-label="全屏"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<aside>
+ <h2>场景资源 <span id="count"></span><button id="collapse">全部收起</button></h2>
+ <div id="directoryTabs" aria-label="编辑模式">
+  <button id="assetsTab" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM3 11h18"/></svg>资产编辑</button>
+  <button id="terrainTab" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>地块编辑</button>
+ </div>
+ <div class="filter">
+  <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0m-2 5 6 6"/></svg><input id="search" type="search" placeholder="搜索资产" aria-label="搜索资产"></label>
+  <select id="family" aria-label="筛选分类"><option>全部分类</option></select>
+ </div>
+ <button id="root"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>棕榈湾海岸街区<span>整景</span></button>
+ <div id="list"></div>
+ <div id="plotPanel" hidden>
+  <button id="startPlot" title="从空白地图或小型样例开始，独立保存"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v6M3 9h18M3 15h6M13 15h5m-2.5-2.5v5"/></svg>打开地块搭建台<span>↗</span></button>
+  <div class="map-title"><strong>地表分布</strong><span>70 × 69</span><button id="profileTool" aria-pressed="false" title="沿地表查看标高、坡度和静水位"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M4 14l5-5 5 5 6-9M9 13v3m5 1v1"/></svg>剖面</button><span class="north">N ↑</span></div>
+  <div id="plotMap" tabindex="0" role="application" aria-label="点选方格，方向键逐格移动"><img alt="棕榈湾地块图" draggable="false"><canvas id="plotSelection" hidden aria-hidden="true"></canvas><i id="plotCursor" hidden></i></div>
+  <p id="cellHint" aria-live="polite"></p>
+  <div id="mapActions"><button id="planView">俯视全图</button><button id="rangeMode" title="在地图或场景拖动框选，Shift 点选终点可延伸" aria-pressed="false">框选</button><button id="showGrid" aria-pressed="true">网格</button><button id="showPaths" aria-pressed="false" title="标出预留的人行空间。路线按街区原始布局计算">通道</button></div>
+  <div class="map-title"><strong>按材质定位</strong><span>2 × 2 m</span></div>
+  <div id="legend"></div>
+  <button id="plotExport" title="导出带地块坐标、材质和全场摆放参数的可复现地形图"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出地块蓝图</button>
+ </div>
+</aside>
+<main>
+ <div id="viewbar">
+  <div id="crumb"></div>
+  <button id="highlight" aria-pressed="true" title="切换选中轮廓"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 9V4M9 9h6v6H9z"/></svg>高亮</button>
+  <button id="reset" title="复位镜头"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>复位</button>
+ </div>
+ <div id="viewport">
+  <canvas id="stage" aria-label="三维场景"></canvas>
+  <div id="tools">
+   <button id="play" title="点击画面后用 WASD 行走，按 X 退出游戏">▶　游玩</button><button id="walk" title="以人眼视高检查地形">漫游</button><button id="sound" title="开关雨声、海风和操作声" aria-pressed="false">开启原声</button><select id="sky" aria-label="预览光照" title="切换光照，不改动方案"></select><button id="wind" title="切换室外植物的摆动" aria-pressed="true">微风</button><button id="rain">细雨</button><button id="level">查看首层</button><button id="cut">揭开屋顶</button>
+  </div>
+  <div id="notice" hidden role="status"></div>
+  <nav id="shots" aria-label="整景镜头"></nav>
+ </div>
+ <footer><span id="mode"></span><span class="tip"></span></footer>
+</main>
+<article>
+ <h2>属性面板<span id="state"></span></h2>
+ <div class="inspector">
+  <div class="intro"><div id="kind"></div><h1></h1><code id="tag"></code><div id="stats"></div><div id="size"></div></div>
+  <section id="rangeTools" hidden>
+   <h3>区域编辑 <button id="rangeClose" title="退出框选 Esc">完成</button></h3>
+   <strong id="rangeStats"></strong>
+   <p id="rangeHelp">在场景或左图拖动框选。按住 Shift 点终点可延伸选区。</p>
+   <div class="rangeEdge">
+    <input id="rangeFrom" aria-label="选区起点" placeholder="R01C01" maxlength="6" autocomplete="off" spellcheck="false">
+    <b>→</b>
+    <input id="rangeTo" aria-label="选区终点" placeholder="R01C05" maxlength="6" autocomplete="off" spellcheck="false">
+    <button id="rangeGo" title="按起点和终点框选">选取</button>
+   </div>
+   <button id="rangeLink" title="从起点沿相同材质的四邻格连续选取">连选同材质</button>
+   <label class="cover-select"><span>操作</span><select id="rangeOp" aria-label="区域操作">
+    <option value="delta">相对升降 (m)</option><option value="rise">统一高差 (m)</option><option value="ramp">起终点坡差 (m)</option>
+    <option value="material">更换材质</option><option value="detail">细节密度</option><option value="brightness">材质明度</option><option value="joint">勾缝宽度 (mm)</option>
+    <option value="waves">浪幅倍率</option><option value="clarity">水体清澈度</option><option value="tone">水色</option>
+    <option value="reset">还原地块参数</option>
+   </select></label>
+   <label id="rangeMatLine" class="cover-select" hidden><span>材质</span><select id="rangeMat" aria-label="区域材质"></select></label>
+   <div id="rangeNumLine"><div class="field"><label for="rangeSlider" id="rangeLabel">升降</label><input id="rangeNum" type="number" aria-label="区域调整数值" class="number"></div><input id="rangeSlider" type="range"></div>
+   <p id="rangeNote"></p>
+   <p id="rangeCheck" role="status"></p>
+   <button id="rangeApply" disabled>应用到选区</button>
+  </section>
+  <section id="views">
+   <div class="seg"><button id="context">组合取景</button><button id="solo">单件特写</button></div>
+   <button id="locate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M2 12h5m10 0h5M12 2v5m0 10v5"/></svg>聚焦所选</button>
+  </section>
+  <section id="parcel" hidden>
+   <h3>网格定位<span id="parcelAddress"></span></h3>
+   <div class="destination"><label>行<input type="number" id="gridRow" aria-label="地块行" min="1" max="44"></label><label>列<input type="number" id="gridCol" aria-label="地块列" min="1" max="42"></label><button id="goCell">前往</button></div>
+   <p id="parcelInfo"></p>
+   <label class="cover-select"><span>地表材质</span><select id="finish" aria-label="地表材质"></select></label>
+   <p id="finishHint"></p>
+  </section>
+  <section id="posePanel" hidden></section>
+  <section id="copies"><h3>实例选择</h3><div id="instances"></div></section>
+  <section class="controls" id="modelControls">
+   <h3><span id="controlTitle">模型参数</span><button id="restore">重置本件</button></h3>
+   <div id="params"></div>
+  </section>
+  <section id="lightPanel">
+   <h3>环境<button id="lightReset">恢复默认</button></h3>
+   <div class="field"><label for="leafLight">植被亮度</label><output id="leafReadout"></output></div>
+   <input type="range" id="leafLight" min="65" max="145" value="100" aria-label="植被亮度">
+   <div id="renderProfile"><label for="renderQuality">渲染画质</label><output id="renderSize" title="三维场景内部渲染分辨率"></output>
+    <select id="renderQuality" aria-label="渲染画质"><option value="economy">流畅</option><option value="hd" selected>高清</option><option value="ultra">超清</option></select>
+   </div>
+  </section>
+  <p id="scope"></p>
+  <button hidden id="editCell">在地块编辑中打开</button>
+  <button id="glb" title="保存当前参数的静态模型，含节点结构、材质与贴图">导出整景 GLB</button>
+  <div id="download"><a id="zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载原始资产包</a></div>
+ </div>
+</article>
+<dialog id="stock" aria-label="选择摆放模型">
+ <h2>选择摆放模型 <button id="stockClose" aria-label="关闭模型选择">×</button></h2>
+ <div class="query"><input type="search" aria-label="搜索可摆放的模型" placeholder="搜索模型或编号…" id="stockSearch"><select id="stockClass" aria-label="摆放模型分类"><option value="common">常用模型</option><option value="">全部分类</option></select></div>
+ <div id="stockList"></div>
+ <p>选择模型后移动鼠标查看落点，按 R 旋转，单击放下。</p>
+</dialog>
+<div id="drop" hidden role="region" aria-label="场景内摆放">
+ <div><strong id="dropName"></strong><span id="dropReadout"></span><button id="nearest" hidden>找空位</button><button id="cancelDrop" title="Esc">取消</button></div>
+ <div><select id="dropAnchor" aria-label="摆放基准"><option value="ground">贴地块</option><option value="water">浮水面</option><option value="surface">贴物面</option></select>
+ <label><input type="checkbox" id="dropSnap">格心</label><label title="标出预留的人行空间"><input type="checkbox" id="dropPaths" checked>通道</label><button id="turnDrop" title="R 旋转 15°，Shift + R 反向旋转">转 15°</button>
+ <label>抬高 <input type="number" id="dropHeight" min="-65" max="65" step=".01" value="0" aria-label="放置高差"></label><button id="dropPlan">俯视</button><button id="dropNow" class="on">放到这里</button></div>
+</div>
+<dialog id="workbench" aria-label="地块搭建台"></dialog>
+<script type="module" src="app.js"></script></body></html>

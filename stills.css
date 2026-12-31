@@ -1,0 +1,12 @@
+#still{padding:7px;color:#b9dadf}
+#still svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#photoCard{width:max-content;max-width:95vw;max-height:96vh;overflow:hidden;padding:0;background:#0a1625;border-radius:13px;border:1px solid #58718373;box-shadow:0 14px 78px #0007;color:#e1effb}
+#photoCard::backdrop{background:#030915ba;backdrop-filter:blur(9px)}
+#photoCard .photoView{display:grid;place-items:center;background:#050c18;width:89vw;height:79vh;overflow:auto}
+#photoCard img{width:auto;height:auto;max-width:100%;max-height:79vh;display:block;cursor:zoom-in}
+#photoCard .actual{display:block}
+#photoCard .actual img{max-width:none;max-height:none;cursor:zoom-out}
+#photoCard .photoTools{display:flex;gap:12px;align-items:center;padding:10px 16px;font-size:13px}
+#photoCard span{margin-right:auto;color:#9fb9cb;font-variant-numeric:tabular-nums}
+#photoCard a{display:block;border-radius:7px;padding:8px 14px;background:#7be5c9;color:#092025;font-weight:600}
+#photoCard a:hover{background:#aff2db}

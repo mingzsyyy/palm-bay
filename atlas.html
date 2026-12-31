@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>棕榈湾 · 高清资产图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f1c;color:#f4f7ff;font:14px 'Segoe UI','Microsoft YaHei',sans-serif;overflow:hidden;color-scheme:dark}
+header,footer,nav,button,a,#pager{display:flex;align-items:center;gap:8px}header,footer{padding:0 18px;background:#0d1725;white-space:nowrap}
+header{position:relative;height:60px;z-index:2;border-bottom:1px solid #2b3749}strong{font-size:16px;letter-spacing:1px}small{color:#88e6d5;margin-right:auto}
+button,a,select,input{font:inherit;color:#cee1ef;border-radius:7px;background:#152638;border:1px solid #2a3e52;padding:7px 12px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,option:hover{background:#224856;color:#fff}button:disabled{opacity:.45;cursor:auto}
+[hidden]{display:none!important}
+#jump,#back{color:#11292a;background:#7be2c6;font-weight:600;border-color:transparent}#jump:hover,#back:hover{background:#a5f0db}
+output{min-width:48px;text-align:center;color:#cce5fc;font:13px Consolas,monospace}#minus,#plus,#prev,#next{padding-inline:10px}
+#find{position:relative;flex:0 1 302px;min-width:180px}input{display:block;width:100%;cursor:text;background:#0b1522;outline-color:#7be2c6}select{min-width:123px;max-width:184px}
+#options{border:1px solid #334961;box-shadow:0 12px 60px #02081099;background:#0e1b2cee;backdrop-filter:blur(12px);width:max(350px,100%);max-height:60vh;overflow:auto;border-radius:10px;position:absolute;top:calc(100% + 8px);padding:6px;line-height:1.55}
+#options button{display:flex;text-align:left;gap:11px;width:100%;margin:0;background:transparent;border:none;line-height:1.4;cursor:pointer}
+#options button[aria-selected=true],#options button:hover{background:#244353;color:#f6fffc}
+#options img,footer img{object-fit:contain;background:#eef6f91a;border-radius:6px}
+#options img{width:42px;height:42px}
+#options small{font-size:11px;display:block;color:#9eb8cc}
+#options i{margin-left:auto;color:#86e9cf;font:12px Consolas}
+main{position:absolute;inset:60px 0 59px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+main:active{cursor:grabbing}
+#board,#marks{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+#marks div{position:absolute;border:1px solid #ffcc91bb;border-radius:5px;background:#fcba7810}
+#marks .active{background:#77e6cd12;border:2px solid #75edce;box-shadow:0 0 20px #7be2c638}
+#marks .hover{border-color:#edf6ff;background:#c8e8ff1c}
+#status,#tip{position:absolute;left:20px;bottom:20px;color:#a4e5d9;background:#111f31fa;padding:8px 12px;border:1px solid #2c455a;border-radius:7px;pointer-events:none}
+#tip{bottom:auto;white-space:nowrap;line-height:1.5}#tip small{color:#bdd1e1;display:block}
+footer{position:absolute;bottom:0;width:100%;height:59px;border-top:1px solid #2b3749}
+footer img{width:41px;height:41px}
+#trail{flex:1;overflow:auto;scrollbar-width:thin}#trail button{font-size:13px;background:transparent;border:0;padding:4px 2px;color:#b8cddd}
+#trail button:last-child{color:#87ebd0;font-weight:600;font-size:15px}#trail button:hover{text-decoration:underline}
+#hint{margin-right:auto;color:#a8c0db}#counter{font:13px Consolas;color:#d1eee4}#pager{margin-inline:5px}
+@media(max-width:1370px){header,footer{gap:5px;padding:0 11px}header small{display:none}header strong{margin-right:auto}#find{flex-basis:247px}select{width:165px}button,a{padding-inline:9px}}
+@media(max-width:1120px){header strong,#native{display:none}#find{margin-right:auto}#town,#tree{font-size:13px}}
+</style></head><body>
+<header>
+<button id="back" hidden>‹ 返回街区</button><strong>资产图谱</strong><small id="edition">7.2K</small>
+<div id="find"><input type="search" id="search" placeholder="查找模型名称或 ID" aria-label="查找图谱资产" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options" autocomplete="off"><div id="options" role="listbox" hidden></div></div>
+<select id="zone" aria-label="定位分区"><option value="">17 个分区</option></select>
+<button id="fit">整张</button><button id="town">街区轴测</button><button id="tree">资产谱系</button><button id="minus" aria-label="缩小">−</button><output></output><button id="plus" aria-label="放大">＋</button><button id="native">原尺寸</button><a id="save" href="Palm-Bay-Atlas-Upload.jpg" download>下载 JPG</a></header>
+<main>
+<img id="board" style="visibility:hidden" width="8192" height="4608" alt="棕榈湾轴测图与模型分解图" draggable="false">
+<div id="marks"></div>
+<div id="status">正在载入图谱</div><div id="tip" hidden></div></main>
+<footer><span id="hint">点击轴测编号或资产缩略图定位　·　滚轮缩放　·　拖动平移</span><img id="icon" alt="" hidden><nav id="trail" aria-label="所在组合" hidden></nav>
+<div id="pager" hidden><button id="prev" aria-label="上一个实例">‹</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一个实例">›</button></div>
+<a id="pack" hidden download>资产包</a><a id="jump" hidden>街区定位 ↗</a></footer>
+<script src="atlas-index.js"></script>
+<script>
+const $=id=>document.querySelector(id),box=$('main'),img=$('#board'),tip=$('#tip'),marks=$('#marks')
+const {entries,regions,insets,page:{W,H,L,S}}=window.bayAtlas
+const options=$('#options'),search=$('#search'),zone=$('#zone'),trail=$('#trail'),host=window!==parent
+const embedded=window.embeddedAtlas?window.parent.resources:null
+const rows=Object.keys(entries),root='palm_bay',entryName=id=>entries[id].name,entryThumb=id=>embedded?embedded.thumbs[id]:'thumbs/'+id+'.png'
+const assetList=rows.filter(id=>id!==root)
+let x=0,y=0,s=1,down=null,hover='',id='',copy=0,hot=-1,matches=[],counts={}
+let resolution=7200/W
+$('#edition').textContent=('7.2K')+'　/　'+assetList.length+' 种模型'
+const link=id=>location.protocol==='file:'?'palm_bay.html#'+id:'./#'+id
+const parentOrigin=location.origin==='null'?'*':location.origin
+function send(msg){if(host)parent.postMessage(msg,parentOrigin)}
+const total=id=>counts[id]??entries[id].n
+function line(id){
+ const ids=[]
+ for(let i=id;i;i=entries[i].parent)ids.unshift(i)
+ return ids
+}
+function outline(a,css=''){
+ const [px,py,w,h]=a,m=document.createElement('div')
+ Object.assign(m.style,{left:(x+px*s)+'px',top:(y+py*s)+'px',width:w*s+'px',height:h*s+'px'})
+ m.className=css;marks.appendChild(m)
+}
+function paint(){
+ marks.replaceChildren()
+ if(id)for(const i of line(id))outline(entries[i].rect,i===id?'active':'')
+ if(hover&&hover!==id)outline(entries[hover].rect,'hover')
+}
+function display(){
+ const lim=(v,n,m)=>m<n?(n-m)/2:Math.max(n-m,Math.min(0,v))
+ x=lim(x,box.clientWidth,W*s);y=lim(y,box.clientHeight,H*s)
+ img.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'
+ $('output').value=Math.round(s*devicePixelRatio/resolution*100)+'%'
+ paint()
+}
+function frame(a,b,w,h,margin=1){
+ s=Math.min(box.clientWidth/w,box.clientHeight/h)/margin
+ x=box.clientWidth/2-a*s;y=box.clientHeight/2-b*s
+ display()
+}
+function zoom(z,px=box.clientWidth/2,py=box.clientHeight/2){
+ z=Math.max(Math.min(box.clientWidth/W,box.clientHeight/H),Math.min(4*resolution/devicePixelRatio,z))
+ x=px+(x-px)*z/s;y=py+(y-py)*z/s;s=z;display()
+}
+function go(i){
+ const {rect:[l,t,w,h],zone:j,parent}=entries[i]
+ if(!parent){
+  const [,,,top,size]=regions[j]
+  frame((L+W)/2,top+size/2,W-L,size,1.025)
+ }else frame(l+w/2,t+h/2,Math.max(1000,w*5),Math.max(504,3.5*h),1.02)
+}
+function pager(){
+ const n=total(id)
+ $('#counter').textContent='实例 '+(copy+1)+' / '+n
+ $('#pager').hidden=n<2
+ $('#jump').href=link(id+(copy?'/'+(copy+1):''))
+}
+function pick(next,focus=true,ordinal=0){
+ id=next;copy=ordinal
+ closeList();hideTip()
+ const clear=!id,chapter=id===root
+ zone.value=clear?'':regions[entries[id].zone][0]
+ $('#hint').hidden=!clear
+ for(const selector of ['#icon','#trail'])$(selector).hidden=clear
+ for(const selector of ['#pager','#pack','#jump'])$(selector).hidden=clear||chapter
+ if(clear){search.value='';if(!host&&location.hash)history.replaceState(null,'',location.pathname+location.search);paint();return}
+ if(!host)history.replaceState(null,'','#'+id)
+ search.value=entryName(id)
+ $('#icon').src=entryThumb(id)
+ trail.replaceChildren()
+ for(const item of line(id)){
+  if(trail.childNodes.length)trail.append('›')
+  const b=document.createElement('button');b.textContent=entryName(item);b.onclick=()=>pick(item)
+  trail.appendChild(b)
+ }
+ trail.scrollLeft=trail.scrollWidth
+ if(!chapter){
+  $('#pack').href=embedded?embedded.archives[id]:'packs/'+id+'.zip'
+  $('#pack').download=id+'.zip'
+  pager()
+ }
+ if(focus)go(id)
+ else paint()
+}
+$('#prev').onclick=()=>{copy=(copy+total(id)-1)%total(id);pager()}
+$('#next').onclick=()=>{copy=(copy+1)%total(id);pager()}
+$('#jump').onclick=e=>{if(host){e.preventDefault();send({type:'bay:locate',id,copy})}}
+$('#back').hidden=!host
+$('#back').onclick=()=>send('palm-bay:close-workbench')
+for(const [j,[r]] of regions.entries())zone.add(new Option(String(j+1).padStart(2,'0')+'  '+entryName(r),r))
+zone.onchange=()=>zone.value?pick(zone.value):fit()
+function fit(){pick('');frame(W/2,H/2,W,H)}
+$('#fit').onclick=fit
+$('#town').onclick=()=>{pick('');frame(L/2,1970,L,H*.59)}
+$('#tree').onclick=()=>{pick('');s=box.clientWidth/(W-L);x=-L*s;y=0;display()}
+$('#minus').onclick=()=>zoom(s/1.45)
+$('#plus').onclick=()=>zoom(s*1.45)
+$('#native').onclick=()=>zoom(resolution/devicePixelRatio)
+onresize=()=>id?go(id):fit()
+function hit(e){
+ const px=(e.clientX-x)/s,py=(e.clientY-box.offsetTop-y)/s
+ if(px<L){
+  for(const [i,mx,my] of regions)if(Math.hypot(mx-px,my-py)<Math.max(59,8/s))return i
+  if(py>3586&&py<4460){
+   const w=(L-272-72)/3
+   for(let k=0;k<3;k++)if(px>=136+(w+36)*k&&px<=136+(w+36)*k+w)return insets[k]
+  }
+  return ''
+ }
+ for(const i of rows){
+  const [a,b,w,h]=entries[i].rect
+  if(px>=a&&px<=a+w&&py>=b&&py<=b+h)return i
+ }
+ return ''
+}
+function hideTip(){
+ hover='';tip.hidden=true;box.style.cursor='';paint()
+}
+function tooltip(e){
+ const n=hit(e)
+ if(!n){if(hover)hideTip();return}
+ if(n!==hover){
+  hover=n
+  tip.replaceChildren()
+  const a=document.createElement('small')
+  a.textContent=(entries[n].parent?entryName(entries[n].parent)+'  /  ':'')+(entries[n].combo?'组合':'单件')
+  tip.append(entryName(n)+(total(n)>1?'  × '+total(n):''),a)
+  box.style.cursor='pointer';tip.hidden=false;paint()
+ }
+ tip.style.left=Math.min(e.clientX+18,box.clientWidth-tip.clientWidth-5)+'px'
+ tip.style.top=Math.min(e.clientY-box.offsetTop+18,box.clientHeight-tip.clientHeight-5)+'px'
+}
+box.onwheel=e=>{e.preventDefault();hideTip();zoom(s*Math.exp(-e.deltaY*.00185),e.clientX,e.clientY-box.offsetTop)}
+box.onpointerdown=e=>{
+ if(e.button!==0)return
+ box.setPointerCapture(e.pointerId)
+ down=[x-e.clientX,y-e.clientY,e.clientX,e.clientY]
+ hideTip();box.style.cursor='grabbing'
+}
+box.onpointermove=e=>{if(down){x=e.clientX+down[0];y=e.clientY+down[1];display()}else tooltip(e)}
+box.onpointerup=e=>{
+ if(!down)return
+ const moved=Math.hypot(e.clientX-down[2],e.clientY-down[3])>4
+ down=null;box.style.cursor=''
+ if(!moved){
+  const n=hit(e)
+  if(n){
+   if(n===id&&total(id)>1)$('#next').click()
+   else pick(n)
+  }
+ }
+}
+box.ondblclick=e=>{if(!hit(e))zoom(s*1.8,e.clientX,e.clientY-box.offsetTop)}
+box.onpointerleave=hideTip
+box.onpointercancel=()=>{down=null;hideTip()}
+function closeList(){
+ options.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant')
+}
+function highlight(i){
+ if(hot>=0)options.children[hot]?.setAttribute('aria-selected','false')
+ if(!matches.length)return
+ hot=(i+matches.length)%matches.length
+ const b=options.children[hot]
+ b.setAttribute('aria-selected','true')
+ b.scrollIntoView({block:'nearest'})
+ search.setAttribute('aria-activedescendant',b.id)
+}
+function results(){
+ const query=search.value.trim().toLowerCase(),words=query.split(/\s+/)
+ matches=query?assetList.filter(i=>{
+  const text=i+' '+entryName(i)+' '+line(i).map(entryName).join(' ')
+  return words.every(w=>text.includes(w))
+ }).sort((a,b)=>{
+  const rank=i=>i===query||entryName(i)===query?0:entryName(i).endsWith(query)?1:entryName(i).includes(query)||i.includes(query)?2:3
+  return rank(a)-rank(b)
+ }):regions.map(r=>r[0])
+ options.replaceChildren()
+ options.hidden=false;search.setAttribute('aria-expanded','true')
+ options.scrollTop=0;hot=-1
+ for(const [k,i] of matches.entries()){
+  const b=document.createElement('button'),icon=document.createElement('img'),lbl=document.createElement('span'),hint=document.createElement('small'),num=document.createElement('i')
+  b.type='button';b.role='option';b.tabIndex=-1;b.id='opt-'+k
+  icon.alt='';icon.loading='lazy';icon.src=entryThumb(i)
+  lbl.textContent=entryName(i)
+  hint.textContent=(entries[i].parent?entryName(entries[i].parent)+' · ':'')+i
+  lbl.append(hint)
+  num.textContent=total(i)>1?'×'+total(i):''
+  b.append(icon,lbl,num)
+  b.onclick=()=>{pick(i);search.value=entryName(i);search.blur()}
+  options.appendChild(b)
+ }
+ if(!matches.length)options.textContent='没有匹配的模型'
+ else highlight(0)
+}
+search.oninput=results
+search.onfocus=()=>{search.select();results()}
+search.onclick=()=>{if(options.hidden)results()}
+search.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault()
+  if(options.hidden)results()
+  else highlight(hot+(e.key==='ArrowDown'?1:-1))
+ }
+ if(e.key==='Enter'&&hot>=0&&!options.hidden){e.preventDefault();options.children[hot].click()}
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeList();search.blur()}
+}
+document.addEventListener('pointerdown',e=>{if(!$('#find').contains(e.target))closeList()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&host)$('#back').click()
+ if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();search.focus();search.select()}
+})
+addEventListener('message',e=>{
+ if(!host||e.source!==parent||e.data?.type!=='bay:atlas-init')return
+ counts=e.data.counts
+ const key=e.data.id
+ if(key&&key!==root&&Object.hasOwn(entries,key))pick(key,true,e.data.copy||0)
+})
+fit()
+if(host)send({type:'bay:atlas-ready'})
+else if(Object.hasOwn(entries,location.hash.slice(1)))pick(location.hash.slice(1))
+if(embedded){
+ $('#save').href=embedded.board
+ $('#save').download='Palm-Bay-Atlas-Upload.jpg'
+ $('#save').textContent='下载 JPG'
+}
+img.onload=()=>{img.style.visibility='visible';$('#status').hidden=true}
+img.onerror=()=>$('#status').textContent='无法载入图谱，请确认图片与本页在同一目录'
+img.src=embedded?embedded.board:'Palm-Bay-Atlas-Upload.jpg'
+</script></body></html>
+

@@ -1,0 +1,31 @@
+/* Temporary section gauge. Keep both inspectors accessible. */
+#groundScope{position:fixed;left:50%;transform:translateX(-50%);width:clamp(545px,calc(100vw - 634px),820px);z-index:19;bottom:95px;padding:12px 14px 10px;color:#dae9f5;background:linear-gradient(123deg,rgba(7,20,33,.94),rgba(8,23,38,.83));border:1px solid #a2d3fb32;border-radius:15px;box-shadow:0 10px 40px #0004;backdrop-filter:blur(18px);font:12px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+#groundScope[hidden],#probeTrace[hidden]{display:none}
+#groundScope .probe-head,#groundScope .probe-data{display:flex;align-items:center;gap:6px}
+#groundScope b{font-size:14px;font-weight:650;margin-right:4px;color:#f4f9ff}
+#groundScope .probe-head>span{margin-right:auto;color:#8ceacb;font-weight:600}
+#groundScope button{background:#8ebadb0f;border:1px solid #819fbc31;border-radius:7px;font:inherit;color:#bfd3e4;padding:4px 8px;min-width:26px;justify-content:center;white-space:nowrap}
+#groundScope button:hover,#groundScope button:focus-visible{color:#d8fff5;background:#74e9d531}
+#groundScope button[aria-pressed=true]{color:#0a3432;background:#82eacc}
+#groundScope .probe-data{justify-content:space-between;flex-wrap:wrap;color:#b8cedf;gap:0 8px;margin:7px 0 2px}
+#groundScope strong{font-weight:600;color:#edf6ff}
+#groundScope canvas{position:static;display:block;width:100%;height:clamp(90px,12vh,141px);transform:none;cursor:crosshair;outline-offset:2px;touch-action:none}
+#groundScope output{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9fbdce;font-size:11.5px;padding:3px 0 0 1px}
+#groundScope output strong{color:#a7ffe6}
+#groundScope .probe-data .ledge strong{color:#ffb991}
+#groundScope .probe-data .tide strong{color:#8bd3fa}
+#probeTrace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#mapFrame{position:relative;margin:6px auto}
+#mapFrame #map{margin:0}
+canvas.scope-map{position:absolute;top:0;left:0;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;display:block}
+#plotPanel #profileTool{margin-left:auto;padding:3px 7px;display:inline-flex;align-items:center;gap:5px;border-radius:6px}
+#profileTool svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+body.probing #stage,body.probing #space,body.probing #map,body.probing #plotMap{cursor:crosshair!important}
+@media (max-height:830px){#groundScope{padding:7px 11px 6px;bottom:78px}#groundScope .probe-data{margin:3px 0 0}#groundScope canvas{height:86px}}
+@media (max-width:1330px){#groundScope{width:calc(100vw - 624px)}#groundScope .probe-head{gap:4px}#groundScope button{padding:4px 7px}}
+
+#shots~#groundScope,body:has(#stage) #groundScope{bottom:111px}
+@media(max-height:830px){body:has(#stage) #groundScope{bottom:96px}}
+body:has(#groundScope:not([hidden])) #notice{z-index:24;bottom:calc(237px + clamp(90px,12vh,141px))}
+@media(max-width:1199px){#groundScope{width:580px}}
+

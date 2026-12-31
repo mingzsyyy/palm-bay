@@ -1,0 +1,1148 @@
+{
+  "schema": "square-plot/1",
+  "inspection": {
+    "x": -2.432,
+    "z": -4.867,
+    "yaw": 12.28,
+    "pitch": -14.9,
+    "eye": 1.62
+  },
+  "origin": [
+    -10,
+    -9
+  ],
+  "sea": -1.32,
+  "seed": 227,
+  "rows": [
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "walk",
+      "walk",
+      "walk",
+      {
+        "material": "walk",
+        "level": 0.18,
+        "values": {
+          "south": 0,
+          "detail": 7
+        }
+      },
+      {
+        "material": "walk",
+        "level": 0.18,
+        "values": {
+          "south": 0,
+          "detail": 7
+        }
+      },
+      "walk",
+      "walk",
+      "walk",
+      "walk",
+      "walk"
+    ],
+    [
+      "plaza",
+      "plaza",
+      {
+        "material": "plaza",
+        "level": -0.046,
+        "values": {
+          "south": -0.25,
+          "detail": 6
+        }
+      },
+      {
+        "material": "path",
+        "level": -0.046,
+        "values": {
+          "south": -0.25,
+          "detail": 7
+        }
+      },
+      {
+        "material": "path",
+        "level": -0.046,
+        "values": {
+          "south": -0.25,
+          "detail": 7
+        }
+      },
+      {
+        "material": "plaza",
+        "level": -0.046,
+        "values": {
+          "south": -0.25,
+          "detail": 6
+        }
+      },
+      "plaza",
+      "plaza",
+      "plaza",
+      "plaza"
+    ],
+    [
+      {
+        "material": "soil",
+        "level": 0.088
+      },
+      {
+        "material": "grass",
+        "level": 0.448,
+        "values": {
+          "south": -0.15
+        }
+      },
+      {
+        "material": "grass",
+        "level": 0.158
+      },
+      {
+        "material": "path",
+        "level": -0.296,
+        "values": {
+          "south": -0.25,
+          "detail": 7
+        }
+      },
+      {
+        "material": "path",
+        "level": -0.296,
+        "values": {
+          "south": -0.25,
+          "detail": 7
+        }
+      },
+      {
+        "material": "grass",
+        "level": 0.278
+      },
+      {
+        "material": "grass",
+        "level": 0.518
+      },
+      {
+        "material": "rock",
+        "level": 0.578
+      },
+      {
+        "material": "rock",
+        "level": 0.408
+      },
+      {
+        "material": "grass",
+        "level": 0.098
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 0.014
+      },
+      {
+        "material": "grass",
+        "level": 0.054
+      },
+      {
+        "material": "grass",
+        "level": -0.136
+      },
+      {
+        "material": "path",
+        "level": -0.546,
+        "values": {
+          "south": -0.25,
+          "detail": 7
+        }
+      },
+      {
+        "material": "path",
+        "level": -0.546,
+        "values": {
+          "south": -0.25,
+          "detail": 7
+        }
+      },
+      {
+        "material": "grass",
+        "level": -0.056
+      },
+      {
+        "material": "rock",
+        "level": 0.174
+      },
+      {
+        "material": "rock",
+        "level": 0.224
+      },
+      {
+        "material": "rock",
+        "level": 0.114
+      },
+      {
+        "material": "rock",
+        "level": -0.266
+      }
+    ],
+    [
+      {
+        "material": "sand",
+        "level": -0.5
+      },
+      {
+        "material": "sand",
+        "level": -0.29
+      },
+      {
+        "material": "sand",
+        "level": -0.71
+      },
+      {
+        "material": "sand",
+        "level": -0.796,
+        "values": {
+          "south": -0.25,
+          "detail": 13
+        }
+      },
+      {
+        "material": "sand",
+        "level": -0.796,
+        "values": {
+          "south": -0.25,
+          "detail": 13
+        }
+      },
+      {
+        "material": "grass",
+        "level": -0.33
+      },
+      {
+        "material": "grass",
+        "level": -0.1
+      },
+      {
+        "material": "rock",
+        "level": -0.58
+      },
+      {
+        "material": "sand",
+        "level": -1.05
+      },
+      "shoal"
+    ],
+    [
+      "sand",
+      "sand",
+      "shoal",
+      "shoal",
+      "shoal",
+      "sand",
+      "sand",
+      "shoal",
+      "water",
+      "water"
+    ],
+    [
+      "shoal",
+      "water",
+      "water",
+      "water",
+      "water",
+      "shoal",
+      "shoal",
+      "water",
+      "water",
+      "water"
+    ]
+  ],
+  "objects": [
+    {
+      "id": "coast_convertible",
+      "slot": "car",
+      "x": 2.24,
+      "z": -7,
+      "yaw": -1.571,
+      "offset": 0,
+      "values": {
+        "paint": 1
+      },
+      "foundation": {
+        "width": 2.248,
+        "depth": 5.21,
+        "feather": 0.529
+      }
+    },
+    {
+      "id": "slat_bench",
+      "slot": "seat-a",
+      "x": -6.42,
+      "z": -2.82,
+      "values": {
+        "width": 1.74
+      },
+      "foundation": {
+        "width": 2.19,
+        "depth": 1.19,
+        "feather": 0.65
+      }
+    },
+    {
+      "id": "slat_bench",
+      "slot": "seat-b",
+      "x": 4.05,
+      "z": -2.82,
+      "values": {
+        "width": 2.14
+      },
+      "foundation": {
+        "width": 2.55,
+        "depth": 1.19,
+        "feather": 0.65
+      }
+    },
+    {
+      "id": "cycle_stop",
+      "slot": "bikes",
+      "x": -5.83,
+      "z": -4.286,
+      "values": {
+        "paint": 2
+      },
+      "foundation": {
+        "width": 2.21,
+        "depth": 1.06,
+        "feather": 0.49
+      }
+    },
+    {
+      "id": "boulevard_lamp",
+      "slot": "lamp-a",
+      "x": -8.78,
+      "z": -3.36,
+      "values": {
+        "height": 4.03
+      }
+    },
+    {
+      "id": "boulevard_lamp",
+      "slot": "lamp-b",
+      "x": 1.56,
+      "z": -3.48,
+      "values": {
+        "height": 3.79
+      }
+    },
+    {
+      "id": "boulevard_lamp",
+      "slot": "lamp-c",
+      "x": 8.75,
+      "z": -3.86,
+      "values": {
+        "height": 4.22
+      }
+    },
+    {
+      "id": "bloom_trough",
+      "slot": "bed-a",
+      "x": 6.768,
+      "z": -3.73,
+      "values": {
+        "length": 2.13
+      },
+      "foundation": {
+        "width": 2.49,
+        "depth": 0.93,
+        "feather": 0.65
+      }
+    },
+    {
+      "id": "sea_grape",
+      "slot": "grape",
+      "x": -8.64,
+      "z": -0.15,
+      "offset": -0.08,
+      "values": {
+        "span": 1.35
+      }
+    },
+    {
+      "id": "feather_palm",
+      "slot": "palm-a",
+      "x": -6.39,
+      "z": 1.25,
+      "offset": -0.06,
+      "yaw": 0.93,
+      "values": {
+        "height": 4.87,
+        "seed": 255,
+        "lean": 0.72,
+        "spread": 0.71
+      }
+    },
+    {
+      "id": "feather_palm",
+      "slot": "palm-b",
+      "x": 3.25,
+      "z": 0.37,
+      "offset": -0.09,
+      "yaw": -1.75,
+      "values": {
+        "height": 5.8,
+        "seed": 71,
+        "lean": 1.14,
+        "spread": 0.78
+      }
+    },
+    {
+      "id": "feather_palm",
+      "slot": "palm-c",
+      "x": 8.24,
+      "z": 0.51,
+      "offset": -0.088,
+      "yaw": 1.59,
+      "values": {
+        "height": 4.73,
+        "seed": 26,
+        "spread": 0.73
+      }
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "rock-a",
+      "x": 5.12,
+      "z": 1.8,
+      "offset": -0.29,
+      "values": {
+        "seed": 341
+      }
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "rock-b",
+      "x": 7.61,
+      "z": 1.91,
+      "offset": -0.26,
+      "yaw": 1.013,
+      "values": {
+        "size": 1.48,
+        "h": 1.36,
+        "seed": 67
+      }
+    },
+    {
+      "id": "cape_sage",
+      "slot": "sage-a",
+      "x": -4.69,
+      "z": 0.538,
+      "offset": -0.049
+    },
+    {
+      "id": "cape_sage",
+      "slot": "sage-b",
+      "x": 1.64,
+      "z": 2.39,
+      "offset": -0.096
+    },
+    {
+      "id": "cape_oats",
+      "slot": "oats-a",
+      "x": -5.74,
+      "z": 2.13,
+      "offset": -0.041
+    },
+    {
+      "id": "cape_oats",
+      "slot": "oats-b",
+      "x": 3.88,
+      "z": 3.17,
+      "offset": -0.036
+    },
+    {
+      "id": "cape_gull",
+      "slot": "gull-a",
+      "x": -6.89,
+      "z": 4.17,
+      "yaw": 0.63
+    },
+    {
+      "id": "pier_buoy",
+      "slot": "marker",
+      "x": 8.421,
+      "z": 6.97,
+      "anchor": "water"
+    },
+    {
+      "id": "curb_parking",
+      "slot": "line-a",
+      "x": 2.24,
+      "z": -7.341,
+      "yaw": 0,
+      "values": {
+        "length": 6.18
+      },
+      "offset": 0.003
+    },
+    {
+      "id": "curb_parking",
+      "slot": "line-b",
+      "x": -4.032,
+      "z": -7.341,
+      "yaw": 0,
+      "values": {
+        "length": 6.18
+      },
+      "offset": 0.003
+    },
+    {
+      "id": "drain_channel",
+      "slot": "grate-a",
+      "x": -7.245,
+      "z": -5.724,
+      "yaw": 0,
+      "values": {},
+      "offset": -0.018,
+      "foundation": {
+        "width": 1.5,
+        "depth": 0.562,
+        "feather": 0.419
+      }
+    },
+    {
+      "id": "drain_channel",
+      "slot": "grate-b",
+      "x": 6.497,
+      "z": -5.724,
+      "yaw": 0,
+      "values": {},
+      "offset": -0.018,
+      "foundation": {
+        "width": 1.5,
+        "depth": 0.562,
+        "feather": 0.419
+      }
+    },
+    {
+      "id": "cape_mark",
+      "slot": "waymark",
+      "x": 0.429,
+      "z": -1.875,
+      "yaw": 3.531,
+      "values": {
+        "panel": 0,
+        "route": 1,
+        "height": 1.648
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "quay_light",
+      "slot": "ramp-1",
+      "x": -4.488,
+      "z": -0.818,
+      "yaw": 0,
+      "values": {
+        "tone": 1,
+        "finish": 0,
+        "power": 0.326
+      },
+      "offset": -0.012,
+      "foundation": {
+        "width": 0.412,
+        "depth": 0.412,
+        "feather": 0.258
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "ramp-2",
+      "x": 0.488,
+      "z": -0.818,
+      "yaw": 0,
+      "values": {
+        "tone": 1,
+        "finish": 0,
+        "power": 0.326
+      },
+      "offset": -0.012,
+      "foundation": {
+        "width": 0.412,
+        "depth": 0.412,
+        "feather": 0.258
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "ramp-3",
+      "x": -4.488,
+      "z": 1.267,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 0,
+        "power": 0.438
+      },
+      "offset": -0.012,
+      "foundation": {
+        "width": 0.412,
+        "depth": 0.412,
+        "feather": 0.258
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "ramp-4",
+      "x": 0.488,
+      "z": 1.267,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 0,
+        "power": 0.438
+      },
+      "offset": -0.012,
+      "foundation": {
+        "width": 0.412,
+        "depth": 0.412,
+        "feather": 0.258
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "ramp-5",
+      "x": -4.488,
+      "z": 3.431,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 0,
+        "power": 0.438
+      },
+      "offset": -0.012,
+      "foundation": {
+        "width": 0.412,
+        "depth": 0.412,
+        "feather": 0.258
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "ramp-6",
+      "x": 0.488,
+      "z": 3.431,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 0,
+        "power": 0.438
+      },
+      "offset": -0.012,
+      "foundation": {
+        "width": 0.412,
+        "depth": 0.412,
+        "feather": 0.258
+      }
+    },
+    {
+      "id": "cape_sage",
+      "slot": "dune-0",
+      "x": -7.194,
+      "z": 0.035,
+      "yaw": 0,
+      "values": {
+        "seed": 53,
+        "width": 0.947
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-1",
+      "x": -7.639,
+      "z": 1.586,
+      "yaw": 0.793,
+      "values": {
+        "seed": 89,
+        "height": 0.6238476482991313
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "dune-2",
+      "x": -8.893,
+      "z": 2.521,
+      "yaw": 1.586,
+      "values": {
+        "seed": 125,
+        "width": 0.804
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-3",
+      "x": -8.154,
+      "z": 2.797,
+      "yaw": 2.379,
+      "values": {
+        "seed": 161,
+        "height": 0.6821327890488893
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_sage",
+      "slot": "dune-4",
+      "x": -6.657,
+      "z": 2.444,
+      "yaw": 3.172,
+      "values": {
+        "seed": 197,
+        "width": 0.947
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-5",
+      "x": -6.992,
+      "z": 2.979,
+      "yaw": 3.9650000000000003,
+      "values": {
+        "seed": 233,
+        "height": 0.5524888559136722
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-6",
+      "x": -6.234,
+      "z": 3.136,
+      "yaw": 4.758,
+      "values": {
+        "seed": 269,
+        "height": 0.49301780240012893
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-7",
+      "x": -5.058,
+      "z": 1.769,
+      "yaw": 5.551,
+      "values": {
+        "seed": 305,
+        "height": 0.7244117920285211
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "dune-8",
+      "x": -5.295,
+      "z": 2.816,
+      "yaw": 6.344,
+      "values": {
+        "seed": 341,
+        "width": 0.804
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-9",
+      "x": -4.88,
+      "z": 3.21,
+      "yaw": 7.1370000000000005,
+      "values": {
+        "seed": 377,
+        "height": 0.47164666948729217
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-10",
+      "x": 1.363,
+      "z": 0.86,
+      "yaw": 7.930000000000001,
+      "values": {
+        "seed": 413,
+        "height": 0.571804877930025
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-11",
+      "x": 1.833,
+      "z": -0.202,
+      "yaw": 8.723,
+      "values": {
+        "seed": 449,
+        "height": 0.7485574840268059
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_sage",
+      "slot": "dune-12",
+      "x": 2.976,
+      "z": 1.871,
+      "yaw": 9.516,
+      "values": {
+        "seed": 485,
+        "width": 0.947
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-13",
+      "x": 2.411,
+      "z": 2.664,
+      "yaw": 10.309000000000001,
+      "values": {
+        "seed": 521,
+        "height": 0.38538848231650563
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "dune-14",
+      "x": 1.465,
+      "z": 3.123,
+      "yaw": 11.102,
+      "values": {
+        "seed": 557,
+        "width": 0.804
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-15",
+      "x": 3.136,
+      "z": 3.978,
+      "yaw": 11.895000000000001,
+      "values": {
+        "seed": 593,
+        "height": 0.7533550287050095
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_sage",
+      "slot": "dune-16",
+      "x": 3.311,
+      "z": 3.427,
+      "yaw": 12.688,
+      "values": {
+        "seed": 629,
+        "width": 0.947
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-17",
+      "x": 4.627,
+      "z": 0.025,
+      "yaw": 13.481,
+      "values": {
+        "seed": 665,
+        "height": 0.42994581837177104
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-18",
+      "x": 5.713,
+      "z": 3.19,
+      "yaw": 14.274000000000001,
+      "values": {
+        "seed": 701,
+        "height": 0.6945753566579163
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-19",
+      "x": 6.223,
+      "z": -0.032,
+      "yaw": 15.067,
+      "values": {
+        "seed": 737,
+        "height": 0.738563048362621
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "dune-20",
+      "x": 7.204,
+      "z": 0.265,
+      "yaw": 15.860000000000001,
+      "values": {
+        "seed": 773,
+        "width": 0.804
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-21",
+      "x": 9.014,
+      "z": -0.233,
+      "yaw": 16.653000000000002,
+      "values": {
+        "seed": 809,
+        "height": 0.5139622031125
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_oats",
+      "slot": "dune-22",
+      "x": 9.211,
+      "z": 1.834,
+      "yaw": 17.446,
+      "values": {
+        "seed": 845,
+        "height": 0.7323818385693694
+      },
+      "offset": -0.064
+    },
+    {
+      "id": "cape_gull",
+      "slot": "gull-b",
+      "x": -7.342,
+      "z": 4.593,
+      "yaw": 2.126,
+      "values": {
+        "gaze": 41
+      },
+      "offset": 0
+    },
+    {
+      "id": "cape_drift",
+      "slot": "drift-a",
+      "x": -8.63,
+      "z": 5.155,
+      "yaw": 0.57,
+      "values": {
+        "length": 1.268,
+        "seed": 219
+      },
+      "offset": -0.084
+    },
+    {
+      "id": "cape_drift",
+      "slot": "drift-b",
+      "x": 2.266,
+      "z": 5.42,
+      "yaw": -0.44,
+      "values": {
+        "length": 1.474,
+        "seed": 761
+      },
+      "offset": -0.061
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-0",
+      "x": -8.884,
+      "z": 3.81,
+      "yaw": 0,
+      "values": {
+        "seed": 114
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-1",
+      "x": -6.25,
+      "z": 4.53,
+      "yaw": 0.43,
+      "values": {
+        "seed": 186
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-2",
+      "x": -5.266,
+      "z": 4.751,
+      "yaw": 0.86,
+      "values": {
+        "seed": 258
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-3",
+      "x": -5.844,
+      "z": 5.145,
+      "yaw": 1.29,
+      "values": {
+        "seed": 330
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-4",
+      "x": 4.812,
+      "z": 4.326,
+      "yaw": 1.72,
+      "values": {
+        "seed": 402
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-5",
+      "x": 6.219,
+      "z": 3.879,
+      "yaw": 2.15,
+      "values": {
+        "seed": 474
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-6",
+      "x": 5.63,
+      "z": 3.28,
+      "yaw": 2.58,
+      "values": {
+        "seed": 546
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-7",
+      "x": 3.373,
+      "z": 4.983,
+      "yaw": 3.01,
+      "values": {
+        "seed": 618
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-8",
+      "x": 2.138,
+      "z": 5.875,
+      "yaw": 3.44,
+      "values": {
+        "seed": 690
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "shell-9",
+      "x": 3.365,
+      "z": 5.917,
+      "yaw": 3.87,
+      "values": {
+        "seed": 762
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "kerb_run",
+      "slot": "ramp-kerb-w",
+      "x": -3.808,
+      "z": 0.673,
+      "yaw": -1.5707963267948966,
+      "values": {
+        "length": 5.448,
+        "pitch": 0.675,
+        "profile": 2,
+        "height": 0.108,
+        "depth": 0.302
+      }
+    },
+    {
+      "id": "sea_guard",
+      "slot": "ramp-rail-w",
+      "x": -3.808,
+      "z": 0.673,
+      "yaw": -1.5707963267948966,
+      "offset": 0.108,
+      "values": {
+        "length": 4.96,
+        "paint": 1,
+        "height": 0.947,
+        "sag": 0.044
+      }
+    },
+    {
+      "id": "kerb_run",
+      "slot": "ramp-kerb-e",
+      "x": -0.192,
+      "z": 0.673,
+      "yaw": -1.5707963267948966,
+      "values": {
+        "length": 5.448,
+        "pitch": 0.675,
+        "profile": 2,
+        "height": 0.108,
+        "depth": 0.302
+      }
+    },
+    {
+      "id": "sea_guard",
+      "slot": "ramp-rail-e",
+      "x": -0.192,
+      "z": 0.673,
+      "yaw": -1.5707963267948966,
+      "offset": 0.108,
+      "values": {
+        "length": 4.96,
+        "paint": 1,
+        "height": 0.947,
+        "sag": 0.044
+      }
+    }
+  ],
+  "name": "观潮坡道"
+}

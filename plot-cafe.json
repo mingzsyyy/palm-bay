@@ -1,0 +1,1834 @@
+{
+  "schema": "square-plot/1",
+  "name": "日落小餐台",
+  "sea": 0,
+  "origin": [
+    -9,
+    -7
+  ],
+  "seed": 103,
+  "inspection": {
+    "x": 0.067,
+    "z": 1.671,
+    "yaw": 198.92,
+    "pitch": -19.447,
+    "eye": 1.463,
+    "deckY": 1.46
+  },
+  "rows": [
+    [
+      {
+        "material": "grass",
+        "level": 1.665,
+        "relief": 0.96
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "relief": 0.75
+      },
+      {
+        "material": "grass",
+        "level": 1.982,
+        "relief": 0.75
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 1.943,
+        "relief": 0.96
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.435,
+        "relief": 0.75
+      },
+      {
+        "material": "grass",
+        "level": 1.744,
+        "relief": 0.75
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 1.596,
+        "relief": 0.96
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.212,
+        "relief": 0.75
+      },
+      {
+        "material": "grass",
+        "level": 0.984,
+        "relief": 0.75
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 1.447,
+        "relief": 0.96
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 0.834,
+        "relief": 0.75
+      },
+      {
+        "material": "sand",
+        "level": 0.567,
+        "relief": 0.75
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": 0.83,
+        "relief": 0.96
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.46,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "sand",
+        "level": 0.454,
+        "relief": 0.75
+      },
+      {
+        "material": "sand",
+        "level": 0.276,
+        "relief": 0.75
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": 0.36,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.159,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.408,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.163,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.531,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.307,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.157,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.083,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.199,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      }
+    ],
+    [
+      {
+        "material": "water",
+        "level": -0.571,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "water",
+        "level": -0.86,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.32,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.17,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.25,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.039,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "water",
+        "level": -0.82,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.488,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.228,
+        "relief": 1.14,
+        "values": {
+          "clarity": 0.923,
+          "waves": 0.867
+        }
+      }
+    ]
+  ],
+  "objects": [
+    {
+      "id": "taco_truck",
+      "slot": "terrace-1",
+      "x": -0.86,
+      "z": -5.061,
+      "yaw": -0.047,
+      "values": {
+        "paint": 0,
+        "ribs": 13
+      }
+    },
+    {
+      "id": "beach_cooler",
+      "slot": "terrace-2",
+      "x": 3.273,
+      "z": -4.516,
+      "yaw": 0.104,
+      "values": {
+        "colour": 1
+      }
+    },
+    {
+      "id": "taco_board",
+      "slot": "terrace-3",
+      "x": 2.383,
+      "z": -2.569,
+      "yaw": -0.343
+    },
+    {
+      "id": "steel_bin",
+      "slot": "terrace-4",
+      "x": -5.276,
+      "z": -3.625,
+      "yaw": 0.67
+    },
+    {
+      "id": "bloom_trough",
+      "slot": "terrace-5",
+      "x": -6.417,
+      "z": -4.713,
+      "yaw": 1.5708,
+      "values": {
+        "length": 2.93,
+        "seed": 114,
+        "flowers": 10
+      }
+    },
+    {
+      "id": "bloom_trough",
+      "slot": "terrace-6",
+      "x": 4.378,
+      "z": -4.913,
+      "yaw": -1.5708,
+      "values": {
+        "length": 2.84,
+        "seed": 881,
+        "flowers": 7
+      }
+    },
+    {
+      "id": "fiesta_table",
+      "slot": "terrace-7",
+      "x": -4.132,
+      "z": -0.041,
+      "yaw": 0.425,
+      "values": {
+        "style": 0,
+        "seats": 2
+      }
+    },
+    {
+      "id": "fiesta_table",
+      "slot": "terrace-8",
+      "x": 2.964,
+      "z": 0.437,
+      "yaw": -0.176,
+      "values": {
+        "style": 2,
+        "seats": 3
+      }
+    },
+    {
+      "id": "diner_table",
+      "slot": "window",
+      "x": -0.534,
+      "z": 0.219,
+      "yaw": -0.231,
+      "values": {
+        "length": 1.637,
+        "height": 0.783
+      }
+    },
+    {
+      "id": "fiesta_chair",
+      "slot": "terrace-9",
+      "x": -1.23877,
+      "z": 0.03424,
+      "yaw": 1.2748,
+      "values": {
+        "style": 0,
+        "weave": 14
+      }
+    },
+    {
+      "id": "diner_plate",
+      "slot": "dish-1",
+      "x": -0.7145296684180855,
+      "z": 0.33576916896533987,
+      "yaw": -0.231,
+      "values": {
+        "diameter": 0.311
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": -0.149,
+        "v": 0.155,
+        "h": 0.783,
+        "angle": 0
+      }
+    },
+    {
+      "id": "diner_burger",
+      "slot": "burger-1",
+      "x": -0.711093818846897,
+      "z": 0.3386318491298299,
+      "yaw": -0.992,
+      "values": {
+        "layers": 2,
+        "seed": 418,
+        "sesame": 14
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_plate~dish-1",
+        "u": 0.004,
+        "v": 0.002,
+        "h": 0.0305,
+        "angle": -0.761
+      }
+    },
+    {
+      "id": "diner_shake",
+      "slot": "glass-1",
+      "x": -0.5024348367979932,
+      "z": -0.24715516780577546,
+      "yaw": -1.5430000000000001,
+      "values": {
+        "flavor": 1,
+        "height": 0.177
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": -0.076,
+        "v": -0.461,
+        "h": 0.783,
+        "angle": -1.312
+      }
+    },
+    {
+      "id": "diner_napkin",
+      "slot": "cloth-1",
+      "x": -0.7996000356978038,
+      "z": 0.5314909935299341,
+      "yaw": -0.161,
+      "values": {
+        "width": 0.075
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": -0.187,
+        "v": 0.365,
+        "h": 0.783,
+        "angle": 0.07
+      }
+    },
+    {
+      "id": "diner_fork",
+      "slot": "fork-1",
+      "x": -0.7992794249896559,
+      "z": 0.5295168585867702,
+      "yaw": -0.161,
+      "values": {
+        "prongs": 4
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_napkin~cloth-1",
+        "u": 0,
+        "v": -0.002,
+        "h": 0.008,
+        "angle": 0
+      }
+    },
+    {
+      "id": "fiesta_chair",
+      "slot": "terrace-10",
+      "x": 0.17077,
+      "z": 0.40376,
+      "yaw": -1.7368,
+      "values": {
+        "style": 2,
+        "weave": 14
+      }
+    },
+    {
+      "id": "diner_plate",
+      "slot": "dish1",
+      "x": -0.3534703315819145,
+      "z": 0.10223083103466017,
+      "yaw": -0.231,
+      "values": {
+        "diameter": 0.311
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": 0.149,
+        "v": -0.155,
+        "h": 0.783,
+        "angle": 0
+      }
+    },
+    {
+      "id": "diner_burger",
+      "slot": "burger1",
+      "x": -0.3500344820107261,
+      "z": 0.10509351119915018,
+      "yaw": 0.53,
+      "values": {
+        "layers": 1,
+        "seed": 861,
+        "sesame": 19
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_plate~dish1",
+        "u": 0.004,
+        "v": 0.002,
+        "h": 0.0305,
+        "angle": 0.761
+      }
+    },
+    {
+      "id": "diner_shake",
+      "slot": "glass1",
+      "x": -0.5655651632020069,
+      "z": 0.6851551678057755,
+      "yaw": 1.081,
+      "values": {
+        "flavor": 0,
+        "height": 0.207
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": 0.076,
+        "v": 0.461,
+        "h": 0.783,
+        "angle": 1.312
+      }
+    },
+    {
+      "id": "diner_napkin",
+      "slot": "cloth1",
+      "x": -0.26839996430219626,
+      "z": -0.09349099352993415,
+      "yaw": 2.8905926535897932,
+      "values": {
+        "width": 0.075
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": 0.187,
+        "v": -0.365,
+        "h": 0.783,
+        "angle": 3.121592653589793
+      }
+    },
+    {
+      "id": "diner_fork",
+      "slot": "fork1",
+      "x": -0.2688967097978218,
+      "z": -0.09155366446326124,
+      "yaw": 2.8905926535897932,
+      "values": {
+        "prongs": 4
+      },
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_napkin~cloth1",
+        "u": 0,
+        "v": -0.002,
+        "h": 0.008,
+        "angle": 0
+      }
+    },
+    {
+      "id": "diner_condiments",
+      "slot": "spices",
+      "x": -0.4199421484139167,
+      "z": -0.45375612705613244,
+      "yaw": -0.351,
+      "anchor": "surface",
+      "seat": true,
+      "contact": {
+        "key": "root.diner_table~window",
+        "u": -0.043,
+        "v": -0.681,
+        "h": 0.783,
+        "angle": -0.12
+      }
+    },
+    {
+      "id": "sea_guard",
+      "slot": "terrace-11",
+      "x": -1.098,
+      "z": -6.813,
+      "yaw": 0,
+      "values": {
+        "length": 10.59,
+        "height": 0.911,
+        "paint": 1
+      }
+    },
+    {
+      "id": "sea_guard",
+      "slot": "terrace-12",
+      "x": -1.123,
+      "z": 2.814,
+      "yaw": 0,
+      "values": {
+        "length": 10.65,
+        "height": 0.943,
+        "paint": 1
+      }
+    },
+    {
+      "id": "sea_guard",
+      "slot": "terrace-13",
+      "x": 4.813,
+      "z": 1.213,
+      "yaw": 1.5708,
+      "values": {
+        "length": 2.836,
+        "height": 0.942,
+        "paint": 1
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "terrace-14",
+      "x": -6.734,
+      "z": 2.748,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "power": 1.16
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "terrace-15",
+      "x": 4.525,
+      "z": 2.753,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "power": 1.16
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "terrace-16",
+      "x": 4.813,
+      "z": -0.532,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "power": 1.16
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "terrace-17",
+      "x": -6.572,
+      "z": -1.143,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "power": 1.16
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "terrace-18",
+      "x": 4.522,
+      "z": -6.558,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "power": 1.16
+      }
+    },
+    {
+      "id": "feather_palm",
+      "slot": "terrace-19",
+      "x": -8.213,
+      "z": -4.088,
+      "yaw": -1.82,
+      "values": {
+        "height": 4.876,
+        "lean": 0.407,
+        "spread": 0.71,
+        "seed": 319
+      },
+      "offset": -0.119
+    },
+    {
+      "id": "feather_palm",
+      "slot": "terrace-20",
+      "x": 7.636,
+      "z": -4.975,
+      "yaw": 1.88,
+      "values": {
+        "height": 5.396,
+        "lean": 0.884,
+        "spread": 0.755,
+        "seed": 39
+      },
+      "offset": -0.113
+    },
+    {
+      "id": "sea_grape",
+      "slot": "terrace-21",
+      "x": -8.145,
+      "z": 0.893,
+      "yaw": -0.46,
+      "values": {
+        "height": 2.487,
+        "span": 1.27,
+        "seed": 91
+      },
+      "offset": -0.178
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-22",
+      "x": -8.02,
+      "z": -6.204,
+      "yaw": 1.68569,
+      "values": {
+        "width": 1.22974,
+        "seed": 295,
+        "flush": 0
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-23",
+      "x": -8.374,
+      "z": -5.783,
+      "yaw": 2.61464,
+      "values": {
+        "seed": 428,
+        "season": 1
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-24",
+      "x": -7.874,
+      "z": -4.95,
+      "yaw": 1.29457,
+      "values": {
+        "width": 1.0467,
+        "seed": 82,
+        "flush": 2
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-25",
+      "x": -8.228,
+      "z": -4.529,
+      "yaw": 1.13715,
+      "values": {
+        "seed": 130,
+        "season": 0
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-26",
+      "x": -7.645,
+      "z": -2.255,
+      "yaw": 0.32885,
+      "values": {
+        "width": 0.85439,
+        "seed": 159,
+        "flush": 1
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-27",
+      "x": -7.999,
+      "z": -1.834,
+      "yaw": 2.5598,
+      "values": {
+        "seed": 36,
+        "season": 2
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-28",
+      "x": -8.061,
+      "z": -1.213,
+      "yaw": 1.15353,
+      "values": {
+        "width": 1.29767,
+        "seed": 177,
+        "flush": 0
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-29",
+      "x": -8.415,
+      "z": -0.792,
+      "yaw": 2.21882,
+      "values": {
+        "seed": 367,
+        "season": 1
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-30",
+      "x": -8.193,
+      "z": 1.971,
+      "yaw": 2.02267,
+      "values": {
+        "width": 0.99241,
+        "seed": 151,
+        "flush": 2
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-31",
+      "x": -8.547,
+      "z": 2.392,
+      "yaw": 0.47495,
+      "values": {
+        "seed": 154,
+        "season": 0
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-32",
+      "x": 8.154,
+      "z": -6.135,
+      "yaw": 0.2795,
+      "values": {
+        "width": 1.3304,
+        "seed": 506,
+        "flush": 1
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-33",
+      "x": 7.8,
+      "z": -5.714,
+      "yaw": 1.96639,
+      "values": {
+        "seed": 377,
+        "season": 2
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-34",
+      "x": 7.547,
+      "z": -3.25,
+      "yaw": 3.00397,
+      "values": {
+        "width": 1.04421,
+        "seed": 247,
+        "flush": 0
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-35",
+      "x": 7.193,
+      "z": -2.829,
+      "yaw": 1.9672,
+      "values": {
+        "seed": 78,
+        "season": 1
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-36",
+      "x": 8.105,
+      "z": -2.178,
+      "yaw": 1.92171,
+      "values": {
+        "width": 1.07489,
+        "seed": 77,
+        "flush": 2
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-37",
+      "x": 7.751,
+      "z": -1.757,
+      "yaw": 1.59438,
+      "values": {
+        "seed": 227,
+        "season": 0
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "cape_sage",
+      "slot": "terrace-38",
+      "x": 7.74,
+      "z": -1.383,
+      "yaw": 1.07492,
+      "values": {
+        "width": 1.22865,
+        "seed": 424,
+        "flush": 1
+      },
+      "offset": -0.037
+    },
+    {
+      "id": "cape_oats",
+      "slot": "terrace-39",
+      "x": 7.386,
+      "z": -0.962,
+      "yaw": 1.75923,
+      "values": {
+        "seed": 511,
+        "season": 2
+      },
+      "offset": -0.026
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-40",
+      "x": -8.242,
+      "z": 2.927,
+      "yaw": 1.83871,
+      "values": {
+        "tint": 0,
+        "seed": 73
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-41",
+      "x": -7.728,
+      "z": 3.127,
+      "yaw": 1.492,
+      "values": {
+        "tint": 1,
+        "seed": 74
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-42",
+      "x": 6.156,
+      "z": 2.656,
+      "yaw": 0.18226,
+      "values": {
+        "tint": 2,
+        "seed": 75
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-43",
+      "x": 6.938,
+      "z": 2.02,
+      "yaw": 2.77681,
+      "values": {
+        "tint": 0,
+        "seed": 76
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-44",
+      "x": 7.52,
+      "z": 1.128,
+      "yaw": 1.66734,
+      "values": {
+        "tint": 1,
+        "seed": 77
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-45",
+      "x": 8.183,
+      "z": 1.59,
+      "yaw": 0.0407,
+      "values": {
+        "tint": 2,
+        "seed": 78
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "terrace-46",
+      "x": 7.561,
+      "z": -0.157,
+      "yaw": 0.28189,
+      "values": {
+        "tint": 0,
+        "seed": 79
+      }
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-47",
+      "x": -7.9,
+      "z": 3.03,
+      "yaw": 2.74342,
+      "values": {
+        "size": 1.285,
+        "h": 0.749,
+        "seed": 183,
+        "tone": 1
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-48",
+      "x": -7.642,
+      "z": 4.515,
+      "yaw": 3.07671,
+      "values": {
+        "size": 0.7,
+        "h": 0.62,
+        "seed": 186,
+        "tone": 2
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-49",
+      "x": -6.781,
+      "z": 4.931,
+      "yaw": 2.96276,
+      "values": {
+        "size": 1.01,
+        "h": 0.73,
+        "seed": 189,
+        "tone": 0
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-50",
+      "x": -5.8,
+      "z": 4.062,
+      "yaw": 1.38667,
+      "values": {
+        "size": 0.76,
+        "h": 0.704,
+        "seed": 192,
+        "tone": 1
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-51",
+      "x": -3.545,
+      "z": 3.56,
+      "yaw": 0.0027,
+      "values": {
+        "size": 0.516,
+        "h": 0.396,
+        "seed": 195,
+        "tone": 2
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-52",
+      "x": 4.615,
+      "z": 3.574,
+      "yaw": 0.05121,
+      "values": {
+        "size": 0.675,
+        "h": 0.714,
+        "seed": 198,
+        "tone": 0
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-53",
+      "x": 5.282,
+      "z": 4.08,
+      "yaw": 2.11336,
+      "values": {
+        "size": 0.562,
+        "h": 0.552,
+        "seed": 201,
+        "tone": 1
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-54",
+      "x": 5.973,
+      "z": 4.405,
+      "yaw": 1.17549,
+      "values": {
+        "size": 0.49,
+        "h": 0.463,
+        "seed": 204,
+        "tone": 2
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "terrace-55",
+      "x": 8.652,
+      "z": 4.842,
+      "yaw": 0.04924,
+      "values": {
+        "size": 0.355,
+        "h": 0.252,
+        "seed": 207,
+        "tone": 0
+      },
+      "offset": -0.088
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-56",
+      "x": -0.42574,
+      "z": 3.54555,
+      "yaw": 0.70917,
+      "values": {
+        "size": 0.48689,
+        "rise": 0.43349,
+        "depth": 0.33649,
+        "seed": 125,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-57",
+      "x": -3.09724,
+      "z": 3.54448,
+      "yaw": 1.55348,
+      "values": {
+        "size": 0.22437,
+        "rise": 0.49583,
+        "depth": 0.3455,
+        "seed": 127,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-58",
+      "x": 0.74103,
+      "z": 3.84867,
+      "yaw": 1.99573,
+      "values": {
+        "size": 0.52218,
+        "rise": 0.40284,
+        "depth": 0.18728,
+        "seed": 129,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-59",
+      "x": -3.79337,
+      "z": 3.69761,
+      "yaw": 1.17328,
+      "values": {
+        "size": 0.41965,
+        "rise": 0.46211,
+        "depth": 0.23682,
+        "seed": 131,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-60",
+      "x": -3.7232,
+      "z": 3.48079,
+      "yaw": 0.11628,
+      "values": {
+        "size": 0.46587,
+        "rise": 0.30897,
+        "depth": 0.4394,
+        "seed": 133,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-61",
+      "x": -4.51229,
+      "z": 3.57486,
+      "yaw": 1.20505,
+      "values": {
+        "size": 0.21504,
+        "rise": 0.33653,
+        "depth": 0.29291,
+        "seed": 135,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-62",
+      "x": -0.35042,
+      "z": 3.58935,
+      "yaw": 2.23281,
+      "values": {
+        "size": 0.37675,
+        "rise": 0.70642,
+        "depth": 0.21865,
+        "seed": 137,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-63",
+      "x": -2.66054,
+      "z": 3.65984,
+      "yaw": 2.61614,
+      "values": {
+        "size": 0.47083,
+        "rise": 0.54069,
+        "depth": 0.29311,
+        "seed": 139,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-64",
+      "x": 3.2438,
+      "z": 3.80506,
+      "yaw": 0.39652,
+      "values": {
+        "size": 0.52018,
+        "rise": 0.69176,
+        "depth": 0.35939,
+        "seed": 141,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-65",
+      "x": -0.88623,
+      "z": 3.62173,
+      "yaw": 2.22028,
+      "values": {
+        "size": 0.31728,
+        "rise": 0.69579,
+        "depth": 0.20425,
+        "seed": 143,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-66",
+      "x": -5.3697,
+      "z": 3.59527,
+      "yaw": 1.45803,
+      "values": {
+        "size": 0.27074,
+        "rise": 0.23933,
+        "depth": 0.31498,
+        "seed": 145,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-67",
+      "x": 2.98162,
+      "z": 3.71771,
+      "yaw": 0.67787,
+      "values": {
+        "size": 0.55339,
+        "rise": 0.26368,
+        "depth": 0.39574,
+        "seed": 147,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-68",
+      "x": -4.19403,
+      "z": 3.87007,
+      "yaw": 0.62819,
+      "values": {
+        "size": 0.48394,
+        "rise": 0.76307,
+        "depth": 0.28638,
+        "seed": 149,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-69",
+      "x": -2.42456,
+      "z": 3.64197,
+      "yaw": 1.83538,
+      "values": {
+        "size": 0.22373,
+        "rise": 0.32329,
+        "depth": 0.45882,
+        "seed": 151,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-70",
+      "x": -0.11462,
+      "z": 3.38531,
+      "yaw": 0.54608,
+      "values": {
+        "size": 0.21698,
+        "rise": 0.27179,
+        "depth": 0.34818,
+        "seed": 153,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-71",
+      "x": -3.21314,
+      "z": 3.44765,
+      "yaw": 0.40965,
+      "values": {
+        "size": 0.36383,
+        "rise": 0.47808,
+        "depth": 0.22179,
+        "seed": 155,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-72",
+      "x": -0.72068,
+      "z": 3.64928,
+      "yaw": 2.56655,
+      "values": {
+        "size": 0.34796,
+        "rise": 0.75795,
+        "depth": 0.20456,
+        "seed": 157,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-73",
+      "x": -0.29408,
+      "z": 3.77852,
+      "yaw": 2.93182,
+      "values": {
+        "size": 0.35388,
+        "rise": 0.74357,
+        "depth": 0.42215,
+        "seed": 159,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-74",
+      "x": 3.16741,
+      "z": 3.6006,
+      "yaw": 1.43792,
+      "values": {
+        "size": 0.32358,
+        "rise": 0.61002,
+        "depth": 0.34688,
+        "seed": 161,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-75",
+      "x": -0.73971,
+      "z": 3.77415,
+      "yaw": 1.98786,
+      "values": {
+        "size": 0.3135,
+        "rise": 0.51374,
+        "depth": 0.2506,
+        "seed": 163,
+        "tone": 2
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-76",
+      "x": 0.38486,
+      "z": 3.5256,
+      "yaw": 2.75921,
+      "values": {
+        "size": 0.39852,
+        "rise": 0.25783,
+        "depth": 0.23409,
+        "seed": 165,
+        "tone": 0
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "riprap_stone",
+      "slot": "terrace-77",
+      "x": 1.50568,
+      "z": 3.6549,
+      "yaw": 0.50658,
+      "values": {
+        "size": 0.37114,
+        "rise": 0.39038,
+        "depth": 0.18251,
+        "seed": 167,
+        "tone": 1
+      },
+      "offset": -0.047
+    },
+    {
+      "id": "pier_buoy",
+      "slot": "terrace-78",
+      "x": -4.071,
+      "z": 5.659,
+      "yaw": 0.06,
+      "values": {
+        "paint": 1
+      },
+      "anchor": "water"
+    },
+    {
+      "id": "cape_drift",
+      "slot": "terrace-79",
+      "x": 7.263,
+      "z": 3.756,
+      "yaw": -0.58,
+      "values": {
+        "length": 1.297
+      },
+      "offset": -0.012
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "terrace-80",
+      "x": 6.146,
+      "z": 2.349,
+      "yaw": 2.86899,
+      "values": {
+        "scale": 0.772,
+        "seed": 395
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "terrace-81",
+      "x": 7.652,
+      "z": 2.836,
+      "yaw": 2.16322,
+      "values": {
+        "scale": 0.772,
+        "seed": 400
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "terrace-82",
+      "x": 7.462,
+      "z": 3.319,
+      "yaw": 1.63347,
+      "values": {
+        "scale": 0.772,
+        "seed": 405
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "terrace-83",
+      "x": 7.694,
+      "z": 3.984,
+      "yaw": 0.39392,
+      "values": {
+        "scale": 0.772,
+        "seed": 410
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "terrace-84",
+      "x": 8.614,
+      "z": 2.493,
+      "yaw": 2.15136,
+      "values": {
+        "scale": 0.772,
+        "seed": 415
+      }
+    },
+    {
+      "id": "cape_gull",
+      "slot": "terrace-85",
+      "x": 6.25,
+      "z": 1.34,
+      "yaw": -0.25,
+      "values": {
+        "gaze": 24,
+        "plumage": 0
+      }
+    },
+    {
+      "id": "cape_gull",
+      "slot": "terrace-86",
+      "x": 7.12,
+      "z": 2.837,
+      "yaw": 2.034,
+      "values": {
+        "gaze": 24,
+        "plumage": 1
+      }
+    },
+    {
+      "id": "cape_gull",
+      "slot": "terrace-87",
+      "x": -5.096,
+      "z": 1.317,
+      "yaw": 0.706,
+      "values": {
+        "gaze": 24,
+        "plumage": 0
+      }
+    },
+    {
+      "id": "gutter_leaves",
+      "slot": "terrace-88",
+      "x": -6.76,
+      "z": -0.424,
+      "yaw": 1.58488,
+      "values": {
+        "seed": 261
+      },
+      "offset": 0.0025
+    },
+    {
+      "id": "gutter_leaves",
+      "slot": "terrace-89",
+      "x": -6.43,
+      "z": 2.361,
+      "yaw": 2.24524,
+      "values": {
+        "seed": 264
+      },
+      "offset": 0.0025
+    },
+    {
+      "id": "gutter_leaves",
+      "slot": "terrace-90",
+      "x": -5.191,
+      "z": -3.498,
+      "yaw": 1.29826,
+      "values": {
+        "seed": 267
+      },
+      "offset": 0.0025
+    },
+    {
+      "id": "gutter_leaves",
+      "slot": "terrace-91",
+      "x": 4.384,
+      "z": 2.379,
+      "yaw": 1.41971,
+      "values": {
+        "seed": 270
+      },
+      "offset": 0.0025
+    },
+    {
+      "id": "gutter_leaves",
+      "slot": "terrace-92",
+      "x": 4.545,
+      "z": -3.116,
+      "yaw": 1.56125,
+      "values": {
+        "seed": 273
+      },
+      "offset": 0.0025
+    }
+  ]
+}

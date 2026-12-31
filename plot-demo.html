@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棕榈湾 · 地块搭建台</title>
+<link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="stroll.css"><link rel="stylesheet" href="section-tool.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="stills.css"></head>
+<body>
+<canvas id="space" aria-label="地块搭建预览" tabindex="0"></canvas>
+<svg id="linePreview" aria-hidden="true"></svg>
+<header>
+ <a class="brand" id="return" href="./#terrain" title="返回棕榈湾街区">
+ <svg viewBox="0 0 52 43" aria-hidden="true"><path d="M4 25 A22 22 0 0 1 48 25" fill="#ff946e"/><path d="M3 29H49 M6 34H46 M14 39H38" stroke="#6eebce" stroke-width="3"/><path d="M28 29Q27 14 16 10Q13 6 4 12Q7 7 12 7L7 4Q12 3 17 8Q18 3 25 2L21 7Q29 5 34 11Q25 8 21 10Q27 11 26 18L21 13Q29 19 31 29" fill="#0a1727"/></svg>
+ <span>棕榈湾<small>PALM BAY</small></span></a>
+ <strong>地块搭建台</strong>
+ <select id="examples" aria-label="选择示例"><option value="draft">当前蓝图</option><option value="ramp">观潮坡道 · 90 格</option><option value="inlet">松林潮湾 · 121 格</option><option value="quay">海巡站与沙湾 · 288 格</option><option value="cafe">日落小餐台 · 63 格</option><option value="reef">岩岸潮池 · 192 格</option><option value="bay">种子海湾 · 生成样例</option></select>
+ <button id="new">＋ 新建</button>
+ <button id="undo" aria-label="撤销" title="撤销 Ctrl + Z"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a7 7 0 0 1 7 7"/></svg></button>
+ <button id="redo" aria-label="重做" title="重做 Ctrl + Y"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M21 11H10a7 7 0 0 0-7 7"/></svg></button>
+ <span class="space"></span><span id="saveState" role="status"></span>
+ <button id="open" title="JSON 或带有自由蓝图的 GLB">导入蓝图</button><input id="file" type="file" hidden accept=".json,.glb,application/json,model/gltf-binary">
+ <button id="save" class="aqua"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出蓝图</button>
+ <button id="glb" title="导出静帧与可恢复的蓝图">导出 GLB</button>
+ <button id="still" type="button" aria-label="高清照片" title="高清照片 · 隐藏界面与选框，导出 PNG  F8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/><path d="M18.5 10h.2"/></svg></button><button id="collapse">收起面板</button>
+</header>
+<aside class="glass left">
+ <h2>搭建工具 <span class="space"></span><em>2 × 2 m</em></h2>
+ <nav class="seg" id="editTabs" aria-label="编辑模式"><button id="assetEdit" aria-pressed="false">资产编辑</button><button id="tileEdit" aria-pressed="true">地块编辑</button></nav>
+ <nav class="seg"><button id="selectMode" aria-pressed="true">拾取</button><button id="paintMode" aria-pressed="false">铺地</button><button id="sculptMode" aria-pressed="false">地形</button><button id="placeMode" aria-pressed="false">摆放</button><button id="lineMode" aria-pressed="false">沿线</button><button id="blockMode" aria-pressed="false">框选</button></nav>
+ <div class="scroll">
+  <section id="tileShelf">
+   <h3>地块材质 <span class="space"></span><small id="materialCount"></small></h3>
+   <div id="paints"></div>
+   <label class="check"><input id="keepLevel" type="checkbox">换材质时保留原标高</label>
+  </section>
+  <section id="reliefShelf" hidden>
+   <h3>编辑高程 <span class="space"></span><small>保留材质</small></h3>
+   <nav class="seg terrainActions" aria-label="地形笔刷"><button data-tool="up" aria-pressed="true">抬升</button><button data-tool="down">下压</button><button data-tool="smooth">平滑</button><button data-tool="level">找平</button><button data-tool="ramp">拉坡</button><button data-tool="terrace">台地</button></nav>
+   <label id="stepLine" class="brushSetting">每笔高差 (m)<input type="number" id="stepHeight" min=".01" max="3" step=".01" value="0.15"></label>
+   <label id="softLine" class="brushSetting" hidden>平滑强度 (%)<input type="number" id="softness" min="1" max="100" step="1" value="65"></label>
+   <div id="levelLines" hidden><label class="brushSetting">找平标高 (m)<input type="number" id="levelHeight" min="-64" max="64" step=".01" value="0.20"></label><button id="sampleLevel">取当前格中心标高</button></div>
+   <div id="rampLines" hidden><label class="check"><input type="checkbox" id="connectGrades" checked>连接起点与终点现有高度</label><label class="brushSetting">终点升降 (m)<input id="gradeDelta" type="number" min="-12" max="12" step=".01" value="-0.60" disabled></label></div>
+   <div id="terraceLines" hidden>
+    <label class="brushSetting">台地编号<input type="number" id="deckGroup" min="0" max="32" step="1" value="1"></label>
+    <label class="brushSetting">立面材质<select id="deckSkin"><option value="0">自动</option><option value="1">灰岩砌块</option><option value="2">清水混凝土</option><option value="3">夯土条带</option></select></label>
+    <label class="check"><input type="checkbox" id="flatDeck">同时找平台面</label>
+    <label class="brushSetting">台面标高 (m)<input disabled type="number" min="-64" max="64" step=".01" value="0.60" id="deckLevel"></label>
+   </div>
+   <p id="gradeHelp"></p>
+  </section>
+   <div id="brushSize" hidden><h3>画笔宽度</h3><nav class="seg"><button data-radius="0" aria-pressed="true">1 格</button><button data-radius="1">3 格</button><button data-radius="2">5 格</button></nav></div>
+  <section id="lineShelf" hidden>
+   <h3>绘制路线 <span class="space"></span><small id="lineCount">起点待选</small></h3>
+   <select id="lineKind" aria-label="沿线内容"></select>
+   <div id="lineItems">
+    <label>目标间距 (m)<input id="linePitch" type="number" step=".01" min="1.1" max="2.41" value="2.16" required></label>
+    <div id="lineRail">
+     <label>柱高 (m)<input id="lineHeight" type="number" step=".01" min=".65" max="1.14" value=".99" required></label>
+     <label>钢索垂度 (cm)<input id="lineSag" type="number" step=".1" min="1.2" max="13.9" value="5.3" required></label>
+     <label>立柱配色<select id="linePaint"><option value="0">海军蓝</option><option value="1" selected>孔雀绿</option><option value="2">石墨灰</option></select></label>
+    </div>
+    <label class="check"><input id="lineSnap" type="checkbox" checked>端点吸附到 25 cm 网格</label>
+   </div>
+   <div id="linePave" hidden>
+    <label>铺装宽度<select id="lineWidth"><option value="1">1 格 · 2 m</option><option value="3">3 格 · 6 m</option><option value="5">5 格 · 10 m</option></select></label>
+    <label class="check"><input id="lineGrade" type="checkbox">按路程连接首尾标高</label>
+    <label class="check"><input id="lineReplant" type="checkbox">移栽路上的低矮植物</label>
+   </div>
+   <p id="lineExplain"></p>
+   <output id="lineStats" aria-live="polite"></output>
+   <nav><button id="lineUndo" title="Backspace">退回一点</button><button id="lineClear">清空路线</button></nav>
+   <button class="aqua" id="lineApply" title="Enter">应用路线</button>
+  </section>
+  <section id="blockShelf" hidden>
+   <h3>矩形选区 <span class="space"></span><button id="blockAll">全选</button></h3>
+   <p id="areaNote"></p>
+   <label class="check"><input type="checkbox" id="keepProps">包含所选物件</label>
+   <nav id="cutActions"><button id="copyArea" class="aqua">复制选区</button><button id="saveArea">导出选区</button></nav>
+   <section id="stored">
+    <h3>地块片段 <span class="space"></span><button id="openArea" title="读入 JSON 或可恢复的 GLB，不替换当前地图">读入片段</button></h3>
+    <input id="blockFile" type="file" accept=".json,.glb" hidden>
+    <p id="emptyBlock">复制后可换到另一张地图粘贴。</p>
+    <div id="prepared" hidden>
+     <canvas id="stampMap" width="384" height="196" aria-label="地块片段预览"></canvas>
+     <p id="blockNote"></p>
+     <nav class="seg" id="turnBlock"><button id="turnLeft" title="R">↶ 左转</button><output id="blockAngle">0°</output><button id="turnRight" title="Shift + R">右转 ↷</button></nav>
+     <label class="brushSetting">取高<select id="stampDatum" aria-label="粘贴取高"><option value="sea">相对目标海平面</option><option value="land">对齐目标地面</option><option value="world">沿用绝对标高</option></select></label>
+     <label class="brushSetting">额外高差 (m)<input type="number" id="deltaBlock" min="-64" max="64" step=".01" value="0"></label>
+     <button id="pasteArea" class="aqua">选择粘贴位置</button>
+     <div id="stampActions" hidden>
+      <p id="stampNote"></p>
+      <nav><button id="resetStamp">取消</button><button id="applyStamp" class="aqua">应用粘贴</button></nav>
+     </div>
+    </div>
+   </section>
+  </section>
+  <section id="objectShelf" hidden>
+   <h3 id="placingTitle">放置方式</h3>
+   <nav class="seg" id="anchors" aria-label="放置方式">
+    <button data-anchor="ground">随地形</button><button data-anchor="water">随水位</button><button data-anchor="surface">贴表面</button>
+   </nav>
+   <nav id="orient"><button id="rotateLess" title="Shift + R">−15°</button><output id="rotated" aria-label="当前朝向">0°</output><button id="rotateMore" title="R">+15°</button><button id="donePlacing" title="Esc">退出</button></nav>
+   <h3 id="shelfTitle">模型库 <span class="space"></span><small id="propCount"></small></h3>
+   <input type="search" id="search" aria-label="查找模型" placeholder="查找模型或编号" autocomplete="off"><select id="kind" aria-label="模型分类"></select>
+   <label class="check"><input id="snap" type="checkbox">吸附到地块中心</label>
+   <div id="models"></div>
+  </section>
+  <section id="layers">
+   <h3>已摆放 <small id="objectCount"></small><span class="space"></span><button id="toggleList" aria-expanded="false">展开</button></h3>
+   <div id="modelList" hidden></div>
+  </section>
+ </div>
+</aside>
+<aside class="glass right">
+ <h2>属性 <span class="space"></span><button id="world">整张地图</button></h2>
+ <section id="problems" hidden></section><div class="scroll" id="inspector"></div>
+</aside>
+<div id="hint" class="glass"></div>
+<div id="notice" class="glass" role="status" hidden></div>
+<nav id="views" class="glass">
+ <button id="total" aria-pressed="true">全景</button><button id="top">俯视</button><button id="center">聚焦</button><button id="walk" title="从当前地块或蓝图起点环视">漫游</button><i></i>
+ <button id="profileTool" aria-pressed="false" title="沿地表查看标高、坡度和静水位"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M4 14l5-5 5 5 6-9M9 13v3m5 1v1"/></svg>剖面</button><button id="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>网格</button>
+ <select id="sky" aria-label="预览光照" title="切换光照，不改动蓝图"></select><button id="tide" aria-pressed="true">波浪</button><button id="rain" aria-pressed="false">细雨</button>
+</nav>
+<footer><span id="size"></span><span>拖动旋转 · 右键平移 · 滚轮缩放 · Esc 退出工具</span></footer>
+<dialog id="extension">
+ <form id="extendPlan">
+ <h2>扩展地图边界</h2>
+ <div class="sides">
+  <label>北侧格数<input type="number" id="north" min="0" max="63" value="0" required></label>
+  <label>西侧格数<input type="number" id="west" min="0" max="63" value="0" required></label>
+  <canvas id="expansion" width="344" height="272" aria-label="扩展范围预览"></canvas>
+  <label>东侧格数<input type="number" id="east" min="0" max="63" value="0" required></label>
+  <label>南侧格数<input type="number" id="south" min="0" max="63" value="2" required></label>
+ </div>
+ <label>新区域材质<select id="fillExtension"><option value="edge">延续最近一格</option></select></label>
+ <p id="extendNote"></p>
+ <nav><button type="button" id="cancelExtend">取消</button><button class="aqua" type="submit" id="commitExtend">应用扩展</button></nav></form>
+</dialog>
+<dialog id="create" aria-labelledby="makeTitle">
+ <form id="dimensions">
+  <h2 id="makeTitle">新建地块地图</h2>
+  <div class="newLayout">
+   <div>
+    <nav class="seg" aria-label="起始方式">
+     <button type="button" id="plainMap" aria-pressed="true">空白地图</button>
+     <button type="button" id="bayMap" aria-pressed="false">种子海湾</button>
+    </nav>
+    <label>地图名称<input id="projectName" maxlength="40" placeholder="未命名地形"></label>
+    <div class="pair">
+     <label>列数<input id="columns" type="number" min="1" max="64" value="10" required></label>
+     <label>行数<input id="rows" type="number" min="1" max="64" value="9" required></label>
+    </div>
+    <div class="pair">
+     <label id="blankOnly">起始材质<select id="fill"></select></label>
+     <label>海平面 (m)<input id="sea" type="number" min="-12" max="12" value="-2.32" step=".01" required></label>
+     <label id="quayOnly" hidden>岸顶高出水面 (m)<input id="quayRise" type="number" min="1.6" max="3.2" value="2.12" step=".01" required></label>
+    </div>
+    <fieldset id="coastConfig" hidden disabled>
+     <div class="pair"><label>地形种子<input type="number" id="baySeed" min="1" max="999" step="1" value="308" required></label>
+      <button type="button" id="nextSeed">换一个种子</button>
+     </div>
+     <label>岸线弯曲度 <output id="bendValue">74%</output>
+      <input aria-label="岸线弯曲度" type="range" id="bend" min="0" max="100" value="74" step="1">
+     </label>
+     <label class="check"><input type="checkbox" id="populate" checked>自动摆放栏杆、植被与礁石</label>
+    </fieldset>
+   </div>
+   <div id="bayPaper" hidden>
+    <div class="line"><b>地表分布</b><span class="space"></span><small id="bayScale"></small></div>
+    <canvas id="bayPlan" width="660" height="480" role="img" aria-label="海湾生成预览"></canvas>
+    <div id="bayColors"></div>
+    <p id="bayNote">种子和参数保存在蓝图中，可以从右侧面板复现初始地形。</p>
+   </div>
+  </div>
+  <div class="lower"><p id="estimate" aria-live="polite"></p>
+   <nav><button type="button" id="cancel">取消</button><button class="aqua" id="newSubmit" type="submit">创建地图</button></nav></div>
+ </form>
+</dialog>
+<div id="loading"><b></b>正在建立地形</div>
+<script type="module" src="workbench.js"></script>
+</body></html>

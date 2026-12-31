@@ -1,0 +1,77 @@
+#walkBar[hidden],#walkMeter[hidden]{display:none}
+body[data-walking] header,body[data-walking] aside,body[data-walking] article,body[data-walking] footer,body[data-walking] #hint,body[data-walking] #shots,body[data-walking] #viewbar,body[data-walking] #tools,body[data-walking] #views{display:none}
+body[data-walking] canvas{cursor:grab;outline:0}
+body[data-walking] canvas:active{cursor:grabbing}
+#walkMeter,#walkBar{position:fixed;display:flex;align-items:center;gap:9px;white-space:nowrap;z-index:90;border-radius:12px;box-shadow:0 6px 20px #06121b52;border:1px solid #d4edff2c;background:#071322ac;backdrop-filter:blur(11px);padding:7px;color:#e1eff8;font-size:12px}
+#walkMeter{top:20px;left:22px;padding:11px 14px;font-variant-numeric:tabular-nums;color:#beecdc;pointer-events:none}
+#walkBar{bottom:20px;left:50%;transform:translateX(-50%)}
+#walkBar span{margin:0 13px 0 8px}
+#walkBar button{background:#21344698;color:white;padding:8px 13px;border:1px solid #91b6c335;border-radius:8px;font-size:12px;cursor:pointer}
+#walkBar button:hover{background:#416478ac}
+#walkBar button:last-child{background:#86ead3;color:#0c2e31;font-weight:600}
+#walkBar button:last-child:hover{background:#b1feee}
+
+#tools #play{font-weight:700;color:#10332f;background:#82e9cf;border-color:#b8ffe8}
+#tools #play:hover{background:#c2fae8}
+#playPanel,body[data-playing] #walkBar,body[data-playing] #walkMeter,#playPanel [hidden]{display:none!important}
+body[data-playing] #playPanel{display:block!important}
+body[data-playing] #stage,body[data-playing] #stage:active{cursor:crosshair}
+body[data-playing]:has(#playPanel .sight[hidden]) #stage{cursor:default}
+#playPanel{position:fixed;inset:0;pointer-events:none;z-index:95;color:#fff;font:600 14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif;--x:2.65vw;--y:3.9vh;--radar:clamp(176px,min(19vw,29vh),310px)}
+#playPanel kbd{display:inline-block;background:#fcfcf9;color:#161718;font:800 13px/21px Arial,sans-serif;text-align:center;min-width:22px;padding:0 4px;border-radius:3px;box-shadow:0 2px 0 #92928f;text-shadow:none;margin:0 8px 0 0}
+#contextLine,#playToast{position:absolute;top:var(--y);left:var(--x);max-width:37vw;background:#0b0c0ee0;padding:8px 15px;color:#f7f7f4;line-height:31px}
+#playToast{left:50%;transform:translateX(-50%);color:#ffe1a0;line-height:22px;top:12vh}
+#playPanel .sight{position:absolute;top:50%;left:50%;width:5px;height:5px;margin:-2.5px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #10111399,0 0 4px #121418}
+#playRadar{position:absolute;width:var(--radar);aspect-ratio:1;left:var(--x);top:var(--y);background:#141a20ed;box-shadow:0 2px 9px #0006,inset 0 0 0 1px #ffffff47;border-radius:50%}
+#playPanel #playRadar canvas{position:absolute;inset:6%;width:88%;height:88%;border-radius:50%;opacity:.94;box-shadow:0 0 0 1px #ffffff55}
+#contextLine{top:calc(var(--y) + var(--radar) + 14px);padding:5px 12px}
+#playRadar .gameProgress{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:5;stroke:#72dfa1}
+#playRadar .gameProgress path+path{stroke:#f8c45f}
+#playRadar:before{content:"";position:absolute;inset:.75%;border-radius:50%;background:conic-gradient(transparent 0 30%,#56472c 30% 49.4%,transparent 49.4% 50.6%,#264336 50.6% 70%,transparent 70%);mask:radial-gradient(circle,transparent 66.8%,black 67.2%)}
+.district,.expedition{position:absolute;right:var(--x);text-shadow:1px 2px 2px #080c14,-1px -1px 2px #080c14,0 1px 6px #000;text-align:right}
+.district{bottom:var(--y);font-style:italic}
+.district strong{font:italic 900 clamp(25px,2.1vw,42px)/1.3 "Microsoft YaHei UI",sans-serif;display:block;letter-spacing:.04em}
+.district small{color:#ffdf9f;font:italic 800 14px/1.65 Arial;letter-spacing:.18em}
+.expedition{top:var(--y);display:grid;grid-template-columns:auto auto;align-items:center;gap:7px 14px;font-size:16px;font-weight:800}
+.expedition b{color:#ffcc69;letter-spacing:.17em}
+.expedition small{grid-column:span 2;justify-self:end;font-size:13px}
+#playPanel .expedition kbd{font-size:11px;line-height:17px;min-width:17px;margin-right:3px}
+#playPanel button{border:0;border-radius:0;color:inherit;cursor:pointer;text-align:left;font:inherit;padding:.55em .9em;background:#ffffff14}
+#playPanel button:is(:hover,:focus-visible),#playPanel #vending .choice{background:#fff;color:#171a1e;outline:0}
+#playStops{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:#0910169c;backdrop-filter:blur(7px)}
+.bayGuide{display:flex;align-items:stretch;background:#151819f2;box-shadow:0 28px 80px #0006;max-width:92vw;height:min(85vh,790px);border-top:4px solid #8bdcb0}
+.bayChart{position:relative;aspect-ratio:4/5;max-width:43vw;overflow:hidden;background:#274854}
+#playPanel .bayChart canvas{object-fit:contain;cursor:default}
+.mapCaption{position:absolute;left:5%;bottom:4%;font:italic 900 clamp(22px,2.1vw,34px)/1 Arial;color:#fff;text-shadow:0 2px 4px #000a}
+.mapCaption small{display:block;font-size:14px;letter-spacing:.32em;margin-top:7px}
+#playStops section{width:clamp(410px,36vw,580px);padding:clamp(14px,2vw,34px);display:flex;flex-direction:column;gap:1.6vh;min-height:0}
+.menuTitle,.gameOptions{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.menuTitle strong{font-size:clamp(22px,2vw,34px);font-style:italic}
+#walkTasks{color:#ffcf78;font-size:13px}
+.travelList{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:start;scrollbar-color:#81cda5 transparent;scrollbar-width:thin}
+.travelList strong{grid-column:span 2;padding:.62em 0;font-size:12px;letter-spacing:.16em;color:#a6b1b1}
+#playStops .travelList button{padding:clamp(6px,1vh,12px) 12px}
+.travelList .visited:after{content:'✓';float:right;color:#62c896}
+.hotkeys{color:#b5bcbf;font-size:12px}
+.gameOptions button{flex:1;text-align:center!important;font-size:13px!important;white-space:nowrap}
+#vending{pointer-events:auto;position:absolute;top:50%;right:6vw;transform:translateY(-50%);display:grid;gap:4px;background:#121419eb;width:300px;padding:18px;box-shadow:0 10px 54px #0005}
+#vending strong{font:italic 900 32px/1 Arial;color:#ff786a}
+#vending em{font-size:18px;color:#fff}
+#vending small{font-size:13px;color:#d8d7d2;margin:8px 0}
+#playPanel #vending button{border-left:7px solid var(--flavor);padding:13px 15px}
+#renderProfile{display:flex;align-items:center;gap:8px;font-size:12px;color:#c7d6e0;white-space:nowrap;margin-top:12px}
+#renderProfile output{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:-.3px;color:#8ddfc6;margin-left:auto}
+#renderProfile select{width:auto;min-width:65px;height:28px;cursor:pointer;color:#e8faf3;background:#132732;border:1px solid #79c5bc55;border-radius:5px;padding:3px 6px;font:600 12px "Microsoft YaHei UI",sans-serif}
+#playStops #renderProfile{margin:0;font-size:14px;padding-top:7px;border-top:1px solid #ffffff24;color:#f1f5f3}
+#playStops #renderProfile output{font-size:13px}
+#playStops #renderProfile select{min-width:85px;background:#25312f;border-radius:0;border:none}
+
+
+#playPanel .expedition{padding:10px 13px;border-radius:12px;background:#071421ae;border:1px solid #b9e0ff38;box-shadow:0 3px 12px #06122340}
+#playPanel #leaveBay,#playPanel #resumeBay button{pointer-events:auto;cursor:pointer;font-weight:700;border-radius:7px;padding:8px 14px}
+#playPanel #leaveBay{grid-column:span 2;background:#391f25cb;color:#fff0e6;text-align:center;border:1px solid #f5aa8859}
+#playPanel #leaveBay:hover{background:#924634}
+#playPanel #resumeBay,#bayKeys{position:absolute;left:50%;transform:translateX(-50%);text-align:center;background:#081523e8;border:1px solid #a1dacf38;box-shadow:0 4px 20px #00152f44;border-radius:12px;white-space:nowrap;padding:15px 20px;top:44%}
+#playPanel #resumeBay button{display:block;width:100%;background:#92eed1;color:#102831;text-align:center;margin-bottom:8px}
+#bayKeys{top:auto;bottom:var(--y);font-size:12px;padding:8px 14px;color:#dddfe4;background:#07101ca6}
+@media(max-width:800px){#bayKeys{bottom:10px} .district{bottom:60px} #playPanel{--radar:min(39vw,195px)} #playPanel .expedition{font-size:12px;gap:5px}}

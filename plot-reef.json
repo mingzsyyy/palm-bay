@@ -1,0 +1,4676 @@
+{
+  "schema": "square-plot/1",
+  "name": "岩岸潮池",
+  "origin": [
+    -16,
+    -12
+  ],
+  "rows": [
+    [
+      {
+        "material": "grass",
+        "level": 3.08419,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "grass",
+        "level": 2.80398,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 3.02967,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 3.04301,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 3.02158,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.96566,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.73214,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.39512,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.15443,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.07459,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.17875,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.50742,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.86566,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.88152,
+        "relief": 1,
+        "values": {}
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 3.0055,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "values": {
+          "east": 0
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.738,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.636,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.534,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.432,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.33,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.228,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.126,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.024,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "path",
+        "level": 0.922,
+        "values": {
+          "east": -0.102
+        }
+      },
+      {
+        "material": "grass",
+        "level": 2.2502,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.63194,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.86119,
+        "relief": 1,
+        "values": {}
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 2.93855,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "grass",
+        "level": 1.36243,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.2656,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.42009,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.55173,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.50953,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.38954,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.25594,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.1892,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.29284,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "path",
+        "level": 0.716,
+        "values": {
+          "south": -0.206
+        }
+      },
+      {
+        "material": "grass",
+        "level": 1.8559,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.35201,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.76295,
+        "relief": 1,
+        "values": {}
+      }
+    ],
+    [
+      {
+        "material": "grass",
+        "level": 2.77076,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "grass",
+        "level": 0.92093,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 0.93057,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.35851,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.61494,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 1.24893,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 0.89979,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 0.90345,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 0.90684,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 0.7805,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "path",
+        "level": 0.51,
+        "values": {
+          "south": -0.206
+        }
+      },
+      {
+        "material": "grass",
+        "level": 1.37083,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.1416,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 2.5565,
+        "relief": 1,
+        "values": {}
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": 2.35582,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.97633,
+          "clarity": 0.94021,
+          "tone": 1
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "grass",
+        "level": 0.78645,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "grass",
+        "level": 0.86905,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "soil",
+        "level": 0.64468,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "soil",
+        "level": 0.48533,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "soil",
+        "level": 0.58622,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "soil",
+        "level": 0.57786,
+        "relief": 1,
+        "values": {}
+      },
+      {
+        "material": "sand",
+        "level": 0.2804,
+        "relief": 1,
+        "values": {
+          "waves": 0.74213,
+          "clarity": 0.95878,
+          "tone": 1
+        }
+      },
+      {
+        "material": "path",
+        "level": 0.304,
+        "values": {
+          "south": -0.206
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.98558,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.78013,
+          "clarity": 0.91979,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 2.08509,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.66407,
+          "clarity": 0.89825,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 2.35084,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.5708,
+          "clarity": 0.88298,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": 1.58911,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.76679,
+          "clarity": 0.90489,
+          "tone": 1
+        }
+      },
+      {
+        "material": "path",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "plaza",
+        "level": 1.84,
+        "terrace": 1,
+        "facing": 1
+      },
+      {
+        "material": "sand",
+        "level": 0.01568,
+        "relief": 1,
+        "values": {
+          "waves": 1.09558,
+          "clarity": 0.91576,
+          "tone": 1
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.05538,
+        "relief": 1,
+        "values": {
+          "waves": 1.11152,
+          "clarity": 0.93823,
+          "tone": 1
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.14444,
+        "relief": 1,
+        "values": {
+          "waves": 1.07071,
+          "clarity": 0.95641,
+          "tone": 1
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.2406,
+        "relief": 1,
+        "values": {
+          "waves": 0.6268,
+          "clarity": 0.96549,
+          "tone": 1
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.26838,
+        "relief": 1,
+        "values": {
+          "waves": 0.74773,
+          "clarity": 0.96307,
+          "tone": 1
+        }
+      },
+      {
+        "material": "sand",
+        "level": 0.14347,
+        "relief": 1,
+        "values": {
+          "waves": 0.8179,
+          "clarity": 0.9498,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.10359,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.7756,
+          "clarity": 0.92917,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.0518,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.65803,
+          "clarity": 0.90666,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.80237,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.56857,
+          "clarity": 0.88819,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 2.04835,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.58589,
+          "clarity": 0.87867,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 2.13479,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.69475,
+          "clarity": 0.8806,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": 0.63218,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.04217,
+          "clarity": 0.8806,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.00676,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.94808,
+          "clarity": 0.87867,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.80139,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.85068,
+          "clarity": 0.88819,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.04361,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.78185,
+          "clarity": 0.90666,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.85006,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.76409,
+          "clarity": 0.92917,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.63882,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.80321,
+          "clarity": 0.9498,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.67948,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.88642,
+          "clarity": 0.96307,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.72865,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.9865,
+          "clarity": 0.96549,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.72865,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.81856,
+          "clarity": 0.95641,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.07899,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.77087,
+          "clarity": 0.93823,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.28925,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.65207,
+          "clarity": 0.91576,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.35018,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.56662,
+          "clarity": 0.89495,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.11387,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.58966,
+          "clarity": 0.88128,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.64729,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.70093,
+          "clarity": 0.87838,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 1.69881,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.80259,
+          "clarity": 0.88701,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 1.6554,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.80524,
+          "clarity": 0.90489,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": -0.17241,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.02251,
+          "clarity": 0.88298,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.36499,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.09267,
+          "clarity": 0.89825,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.76013,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.11224,
+          "clarity": 0.91979,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.05115,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.07482,
+          "clarity": 0.94192,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.0588,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.99265,
+          "clarity": 0.95878,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.87916,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.89261,
+          "clarity": 0.96592,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.68443,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.80741,
+          "clarity": 0.96145,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.72865,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.76492,
+          "clarity": 0.94655,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.72865,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.6462,
+          "clarity": 0.92516,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.40697,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.56496,
+          "clarity": 0.90293,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.41414,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.59367,
+          "clarity": 0.88575,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.32013,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.70708,
+          "clarity": 0.87815,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.14071,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.80548,
+          "clarity": 0.88214,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.34194,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.80233,
+          "clarity": 0.89667,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 1.01684,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.70041,
+          "clarity": 0.9179,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.84765,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.58934,
+          "clarity": 0.94021,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "rock",
+        "level": -0.90026,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.76349,
+          "clarity": 0.91051,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.84855,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.79919,
+          "clarity": 0.93313,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.79874,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.8803,
+          "clarity": 0.95281,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.85276,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.98027,
+          "clarity": 0.96435,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.75452,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.06642,
+          "clarity": 0.96469,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.21354,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.11057,
+          "clarity": 0.95374,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.01651,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.09827,
+          "clarity": 0.9344,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.03328,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.03355,
+          "clarity": 0.91179,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.12854,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.59789,
+          "clarity": 0.89187,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.06089,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.7132,
+          "clarity": 0.87992,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.85432,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.8081,
+          "clarity": 0.87909,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.74042,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.79916,
+          "clarity": 0.88961,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.68755,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.69423,
+          "clarity": 0.90869,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.19633,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.58558,
+          "clarity": 0.93128,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.44226,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.56875,
+          "clarity": 0.95143,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.03528,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.65854,
+          "clarity": 0.96379,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "water",
+        "level": -1.658,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.99873,
+          "clarity": 0.94544,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.6967,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.89886,
+          "clarity": 0.96084,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.79874,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.81179,
+          "clarity": 0.96598,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.85276,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.76599,
+          "clarity": 0.95949,
+          "tone": 1
+        }
+      },
+      {
+        "material": "shoal",
+        "level": -0.75452,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.77646,
+          "clarity": 0.94309,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.86132,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.83976,
+          "clarity": 0.92111,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.73132,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.9352,
+          "clarity": 0.89937,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.84703,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.03155,
+          "clarity": 0.88361,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.03841,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.0973,
+          "clarity": 0.878,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.97377,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.11095,
+          "clarity": 0.88402,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.74693,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.06803,
+          "clarity": 0.90008,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.70411,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.98258,
+          "clarity": 0.92194,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.68517,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.88255,
+          "clarity": 0.94381,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.82563,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.80066,
+          "clarity": 0.95991,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": 0.21351,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.76368,
+          "clarity": 0.966,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.52747,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.78372,
+          "clarity": 0.96045,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "water",
+        "level": -2.60545,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.06196,
+          "clarity": 0.96527,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.7808,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.10938,
+          "clarity": 0.96353,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.96997,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.10075,
+          "clarity": 0.95081,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.91585,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.03889,
+          "clarity": 0.93047,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.77769,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.94402,
+          "clarity": 0.9079,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.75425,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.84719,
+          "clarity": 0.88905,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.8208,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.78006,
+          "clarity": 0.87892,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.90374,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.76459,
+          "clarity": 0.88017,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.94445,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.80583,
+          "clarity": 0.89248,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.85613,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.89031,
+          "clarity": 0.9126,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.71237,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.99038,
+          "clarity": 0.9352,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.74069,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.07332,
+          "clarity": 0.95431,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.73752,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.112,
+          "clarity": 0.96488,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.72248,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.09377,
+          "clarity": 0.96411,
+          "tone": 1
+        }
+      },
+      {
+        "material": "rock",
+        "level": -0.48772,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.02459,
+          "clarity": 0.95222,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -1.36881,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.92709,
+          "clarity": 0.93233,
+          "tone": 1
+        }
+      }
+    ],
+    [
+      {
+        "material": "water",
+        "level": -3.87939,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.77409,
+          "clarity": 0.95721,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -4.03097,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.8345,
+          "clarity": 0.93945,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -4.13833,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.92876,
+          "clarity": 0.91707,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -4.00124,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.02604,
+          "clarity": 0.896,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.82753,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.09453,
+          "clarity": 0.8818,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.91477,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.11182,
+          "clarity": 0.87823,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -4.1189,
+        "relief": 0.314,
+        "values": {
+          "waves": 1.07226,
+          "clarity": 0.88623,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -4.11235,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.98878,
+          "clarity": 0.90368,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.94311,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.8887,
+          "clarity": 0.92598,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.88109,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.80474,
+          "clarity": 0.94723,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.96121,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.76437,
+          "clarity": 0.96181,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -4.03997,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.78079,
+          "clarity": 0.96586,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.92707,
+        "relief": 0.314,
+        "values": {
+          "waves": 0.84862,
+          "clarity": 0.95832,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -3.13759,
+        "relief": 0.858,
+        "values": {
+          "waves": 0.94569,
+          "clarity": 0.94118,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.29977,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.04025,
+          "clarity": 0.91897,
+          "tone": 1
+        }
+      },
+      {
+        "material": "water",
+        "level": -2.98179,
+        "relief": 0.858,
+        "values": {
+          "waves": 1.10136,
+          "clarity": 0.89756,
+          "tone": 1
+        }
+      }
+    ]
+  ],
+  "objects": [
+    {
+      "id": "guard_post",
+      "x": -13.704,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-1"
+    },
+    {
+      "id": "guard_post",
+      "x": -12.473,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-2"
+    },
+    {
+      "id": "guard_span",
+      "x": -13.0885,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.231,
+        "finish": 0
+      },
+      "slot": "cable-3",
+      "supports": [
+        "cable-1",
+        "cable-2"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -11.242,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-4"
+    },
+    {
+      "id": "guard_span",
+      "x": -11.8575,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.231,
+        "finish": 0
+      },
+      "slot": "cable-5",
+      "supports": [
+        "cable-2",
+        "cable-4"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -10.091,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-6"
+    },
+    {
+      "id": "guard_post",
+      "x": -8.176,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-7"
+    },
+    {
+      "id": "guard_span",
+      "x": -9.1335,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.915,
+        "finish": 0
+      },
+      "slot": "cable-8",
+      "supports": [
+        "cable-6",
+        "cable-7"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -6.261,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-9"
+    },
+    {
+      "id": "guard_span",
+      "x": -7.2185,
+      "z": -0.261,
+      "yaw": 0,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.915,
+        "finish": 0
+      },
+      "slot": "cable-10",
+      "supports": [
+        "cable-7",
+        "cable-9"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -6.261,
+      "z": -2,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-11"
+    },
+    {
+      "id": "guard_span",
+      "x": -6.261,
+      "z": -1.1305,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.739,
+        "finish": 0
+      },
+      "slot": "cable-12",
+      "supports": [
+        "cable-9",
+        "cable-11"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -6.261,
+      "z": -3.739,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-13"
+    },
+    {
+      "id": "guard_span",
+      "x": -6.261,
+      "z": -2.8695,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.739,
+        "finish": 0
+      },
+      "slot": "cable-14",
+      "supports": [
+        "cable-11",
+        "cable-13"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -8.256,
+      "z": -3.739,
+      "yaw": -3.1415927,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-15"
+    },
+    {
+      "id": "guard_span",
+      "x": -7.2585,
+      "z": -3.739,
+      "yaw": -3.1415927,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.995,
+        "finish": 0
+      },
+      "slot": "cable-16",
+      "supports": [
+        "cable-13",
+        "cable-15"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -10.251,
+      "z": -3.739,
+      "yaw": -3.1415927,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-17"
+    },
+    {
+      "id": "guard_span",
+      "x": -9.2535,
+      "z": -3.739,
+      "yaw": -3.1415927,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.995,
+        "finish": 0
+      },
+      "slot": "cable-18",
+      "supports": [
+        "cable-15",
+        "cable-17"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -10.251,
+      "z": -5.706,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-19"
+    },
+    {
+      "id": "guard_span",
+      "x": -10.251,
+      "z": -4.7225,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.967,
+        "finish": 0
+      },
+      "slot": "cable-20",
+      "supports": [
+        "cable-17",
+        "cable-19"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -10.251,
+      "z": -7.673,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-21"
+    },
+    {
+      "id": "guard_span",
+      "x": -10.251,
+      "z": -6.6895,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.967,
+        "finish": 0
+      },
+      "slot": "cable-22",
+      "supports": [
+        "cable-19",
+        "cable-21"
+      ]
+    },
+    {
+      "id": "guard_post",
+      "x": -10.251,
+      "z": -10.283,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-23"
+    },
+    {
+      "id": "guard_post",
+      "x": -10.251,
+      "z": -11.701,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "paint": 1
+      },
+      "slot": "cable-24"
+    },
+    {
+      "id": "guard_span",
+      "x": -10.251,
+      "z": -10.992,
+      "yaw": 1.5707963,
+      "values": {
+        "height": 0.995,
+        "sag": 0.044,
+        "length": 1.418,
+        "finish": 0
+      },
+      "slot": "cable-25",
+      "supports": [
+        "cable-23",
+        "cable-24"
+      ]
+    },
+    {
+      "id": "quay_stair",
+      "slot": "quay_stair-1",
+      "x": -10.673,
+      "z": -0.117,
+      "yaw": 0,
+      "values": {
+        "rungs": 11,
+        "finish": 0
+      }
+    },
+    {
+      "id": "tide_staff",
+      "slot": "tide_staff-1",
+      "x": -9.44,
+      "z": -0.019,
+      "yaw": 0,
+      "values": {
+        "units": 2,
+        "finish": 1
+      },
+      "offset": -1.84
+    },
+    {
+      "id": "slat_bench",
+      "slot": "slat_bench-1",
+      "x": -8.279,
+      "z": -2.927,
+      "yaw": 0,
+      "values": {
+        "width": 1.872,
+        "finish": 1,
+        "belongings": 2
+      }
+    },
+    {
+      "id": "pelican_sign",
+      "slot": "pelican_sign-1",
+      "x": -13.367,
+      "z": -5.602,
+      "yaw": 1.5708,
+      "values": {
+        "design": 1
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "quay_light-1",
+      "x": -13.654,
+      "z": -1.182,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 2,
+        "bars": 7,
+        "power": 1.063
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "quay_light-2",
+      "x": -10.317,
+      "z": -4.462,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 2,
+        "bars": 7,
+        "power": 1.063
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "quay_light-3",
+      "x": -10.367,
+      "z": -7.847,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 2,
+        "bars": 7,
+        "power": 1.063
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "quay_light-4",
+      "x": -10.294,
+      "z": -9.494,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 2,
+        "bars": 7,
+        "power": 1.063
+      }
+    },
+    {
+      "id": "quay_light",
+      "slot": "quay_light-5",
+      "x": -6.661,
+      "z": -3.181,
+      "yaw": 0,
+      "values": {
+        "tone": 0,
+        "finish": 2,
+        "bars": 7,
+        "power": 1.063
+      }
+    },
+    {
+      "id": "sea_window",
+      "slot": "arch",
+      "x": -9.115,
+      "z": 6.036,
+      "yaw": -0.262,
+      "values": {
+        "span": 2.596,
+        "h": 2.875,
+        "patches": 8,
+        "seed": 85
+      },
+      "anchor": "water"
+    },
+    {
+      "id": "cape_tidepool",
+      "slot": "sill",
+      "x": -0.908,
+      "z": 2.841,
+      "yaw": -0.522,
+      "values": {
+        "radius": 2.095,
+        "barnacles": 23,
+        "floor": 0.221,
+        "flora": 26,
+        "gap": 0.304,
+        "seed": 49
+      },
+      "anchor": "water"
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-1",
+      "x": -12.197,
+      "z": 5.26,
+      "yaw": 0.70115,
+      "values": {
+        "size": 1.185,
+        "rise": 1.516,
+        "seed": 853,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-2",
+      "x": -13.947,
+      "z": 4.765,
+      "yaw": 2.57617,
+      "values": {
+        "size": 1.328,
+        "rise": 1.091,
+        "seed": 981,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-1",
+      "x": -14.68,
+      "z": 1.578,
+      "yaw": 1.45699,
+      "values": {
+        "size": 0.756,
+        "h": 0.406,
+        "seed": 396,
+        "tone": 1
+      },
+      "offset": -0.077
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-3",
+      "x": -4.692,
+      "z": 1.681,
+      "yaw": 2.04979,
+      "values": {
+        "size": 0.814,
+        "rise": 0.515,
+        "seed": 141,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-4",
+      "x": -3.221,
+      "z": 2.289,
+      "yaw": 1.20791,
+      "values": {
+        "size": 0.89,
+        "rise": 0.447,
+        "seed": 434,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-5",
+      "x": -3.81,
+      "z": 3.117,
+      "yaw": 0.21178,
+      "values": {
+        "size": 0.494,
+        "rise": 0.22,
+        "seed": 848,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-2",
+      "x": 10.37,
+      "z": 3.367,
+      "yaw": 2.795,
+      "values": {
+        "size": 0.758,
+        "h": 0.46,
+        "seed": 637,
+        "tone": 1
+      },
+      "offset": -0.077
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-3",
+      "x": 10.48,
+      "z": 2.224,
+      "yaw": 1.05218,
+      "values": {
+        "size": 0.528,
+        "h": 0.272,
+        "seed": 871,
+        "tone": 1
+      },
+      "offset": -0.077
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-6",
+      "x": 11.57,
+      "z": 6.691,
+      "yaw": 1.89053,
+      "values": {
+        "size": 0.635,
+        "rise": 0.786,
+        "seed": 447,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "reef_knuckle",
+      "slot": "reef_knuckle-7",
+      "x": 13.897,
+      "z": 8.398,
+      "yaw": 2.26283,
+      "values": {
+        "size": 0.898,
+        "rise": 0.968,
+        "seed": 521,
+        "tone": 1
+      },
+      "offset": -0.044,
+      "anchor": "water"
+    },
+    {
+      "id": "cape_pine",
+      "slot": "cape_pine-1",
+      "x": -15.165,
+      "z": -8.906,
+      "yaw": 0.72,
+      "values": {
+        "height": 3.884,
+        "seed": 880,
+        "tiers": 9,
+        "spread": 0.928
+      },
+      "offset": -0.117
+    },
+    {
+      "id": "cape_pine",
+      "slot": "cape_pine-2",
+      "x": -15.113,
+      "z": -2.674,
+      "yaw": 0.72,
+      "values": {
+        "height": 3.22,
+        "seed": 940,
+        "tiers": 9,
+        "spread": 0.928
+      },
+      "offset": -0.117
+    },
+    {
+      "id": "cape_pine",
+      "slot": "cape_pine-3",
+      "x": -3.235,
+      "z": -10.962,
+      "yaw": 0.72,
+      "values": {
+        "height": 3.987,
+        "seed": 431,
+        "tiers": 9,
+        "spread": 0.928
+      },
+      "offset": -0.117
+    },
+    {
+      "id": "cape_pine",
+      "slot": "cape_pine-4",
+      "x": 3.086,
+      "z": -10.835,
+      "yaw": 0.72,
+      "values": {
+        "height": 3.624,
+        "seed": 837,
+        "tiers": 9,
+        "spread": 0.928
+      },
+      "offset": -0.117
+    },
+    {
+      "id": "cape_pine",
+      "slot": "cape_pine-5",
+      "x": 12.918,
+      "z": -8.697,
+      "yaw": 2.632,
+      "values": {
+        "height": 4.118,
+        "seed": 613,
+        "tiers": 9,
+        "spread": 0.928
+      },
+      "offset": -0.117
+    },
+    {
+      "id": "cape_pine",
+      "slot": "cape_pine-6",
+      "x": 14.402,
+      "z": -4.464,
+      "yaw": 2.632,
+      "values": {
+        "height": 3.116,
+        "seed": 279,
+        "tiers": 9,
+        "spread": 0.928
+      },
+      "offset": -0.117
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-4",
+      "x": -15.2,
+      "z": -0.15,
+      "yaw": 1.25152,
+      "values": {
+        "size": 1.241,
+        "h": 1.336,
+        "seed": 706,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-5",
+      "x": -14.769,
+      "z": 0.341,
+      "yaw": 1.8802,
+      "values": {
+        "size": 0.682,
+        "h": 0.721,
+        "seed": 597,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-6",
+      "x": -4.837,
+      "z": -3.491,
+      "yaw": 2.85132,
+      "values": {
+        "size": 1.276,
+        "h": 1.25,
+        "seed": 333,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-7",
+      "x": -5.127,
+      "z": -1.618,
+      "yaw": 1.23147,
+      "values": {
+        "size": 0.761,
+        "h": 0.831,
+        "seed": 742,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-8",
+      "x": -3.273,
+      "z": -3.932,
+      "yaw": 0.56007,
+      "values": {
+        "size": 0.938,
+        "h": 0.637,
+        "seed": 992,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-9",
+      "x": 11.703,
+      "z": -3.007,
+      "yaw": 2.29522,
+      "values": {
+        "size": 1.184,
+        "h": 0.768,
+        "seed": 414,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-10",
+      "x": 13.741,
+      "z": 1.721,
+      "yaw": 2.19773,
+      "values": {
+        "size": 1.346,
+        "h": 0.987,
+        "seed": 693,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-11",
+      "x": 14.788,
+      "z": 3.197,
+      "yaw": 2.23493,
+      "values": {
+        "size": 0.914,
+        "h": 0.774,
+        "seed": 761,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-12",
+      "x": 11.216,
+      "z": 1.114,
+      "yaw": 0.66782,
+      "values": {
+        "size": 0.641,
+        "h": 0.495,
+        "seed": 810,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_outcrop",
+      "slot": "cape_outcrop-13",
+      "x": 13.671,
+      "z": 6.139,
+      "yaw": 2.32518,
+      "values": {
+        "size": 0.871,
+        "h": 0.946,
+        "seed": 166,
+        "tone": 1
+      },
+      "offset": -0.167
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-1",
+      "x": -15.23,
+      "z": -5.644,
+      "yaw": 1.09729,
+      "values": {
+        "seed": 483,
+        "width": 0.97679,
+        "flush": 0
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-1",
+      "x": -15.657,
+      "z": -4.952,
+      "yaw": 1.58832,
+      "values": {
+        "seed": 465,
+        "width": 0.75217,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-2",
+      "x": -14.778,
+      "z": -8.429,
+      "yaw": 1.91574,
+      "values": {
+        "seed": 839,
+        "width": 1.15271,
+        "flush": 1
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-2",
+      "x": -15.205,
+      "z": -7.737,
+      "yaw": 2.01712,
+      "values": {
+        "seed": 240,
+        "width": 0.80534,
+        "bloom": 1
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-3",
+      "x": -15.174,
+      "z": -1.644,
+      "yaw": 0.4896,
+      "values": {
+        "seed": 447,
+        "width": 1.17325,
+        "flush": 1
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-3",
+      "x": -15.601,
+      "z": -0.952,
+      "yaw": 0.23128,
+      "values": {
+        "seed": 545,
+        "width": 0.77108,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-4",
+      "x": -7.247,
+      "z": -10.743,
+      "yaw": 1.53158,
+      "values": {
+        "seed": 970,
+        "width": 1.25645,
+        "flush": 0
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-4",
+      "x": -7.674,
+      "z": -10.051,
+      "yaw": 2.88371,
+      "values": {
+        "seed": 151,
+        "width": 0.82268,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-5",
+      "x": -0.91,
+      "z": -10.634,
+      "yaw": 2.30327,
+      "values": {
+        "seed": 568,
+        "width": 0.96832,
+        "flush": 0
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-5",
+      "x": -1.337,
+      "z": -9.942,
+      "yaw": 2.14749,
+      "values": {
+        "seed": 455,
+        "width": 0.81679,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-6",
+      "x": 4.42,
+      "z": -10.841,
+      "yaw": 2.36512,
+      "values": {
+        "seed": 441,
+        "width": 1.20658,
+        "flush": 2
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-6",
+      "x": 3.993,
+      "z": -10.149,
+      "yaw": 2.45011,
+      "values": {
+        "seed": 843,
+        "width": 0.77472,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-7",
+      "x": 11.782,
+      "z": -8.035,
+      "yaw": 1.74178,
+      "values": {
+        "seed": 473,
+        "width": 1.11774,
+        "flush": 1
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-7",
+      "x": 11.355,
+      "z": -7.343,
+      "yaw": 1.06552,
+      "values": {
+        "seed": 91,
+        "width": 0.74865,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-8",
+      "x": 13.064,
+      "z": -5.039,
+      "yaw": 0.06927,
+      "values": {
+        "seed": 913,
+        "width": 1.21551,
+        "flush": 1
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-8",
+      "x": 12.637,
+      "z": -4.347,
+      "yaw": 1.1039,
+      "values": {
+        "seed": 824,
+        "width": 0.84467,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-9",
+      "x": 12.522,
+      "z": -2.14,
+      "yaw": 3.00694,
+      "values": {
+        "seed": 134,
+        "width": 1.11945,
+        "flush": 0
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-9",
+      "x": 12.095,
+      "z": -1.448,
+      "yaw": 0.35039,
+      "values": {
+        "seed": 79,
+        "width": 0.8235,
+        "bloom": 1
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-10",
+      "x": 1.771,
+      "z": -4.821,
+      "yaw": 1.35699,
+      "values": {
+        "seed": 433,
+        "width": 0.99102,
+        "flush": 2
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-10",
+      "x": 1.344,
+      "z": -4.129,
+      "yaw": 3.07679,
+      "values": {
+        "seed": 862,
+        "width": 0.82318,
+        "bloom": 1
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-11",
+      "x": -5.487,
+      "z": -5.323,
+      "yaw": 1.43109,
+      "values": {
+        "seed": 924,
+        "width": 1.03288,
+        "flush": 1
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-11",
+      "x": -5.914,
+      "z": -4.631,
+      "yaw": 1.41897,
+      "values": {
+        "seed": 845,
+        "width": 0.88748,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_sage",
+      "slot": "cape_sage-12",
+      "x": -3.311,
+      "z": -5.066,
+      "yaw": 2.99181,
+      "values": {
+        "seed": 476,
+        "width": 1.24254,
+        "flush": 0
+      },
+      "offset": -0.071
+    },
+    {
+      "id": "cape_yucca",
+      "slot": "cape_yucca-12",
+      "x": -3.738,
+      "z": -4.374,
+      "yaw": 1.71845,
+      "values": {
+        "seed": 60,
+        "width": 0.84412,
+        "bloom": 0
+      },
+      "offset": -0.054
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-1",
+      "x": 5.59824,
+      "z": -4.60317,
+      "yaw": 2.1493,
+      "values": {
+        "height": 0.6539,
+        "seed": 53,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-2",
+      "x": -0.16454,
+      "z": -10.53569,
+      "yaw": 2.19439,
+      "values": {
+        "height": 0.53039,
+        "seed": 337,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-3",
+      "x": 11.52214,
+      "z": -7.61095,
+      "yaw": 2.62081,
+      "values": {
+        "height": 0.60469,
+        "seed": 784,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-4",
+      "x": -3.08012,
+      "z": -7.57473,
+      "yaw": 0.07531,
+      "values": {
+        "height": 0.49566,
+        "seed": 628,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-5",
+      "x": -0.65337,
+      "z": -7.69936,
+      "yaw": 0.76937,
+      "values": {
+        "height": 0.47028,
+        "seed": 55,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-6",
+      "x": 2.363,
+      "z": -6.90642,
+      "yaw": 2.76774,
+      "values": {
+        "height": 0.55596,
+        "seed": 858,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-1",
+      "x": -3.45062,
+      "z": -1.83979,
+      "yaw": 1.42196,
+      "values": {
+        "width": 0.74316,
+        "flowers": 2,
+        "tint": 0,
+        "seed": 648
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-7",
+      "x": -9.6516,
+      "z": -4.52803,
+      "yaw": 2.99993,
+      "values": {
+        "height": 0.67189,
+        "seed": 829,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-8",
+      "x": -2.07596,
+      "z": -6.65477,
+      "yaw": 2.76017,
+      "values": {
+        "height": 0.60738,
+        "seed": 401,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-2",
+      "x": -3.84655,
+      "z": -1.72808,
+      "yaw": 0.96114,
+      "values": {
+        "width": 0.78704,
+        "flowers": 2,
+        "tint": 0,
+        "seed": 951
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-9",
+      "x": -0.25139,
+      "z": -7.92705,
+      "yaw": 0.2543,
+      "values": {
+        "height": 0.62514,
+        "seed": 129,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-10",
+      "x": -9.18962,
+      "z": -10.42535,
+      "yaw": 1.4455,
+      "values": {
+        "height": 0.49811,
+        "seed": 951,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-11",
+      "x": -0.98754,
+      "z": -7.04619,
+      "yaw": 1.16645,
+      "values": {
+        "height": 0.5969,
+        "seed": 82,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-12",
+      "x": -6.86856,
+      "z": -10.08698,
+      "yaw": 0.90228,
+      "values": {
+        "height": 0.57892,
+        "seed": 735,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-13",
+      "x": 4.56942,
+      "z": -3.3991,
+      "yaw": 1.00605,
+      "values": {
+        "height": 0.61874,
+        "seed": 412,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-3",
+      "x": 1.55699,
+      "z": -0.9241,
+      "yaw": 1.45751,
+      "values": {
+        "width": 0.68802,
+        "flowers": 2,
+        "tint": 0,
+        "seed": 355
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-14",
+      "x": -9.30244,
+      "z": -4.8844,
+      "yaw": 2.3176,
+      "values": {
+        "height": 0.41369,
+        "seed": 631,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-15",
+      "x": 13.6836,
+      "z": -6.72679,
+      "yaw": 1.33675,
+      "values": {
+        "height": 0.41134,
+        "seed": 916,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-4",
+      "x": 1.75148,
+      "z": -2.50243,
+      "yaw": 1.0259,
+      "values": {
+        "width": 0.61731,
+        "flowers": 2,
+        "tint": 0,
+        "seed": 860
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-16",
+      "x": 14.10156,
+      "z": -0.46167,
+      "yaw": 0.2656,
+      "values": {
+        "height": 0.46201,
+        "seed": 454,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-5",
+      "x": 1.02979,
+      "z": -1.61982,
+      "yaw": 3.07651,
+      "values": {
+        "width": 0.61025,
+        "flowers": 2,
+        "tint": 1,
+        "seed": 345
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-17",
+      "x": 11.38056,
+      "z": -10.78024,
+      "yaw": 0.11712,
+      "values": {
+        "height": 0.43303,
+        "seed": 652,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-18",
+      "x": 12.27541,
+      "z": 0.11835,
+      "yaw": 2.03686,
+      "values": {
+        "height": 0.37661,
+        "seed": 857,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-19",
+      "x": 14.3326,
+      "z": -9.70008,
+      "yaw": 1.62596,
+      "values": {
+        "height": 0.63212,
+        "seed": 987,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-20",
+      "x": 11.38857,
+      "z": -3.39688,
+      "yaw": 1.15683,
+      "values": {
+        "height": 0.52762,
+        "seed": 695,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-21",
+      "x": -4.53526,
+      "z": -3.18799,
+      "yaw": 1.91802,
+      "values": {
+        "height": 0.59022,
+        "seed": 614,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-22",
+      "x": 13.22115,
+      "z": -4.48133,
+      "yaw": 2.98944,
+      "values": {
+        "height": 0.46605,
+        "seed": 780,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-23",
+      "x": -4.47754,
+      "z": -3.51421,
+      "yaw": 1.64983,
+      "values": {
+        "height": 0.57804,
+        "seed": 801,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-24",
+      "x": -5.69414,
+      "z": -4.73799,
+      "yaw": 0.3932,
+      "values": {
+        "height": 0.49992,
+        "seed": 877,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-25",
+      "x": 12.77094,
+      "z": -6.83586,
+      "yaw": 0.3585,
+      "values": {
+        "height": 0.67186,
+        "seed": 299,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-26",
+      "x": 13.55867,
+      "z": 0.69255,
+      "yaw": 2.56181,
+      "values": {
+        "height": 0.40505,
+        "seed": 139,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-6",
+      "x": 10.16458,
+      "z": 1.11953,
+      "yaw": 2.42019,
+      "values": {
+        "width": 0.865,
+        "flowers": 2,
+        "tint": 1,
+        "seed": 157
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-27",
+      "x": 4.97974,
+      "z": -2.57246,
+      "yaw": 0.28958,
+      "values": {
+        "height": 0.43816,
+        "seed": 205,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-28",
+      "x": 13.9932,
+      "z": -0.20174,
+      "yaw": 0.64797,
+      "values": {
+        "height": 0.53476,
+        "seed": 414,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-7",
+      "x": -3.50683,
+      "z": -1.4296,
+      "yaw": 0.89204,
+      "values": {
+        "width": 0.81773,
+        "flowers": 2,
+        "tint": 2,
+        "seed": 290
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-29",
+      "x": 1.52399,
+      "z": -7.77948,
+      "yaw": 0.74208,
+      "values": {
+        "height": 0.37763,
+        "seed": 937,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-8",
+      "x": -4.38475,
+      "z": -2.13272,
+      "yaw": 2.17064,
+      "values": {
+        "width": 0.53981,
+        "flowers": 2,
+        "tint": 1,
+        "seed": 663
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-30",
+      "x": -9.84307,
+      "z": -4.98008,
+      "yaw": 1.7471,
+      "values": {
+        "height": 0.41138,
+        "seed": 503,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-31",
+      "x": -3.3922,
+      "z": -5.62767,
+      "yaw": 2.05854,
+      "values": {
+        "height": 0.49441,
+        "seed": 975,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-32",
+      "x": 3.39661,
+      "z": -5.86917,
+      "yaw": 0.54159,
+      "values": {
+        "height": 0.46246,
+        "seed": 793,
+        "season": 1
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-33",
+      "x": -9.10047,
+      "z": -10.16443,
+      "yaw": 0.71284,
+      "values": {
+        "height": 0.6902,
+        "seed": 427,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-9",
+      "x": 4.24496,
+      "z": -1.59053,
+      "yaw": 0.46402,
+      "values": {
+        "width": 0.62896,
+        "flowers": 2,
+        "tint": 0,
+        "seed": 293
+      }
+    },
+    {
+      "id": "dune_mat",
+      "slot": "dune_mat-10",
+      "x": 0.39712,
+      "z": -1.5355,
+      "yaw": 1.79245,
+      "values": {
+        "width": 0.71719,
+        "flowers": 2,
+        "tint": 0,
+        "seed": 451
+      }
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-34",
+      "x": -0.74095,
+      "z": -5.34236,
+      "yaw": 0.7506,
+      "values": {
+        "height": 0.46859,
+        "seed": 406,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-35",
+      "x": 2.51888,
+      "z": -5.20282,
+      "yaw": 0.65758,
+      "values": {
+        "height": 0.53103,
+        "seed": 116,
+        "season": 2
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_oats",
+      "slot": "cape_oats-36",
+      "x": 1.32445,
+      "z": -3.24503,
+      "yaw": 0.40905,
+      "values": {
+        "height": 0.62946,
+        "seed": 99,
+        "season": 0
+      },
+      "offset": -0.031
+    },
+    {
+      "id": "cape_drift",
+      "slot": "cape_drift-1",
+      "x": 3.141,
+      "z": -1.338,
+      "yaw": -0.289,
+      "values": {
+        "length": 1.476,
+        "seed": 243
+      },
+      "offset": -0.059
+    },
+    {
+      "id": "cape_gull",
+      "slot": "cape_gull-1",
+      "x": 3.152,
+      "z": -0.679,
+      "yaw": -0.232,
+      "values": {
+        "plumage": 1,
+        "gaze": -23
+      }
+    },
+    {
+      "id": "cape_gull",
+      "slot": "cape_gull-2",
+      "x": 3.599,
+      "z": -0.464,
+      "yaw": 0.544,
+      "values": {
+        "plumage": 0,
+        "gaze": 47
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-1",
+      "x": -4.079,
+      "z": -0.134,
+      "yaw": 0.35479,
+      "values": {
+        "count": 9,
+        "seed": 644
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-2",
+      "x": -3.774,
+      "z": 0.319,
+      "yaw": 0.19608,
+      "values": {
+        "count": 9,
+        "seed": 609
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-3",
+      "x": -2.433,
+      "z": -0.444,
+      "yaw": 0.03749,
+      "values": {
+        "count": 9,
+        "seed": 474
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-4",
+      "x": -0.472,
+      "z": -0.968,
+      "yaw": 0.41793,
+      "values": {
+        "count": 9,
+        "seed": 149
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-5",
+      "x": 1.827,
+      "z": -1.431,
+      "yaw": 0.2816,
+      "values": {
+        "count": 9,
+        "seed": 26
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-6",
+      "x": 4.067,
+      "z": -0.726,
+      "yaw": 0.10128,
+      "values": {
+        "count": 9,
+        "seed": 590
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-7",
+      "x": 6.147,
+      "z": 0.409,
+      "yaw": 0.08722,
+      "values": {
+        "count": 9,
+        "seed": 850
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-8",
+      "x": 6.568,
+      "z": 0.643,
+      "yaw": 0.04441,
+      "values": {
+        "count": 9,
+        "seed": 940
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-9",
+      "x": 7.541,
+      "z": 0.349,
+      "yaw": 0.3872,
+      "values": {
+        "count": 9,
+        "seed": 626
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-10",
+      "x": 9.647,
+      "z": 0.632,
+      "yaw": 0.11809,
+      "values": {
+        "count": 9,
+        "seed": 997
+      }
+    },
+    {
+      "id": "cape_shingle",
+      "slot": "cape_shingle-11",
+      "x": 10.727,
+      "z": 0.323,
+      "yaw": 0.27831,
+      "values": {
+        "count": 9,
+        "seed": 156
+      }
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-1",
+      "x": 2.12588,
+      "z": 0.86953,
+      "yaw": 1.20891,
+      "values": {
+        "seed": 492,
+        "tint": 1,
+        "span": 0.1205
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "tide_anemone",
+      "slot": "tide_anemone-1",
+      "x": 1.81725,
+      "z": 0.61438,
+      "yaw": 3.65215,
+      "values": {
+        "seed": 101,
+        "tone": 2
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-1",
+      "x": 2.40972,
+      "z": 0.66014,
+      "yaw": 6.04778,
+      "values": {
+        "seed": 358,
+        "tint": 1,
+        "height": 0.27004,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "rock_urchin",
+      "slot": "rock_urchin-1",
+      "x": 1.87129,
+      "z": 1.04224,
+      "yaw": 8.33014,
+      "values": {
+        "seed": 235,
+        "tone": 1
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-2",
+      "x": 1.94189,
+      "z": 0.34685,
+      "yaw": 10.73605,
+      "values": {
+        "seed": 361,
+        "tint": 1,
+        "height": 0.24883,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-3",
+      "x": 2.47752,
+      "z": 0.99389,
+      "yaw": 13.2149,
+      "values": {
+        "seed": 34,
+        "tint": 0,
+        "height": 0.13674,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "reef_star",
+      "slot": "reef_star-1",
+      "x": 1.50389,
+      "z": 0.79344,
+      "yaw": 15.5737,
+      "values": {
+        "size": 0.14,
+        "tone": 2
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-4",
+      "x": 2.4636,
+      "z": 0.3491,
+      "yaw": 18.00235,
+      "values": {
+        "seed": 325,
+        "tint": 0,
+        "height": 0.21014,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-5",
+      "x": 2.07943,
+      "z": 1.27024,
+      "yaw": 20.39481,
+      "values": {
+        "seed": 722,
+        "tint": 1,
+        "height": 0.1721,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-2",
+      "x": 1.55208,
+      "z": 0.35372,
+      "yaw": 22.71098,
+      "values": {
+        "seed": 882,
+        "tint": 0,
+        "span": 0.12809
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-6",
+      "x": 1.5043,
+      "z": 1.1459,
+      "yaw": 27.54919,
+      "values": {
+        "seed": 261,
+        "tint": 0,
+        "height": 0.2428,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-7",
+      "x": 2.45533,
+      "z": 1.32335,
+      "yaw": 32.47973,
+      "values": {
+        "seed": 876,
+        "tint": 0,
+        "height": 0.22191,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-3",
+      "x": 5.57576,
+      "z": 1.92171,
+      "yaw": 1.27506,
+      "values": {
+        "seed": 883,
+        "tint": 1,
+        "span": 0.13234
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "tide_anemone",
+      "slot": "tide_anemone-2",
+      "x": 5.26448,
+      "z": 1.68702,
+      "yaw": 3.54088,
+      "values": {
+        "seed": 845,
+        "tone": 1
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-8",
+      "x": 5.85524,
+      "z": 1.66814,
+      "yaw": 5.90404,
+      "values": {
+        "seed": 548,
+        "tint": 1,
+        "height": 0.2109,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "rock_urchin",
+      "slot": "rock_urchin-2",
+      "x": 5.28201,
+      "z": 2.06555,
+      "yaw": 8.47098,
+      "values": {
+        "seed": 68,
+        "tone": 1
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-9",
+      "x": 5.42475,
+      "z": 1.39144,
+      "yaw": 10.7837,
+      "values": {
+        "seed": 128,
+        "tint": 1,
+        "height": 0.30531,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-10",
+      "x": 5.95702,
+      "z": 2.02102,
+      "yaw": 13.15347,
+      "values": {
+        "seed": 576,
+        "tint": 0,
+        "height": 0.30747,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "reef_star",
+      "slot": "reef_star-2",
+      "x": 4.96771,
+      "z": 1.85805,
+      "yaw": 15.54038,
+      "values": {
+        "size": 0.14,
+        "tone": 1
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-11",
+      "x": 5.89675,
+      "z": 1.37864,
+      "yaw": 17.94248,
+      "values": {
+        "seed": 926,
+        "tint": 0,
+        "height": 0.27638,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-12",
+      "x": 5.59454,
+      "z": 2.31616,
+      "yaw": 20.31048,
+      "values": {
+        "seed": 371,
+        "tint": 1,
+        "height": 0.29748,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-4",
+      "x": 5.03556,
+      "z": 1.38222,
+      "yaw": 22.75981,
+      "values": {
+        "seed": 871,
+        "tint": 0,
+        "span": 0.14697
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-13",
+      "x": 6.2377,
+      "z": 1.78847,
+      "yaw": 25.14853,
+      "values": {
+        "seed": 539,
+        "tint": 1,
+        "height": 0.29316,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-14",
+      "x": 4.96383,
+      "z": 2.1935,
+      "yaw": 27.55218,
+      "values": {
+        "seed": 212,
+        "tint": 0,
+        "height": 0.32669,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-5",
+      "x": 5.7057,
+      "z": 1.14367,
+      "yaw": 30.08089,
+      "values": {
+        "seed": 868,
+        "tint": 1,
+        "span": 0.11197
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-15",
+      "x": 5.94069,
+      "z": 2.36051,
+      "yaw": 32.44489,
+      "values": {
+        "seed": 195,
+        "tint": 0,
+        "height": 0.29789,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-6",
+      "x": 8.02636,
+      "z": 3.40787,
+      "yaw": 1.14502,
+      "values": {
+        "seed": 688,
+        "tint": 1,
+        "span": 0.13084
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "tide_anemone",
+      "slot": "tide_anemone-3",
+      "x": 7.71037,
+      "z": 3.15182,
+      "yaw": 3.67439,
+      "values": {
+        "seed": 934,
+        "tone": 0
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-16",
+      "x": 8.29961,
+      "z": 3.20175,
+      "yaw": 6.04644,
+      "values": {
+        "seed": 801,
+        "tint": 1,
+        "height": 0.19438,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "rock_urchin",
+      "slot": "rock_urchin-3",
+      "x": 7.7375,
+      "z": 3.5731,
+      "yaw": 8.39528,
+      "values": {
+        "seed": 519,
+        "tone": 1
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-17",
+      "x": 7.82519,
+      "z": 2.89039,
+      "yaw": 10.72133,
+      "values": {
+        "seed": 960,
+        "tint": 1,
+        "height": 0.23173,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-18",
+      "x": 8.35335,
+      "z": 3.55089,
+      "yaw": 13.25873,
+      "values": {
+        "seed": 193,
+        "tint": 0,
+        "height": 0.14933,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "reef_star",
+      "slot": "reef_star-3",
+      "x": 7.39301,
+      "z": 3.32971,
+      "yaw": 15.5859,
+      "values": {
+        "size": 0.14,
+        "tone": 0
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-19",
+      "x": 8.38308,
+      "z": 2.9145,
+      "yaw": 18.0694,
+      "values": {
+        "seed": 894,
+        "tint": 0,
+        "height": 0.22113,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-20",
+      "x": 8.02626,
+      "z": 3.8089,
+      "yaw": 20.30623,
+      "values": {
+        "seed": 738,
+        "tint": 1,
+        "height": 0.22055,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-7",
+      "x": 7.47893,
+      "z": 2.8631,
+      "yaw": 22.78978,
+      "values": {
+        "seed": 194,
+        "tint": 0,
+        "span": 0.12325
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-21",
+      "x": 8.6657,
+      "z": 3.30504,
+      "yaw": 25.18787,
+      "values": {
+        "seed": 216,
+        "tint": 1,
+        "height": 0.17709,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-22",
+      "x": 7.38435,
+      "z": 3.67827,
+      "yaw": 27.56954,
+      "values": {
+        "seed": 877,
+        "tint": 0,
+        "height": 0.25332,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-8",
+      "x": 8.07031,
+      "z": 2.62606,
+      "yaw": 29.99651,
+      "values": {
+        "seed": 870,
+        "tint": 1,
+        "span": 0.09126
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-23",
+      "x": 8.3581,
+      "z": 3.85926,
+      "yaw": 32.46156,
+      "values": {
+        "seed": 374,
+        "tint": 0,
+        "height": 0.28213,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-9",
+      "x": 9.11746,
+      "z": 2.159,
+      "yaw": 1.25915,
+      "values": {
+        "seed": 436,
+        "tint": 0,
+        "span": 0.12712
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "tide_anemone",
+      "slot": "tide_anemone-4",
+      "x": 8.80166,
+      "z": 1.92874,
+      "yaw": 3.52387,
+      "values": {
+        "seed": 309,
+        "tone": 0
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "rock_urchin",
+      "slot": "rock_urchin-4",
+      "x": 8.83118,
+      "z": 2.30942,
+      "yaw": 8.44146,
+      "values": {
+        "seed": 72,
+        "tone": 0
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-24",
+      "x": 8.94904,
+      "z": 1.63231,
+      "yaw": 10.7517,
+      "values": {
+        "seed": 19,
+        "tint": 0,
+        "height": 0.32353,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "reef_star",
+      "slot": "reef_star-4",
+      "x": 8.50328,
+      "z": 2.07652,
+      "yaw": 15.58203,
+      "values": {
+        "size": 0.14,
+        "tone": 0
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-25",
+      "x": 9.02525,
+      "z": 2.55648,
+      "yaw": 20.47906,
+      "values": {
+        "seed": 454,
+        "tint": 0,
+        "height": 0.24742,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-10",
+      "x": 8.57299,
+      "z": 1.62158,
+      "yaw": 22.75649,
+      "values": {
+        "seed": 441,
+        "tint": 1,
+        "span": 0.13866
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-26",
+      "x": 8.5269,
+      "z": 2.45338,
+      "yaw": 27.50467,
+      "values": {
+        "seed": 705,
+        "tint": 1,
+        "height": 0.20928,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-11",
+      "x": 9.22359,
+      "z": 1.37767,
+      "yaw": 30.05307,
+      "values": {
+        "seed": 354,
+        "tint": 0,
+        "span": 0.1301
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-27",
+      "x": 9.47208,
+      "z": 2.60231,
+      "yaw": 32.45585,
+      "values": {
+        "seed": 750,
+        "tint": 1,
+        "height": 0.23287,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-28",
+      "x": 4.99616,
+      "z": 5.02857,
+      "yaw": 10.85346,
+      "values": {
+        "seed": 529,
+        "tint": 0,
+        "height": 0.13349,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "sea_ribbon",
+      "slot": "sea_ribbon-29",
+      "x": 5.45276,
+      "z": 5.03224,
+      "yaw": 17.97867,
+      "values": {
+        "seed": 114,
+        "tint": 1,
+        "height": 0.21306,
+        "blades": 16
+      },
+      "offset": -0.003
+    },
+    {
+      "id": "ulva_frond",
+      "slot": "ulva_frond-12",
+      "x": 5.15205,
+      "z": 4.77189,
+      "yaw": 29.95987,
+      "values": {
+        "seed": 826,
+        "tint": 0,
+        "span": 0.1417
+      },
+      "offset": -0.004
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-1",
+      "x": 9.04135,
+      "z": 0.55195,
+      "yaw": 0.38828,
+      "values": {
+        "tone": 0,
+        "flutes": 10,
+        "width": 0.13825
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-2",
+      "x": 4.50594,
+      "z": -0.13445,
+      "yaw": 2.74088,
+      "values": {
+        "tone": 1,
+        "flutes": 11,
+        "width": 0.13871
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-3",
+      "x": 2.44094,
+      "z": 0.9557,
+      "yaw": 1.97364,
+      "values": {
+        "tone": 2,
+        "flutes": 12,
+        "width": 0.12486
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-4",
+      "x": 4.62114,
+      "z": -0.11706,
+      "yaw": 0.27724,
+      "values": {
+        "tone": 0,
+        "flutes": 13,
+        "width": 0.07735
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-5",
+      "x": 7.008,
+      "z": 0.64108,
+      "yaw": 0.44359,
+      "values": {
+        "tone": 1,
+        "flutes": 14,
+        "width": 0.09117
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-6",
+      "x": 9.46487,
+      "z": -0.07829,
+      "yaw": 0.004,
+      "values": {
+        "tone": 2,
+        "flutes": 15,
+        "width": 0.08264
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-7",
+      "x": 8.75776,
+      "z": -0.13899,
+      "yaw": 1.4096,
+      "values": {
+        "tone": 0,
+        "flutes": 16,
+        "width": 0.12607
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-8",
+      "x": 8.28795,
+      "z": 0.2955,
+      "yaw": 0.80048,
+      "values": {
+        "tone": 1,
+        "flutes": 10,
+        "width": 0.10786
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-9",
+      "x": 9.16711,
+      "z": 0.6809,
+      "yaw": 0.3767,
+      "values": {
+        "tone": 2,
+        "flutes": 11,
+        "width": 0.0917
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-10",
+      "x": 2.75837,
+      "z": -0.50978,
+      "yaw": 2.20502,
+      "values": {
+        "tone": 0,
+        "flutes": 12,
+        "width": 0.1222
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-11",
+      "x": 4.79104,
+      "z": -0.15636,
+      "yaw": 1.771,
+      "values": {
+        "tone": 1,
+        "flutes": 13,
+        "width": 0.11
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-12",
+      "x": 4.61927,
+      "z": 0.81204,
+      "yaw": 0.37144,
+      "values": {
+        "tone": 2,
+        "flutes": 14,
+        "width": 0.14544
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-13",
+      "x": 7.40336,
+      "z": 0.82605,
+      "yaw": 2.82056,
+      "values": {
+        "tone": 0,
+        "flutes": 15,
+        "width": 0.10607
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-14",
+      "x": 2.8152,
+      "z": 1.00696,
+      "yaw": 2.28595,
+      "values": {
+        "tone": 1,
+        "flutes": 16,
+        "width": 0.12965
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-15",
+      "x": 6.95938,
+      "z": 0.42303,
+      "yaw": 1.98007,
+      "values": {
+        "tone": 2,
+        "flutes": 10,
+        "width": 0.1466
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-16",
+      "x": 6.67041,
+      "z": -0.0671,
+      "yaw": 1.69592,
+      "values": {
+        "tone": 0,
+        "flutes": 11,
+        "width": 0.08276
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-17",
+      "x": 1.72882,
+      "z": 0.10617,
+      "yaw": 0.48323,
+      "values": {
+        "tone": 1,
+        "flutes": 12,
+        "width": 0.07216
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-18",
+      "x": 5.24329,
+      "z": -0.35261,
+      "yaw": 1.57353,
+      "values": {
+        "tone": 2,
+        "flutes": 13,
+        "width": 0.11806
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-19",
+      "x": 6.77882,
+      "z": 1.21496,
+      "yaw": 0.16446,
+      "values": {
+        "tone": 0,
+        "flutes": 14,
+        "width": 0.08245
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-20",
+      "x": 2.73294,
+      "z": 0.35477,
+      "yaw": 1.43277,
+      "values": {
+        "tone": 1,
+        "flutes": 15,
+        "width": 0.11374
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "tide_scallop",
+      "slot": "tide_scallop-21",
+      "x": 5.27905,
+      "z": 0.72954,
+      "yaw": 0.69164,
+      "values": {
+        "tone": 2,
+        "flutes": 16,
+        "width": 0.14149
+      },
+      "offset": -0.002
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-1",
+      "x": 2.881,
+      "z": 3.681,
+      "yaw": 1.794,
+      "values": {
+        "seed": 321,
+        "length": 0.18328,
+        "clearance": 0.3074,
+        "tint": 0
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-2",
+      "x": 3.358,
+      "z": 3.113,
+      "yaw": 1.99764,
+      "values": {
+        "seed": 348,
+        "length": 0.19175,
+        "clearance": 0.21562,
+        "tint": 1
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-3",
+      "x": 3.159,
+      "z": 3.476,
+      "yaw": 2.01405,
+      "values": {
+        "seed": 375,
+        "length": 0.17047,
+        "clearance": 0.26324,
+        "tint": 2
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-4",
+      "x": 3.664,
+      "z": 3.874,
+      "yaw": 1.82815,
+      "values": {
+        "seed": 402,
+        "length": 0.20442,
+        "clearance": 0.32813,
+        "tint": 3
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-5",
+      "x": 3.013,
+      "z": 3.112,
+      "yaw": 1.61085,
+      "values": {
+        "seed": 429,
+        "length": 0.1666,
+        "clearance": 0.21385,
+        "tint": 0
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-6",
+      "x": 3.844,
+      "z": 3.415,
+      "yaw": 1.56194,
+      "values": {
+        "seed": 456,
+        "length": 0.19162,
+        "clearance": 0.23848,
+        "tint": 1
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-7",
+      "x": 8.977,
+      "z": 4.429,
+      "yaw": -1.24953,
+      "values": {
+        "seed": 483,
+        "length": 0.17685,
+        "clearance": 0.2828,
+        "tint": 2
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-8",
+      "x": 8.321,
+      "z": 4.717,
+      "yaw": -1.28851,
+      "values": {
+        "seed": 510,
+        "length": 0.19809,
+        "clearance": 0.32991,
+        "tint": 3
+      }
+    },
+    {
+      "id": "lagoon_fish",
+      "slot": "lagoon_fish-9",
+      "x": 8.614,
+      "z": 4.493,
+      "yaw": -1.4585,
+      "values": {
+        "seed": 537,
+        "length": 0.18409,
+        "clearance": 0.29313,
+        "tint": 0
+      }
+    }
+  ],
+  "seed": 308,
+  "sea": 0,
+  "inspection": {
+    "x": -8.869,
+    "z": -0.976,
+    "yaw": 42.953,
+    "pitch": -18.57,
+    "eye": 1.582,
+    "deckY": 1.84
+  }
+}
